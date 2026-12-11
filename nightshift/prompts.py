@@ -15,6 +15,14 @@ EVIDENCE_RULES = (
     "against the corpus; a quote that is not verbatim counts as a failed citation."
 )
 
+BRIEF = """Who this knowledge base is for, and what they want to know (the brief):
+<brief>
+{brief}
+</brief>
+Keep the work relevant to the brief: say what it means for them, and what it does not cover.
+
+"""
+
 RESEARCH = """Research task: {title}
 
 {question}
@@ -34,7 +42,7 @@ Answer with a short Markdown summary, then one ```json block:
   "missed": [{{"claim": "...", "evidence": [...]}}]}}
 {evidence_rules}"""
 
-PLANNER = """You are the planner of an autonomous research run on: {project}.
+PLANNER = """You are the planner of a self-feeding research loop that grows a knowledge base on: {project}.
 
 Your memory is this request. It contains, in a fixed order, the complete source corpus and every report and
 review the run has written so far (paths under `reports/` and `reviews/`). Nothing was summarised away.
@@ -43,8 +51,8 @@ Do three things:
 1. Contradictions: find places where two of the run's own reports, or a report and the sources, disagree.
    Prefer pairs that are far apart in the corpus. Each needs evidence from both sides.
 2. Gaps: find what the sources clearly cover that no report has examined yet, or a question a report left open.
-3. Next tasks: propose up to {max_tasks} new research tasks that resolve the contradictions and fill the
-   gaps. Each task names the corpus documents it must read (exact paths from the `=== path ===` headers,
+3. Next tasks: propose up to {max_tasks} new research tasks that resolve the contradictions, fill the gaps and
+   answer the open questions of the brief, most useful to the reader of the brief first. Each task names the corpus documents it must read (exact paths from the `=== path ===` headers,
    at most {max_sources} per task, source documents only, not reports) and states one concrete question.
 
 Already done or queued (do not repeat): {done}

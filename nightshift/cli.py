@@ -26,7 +26,7 @@ def _engine(cfg, dry: bool = False) -> Engine:
         key = ApiKey.from_env()
         client = SubQClient(HttpTransport(key, cfg.api_base), cfg.model, redact=key.redact)
     budget_dir = Path(os.environ.get("NIGHTSHIFT_BUDGET_DIR") or cfg.state_dir / "budget")
-    budget = InflightBudget(budget_dir, cfg.max_inflight_tokens)
+    budget = InflightBudget(budget_dir, cfg.max_inflight_tokens, max_requests=cfg.max_concurrent_requests)
     return Engine(cfg, client, budget, forbidden=key.secret_values() if key else [])
 
 
@@ -65,6 +65,23 @@ def cmd_run(a) -> int:
     eng = _engine(cfg)
     why = eng.run(publish=lambda: build(cfg))
     print(f"stopped: {why}")
+    from .digest import write
+    text, path = write(cfg)
+    build(cfg)
+    print(f"digest: {path}")
+    return 0
+
+
+def cmd_digest(a) -> int:
+    import datetime as dt
+    from .digest import write
+    from .publish import build
+    cfg = config_mod.load(a.config)
+    since = dt.datetime.fromisoformat(a.since) if a.since else None
+    text, path = write(cfg, since=since, use_last=not a.all)
+    build(cfg)
+    print(text)
+    print(f"written to {path}")
     return 0
 
 
@@ -150,17 +167,23 @@ def cmd_bench(a) -> int:
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser(prog="nightshift", description="Atropos Nightshift: an overnight research harness for SubQ Savant.")
+    p = argparse.ArgumentParser(prog="nightshift", description="Atropos Nightshift: a self-feeding research loop on SubQ Savant that grows a knowledge base about your company or project.")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     s = sub.add_parser("estimate", help="token sizes of the sources, the topics and the planner memory (no call)")
     s.add_argument("-c", "--config", default="nightshift.toml")
     s.set_defaults(fn=cmd_estimate)
 
-    s = sub.add_parser("run", help="run the research loop until a limit is reached, then publish the vault")
+    s = sub.add_parser("run", help="run the loop (plan, research, check, remember) until a limit, then write the digest")
     s.add_argument("-c", "--config", default="nightshift.toml")
     s.add_argument("--rounds", type=int)
     s.set_defaults(fn=cmd_run)
+
+    s = sub.add_parser("digest", help="the morning digest: what is new, contradicted, flagged, and the next questions (no call)")
+    s.add_argument("-c", "--config", default="nightshift.toml")
+    s.add_argument("--since", help="ISO time with offset; default: since the last digest")
+    s.add_argument("--all", action="store_true", help="everything since the start of the run")
+    s.set_defaults(fn=cmd_digest)
 
     s = sub.add_parser("publish", help="rebuild the Obsidian vault from the run state (no call)")
     s.add_argument("-c", "--config", default="nightshift.toml")

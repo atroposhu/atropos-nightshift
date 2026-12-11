@@ -1,8 +1,8 @@
 """Concurrent input-token reservation, shared by every process and thread that uses the same directory.
 
-SubQ limits the estimated input tokens in flight per account (about 5M for Savant). Each call
-reserves its estimate before it starts and releases it when it ends; a call that does not fit
-waits. A call that is alone may always start, so one oversized request cannot deadlock the queue.
+SubQ limits, per account, the estimated input tokens in flight (5M for Savant) and the number of
+requests in flight (10 for Savant). Each call reserves its estimate and one request slot before it
+starts and releases them when it ends; a call that does not fit waits. A call that is alone may always start, so one oversized request cannot deadlock the queue.
 Entries of dead processes and entries older than `stale_after` are dropped.
 """
 
@@ -22,10 +22,11 @@ class BudgetTimeout(Exception):
 
 
 class InflightBudget:
-    def __init__(self, directory: Path, limit: int, name: str = "default",
+    def __init__(self, directory: Path, limit: int, name: str = "default", max_requests: int = 9,
                  max_wait: float = 3 * 3600, poll: float = 10.0, stale_after: float = 4 * 3600):
         self.directory = Path(directory)
         self.limit = int(limit)
+        self.max_requests = int(max_requests)
         self.name = name
         self.max_wait = max_wait
         self.poll = poll
@@ -62,7 +63,7 @@ class InflightBudget:
 
         def attempt(entries):
             used = sum(int(e["tokens"]) for e in entries)
-            if entries and used + tokens > self.limit:
+            if entries and (used + tokens > self.limit or len(entries) >= self.max_requests):
                 return False
             entries.append({"id": ident, "pid": os.getpid(), "tokens": int(tokens), "t": time.time()})
             return True

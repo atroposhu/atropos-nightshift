@@ -1,8 +1,10 @@
-# Atropos Nightshift on the EU SME rulebook (77 EU acts in English, about 2.7M tokens).
+# Atropos Nightshift on the EU SME rulebook (77 EU acts in English, about 2.7M tokens),
+# from the point of view of a fictional small company described in brief.md.
 # Run from the repository root:  nightshift run -c examples/eu-sme-rulebook/nightshift.toml
 
 [project]
 name = "EU SME rulebook"
+brief = "brief.md"            # who the knowledge base is for and what they want to know
 disclaimer = "Not legal advice: a research aid built from the official texts, which alone are authentic."
 
 [model]
@@ -13,7 +15,8 @@ planner_effort = "high"
 bytes_per_token = 5.0
 
 [limits]
-max_inflight_tokens = 4_500_000   # SubQ's per-account in-flight limit is about 5M input tokens
+max_inflight_tokens = 4_500_000   # SubQ's per-account limit: 5M input tokens in flight
+max_concurrent_requests = 9       # ... and 10 requests in flight
 max_input_tokens = 3_700_000      # Savant's window is 4M; leave room for the answer
 max_calls = 45
 stop_at = "2026-12-14T06:00:00+01:00"
@@ -32,8 +35,8 @@ vault = "vault"
 [[topic]]
 id = "online-shop-data"
 title = "Personal data and online duties of a small web shop"
-question = """A small company sells goods to consumers through its own website and uses cookies, a newsletter and a
-cloud provider. Which obligations does it carry under these acts (information duties, consent, records, data
+question = """The company in the brief sells to consumers through its own web shop with cookies, a newsletter and a US
+cloud host. Which obligations does it carry under these acts (information duties, consent, records, data
 access and sharing, notice-and-action, consumer information), which of them have SME or microenterprise
 exemptions, and where do the acts overlap or pull in different directions?"""
 sources = ["gdpr.txt", "eprivacy.txt", "dsa.txt", "consumer-rights.txt", "ecommerce.txt", "data-act.txt", "omnibus.txt"]
@@ -41,7 +44,7 @@ sources = ["gdpr.txt", "eprivacy.txt", "dsa.txt", "consumer-rights.txt", "ecomme
 [[topic]]
 id = "vat-and-einvoicing"
 title = "VAT, e-invoicing and digital reporting after ViDA"
-question = """What changes for a small cross-border supplier of goods and services with VAT in the Digital Age:
+question = """What changes for the company in the brief, a small cross-border supplier, with VAT in the Digital Age:
 e-invoicing, digital reporting requirements, the timeline of application, the deemed-supplier rules for platforms,
 and the existing simplifications (SME scheme, OSS, invoicing rules)? Separate what applies now from what applies
 later, with dates."""
@@ -50,7 +53,7 @@ sources = ["vat-directive.txt", "vat-implementing-regulation.txt", "vida-directi
 [[topic]]
 id = "ai-in-an-sme"
 title = "Using and building AI in a small company"
-question = """A 30-person company uses general-purpose AI models in its own product and for internal work. Which
+question = """The company in the brief builds an AI recipe assistant on a third-party general-purpose model. Which
 AI Act roles can it have (provider, deployer and others), which obligations follow from each and from when,
 what SME-specific measures exist (sandboxes, fees, simplified documentation), and how do the GDPR, the Data
 Act, copyright rules and product liability interact with those duties?"""
@@ -59,7 +62,7 @@ sources = ["ai-act.txt", "gdpr.txt", "product-liability.txt", "data-act.txt", "c
 [[topic]]
 id = "cyber-duties"
 title = "Cybersecurity duties of a small software supplier"
-question = """A small company sells software and a connected device in the EU. When is it in scope of NIS2 and
+question = """The company in the brief sells an app and a connected kitchen scale in the EU. When is it in scope of NIS2 and
 of the Cyber Resilience Act, what do the reporting obligations require (deadlines, recipients, content), how
 does product liability change for software, and where do the size thresholds and exemptions differ between
 the acts?"""
@@ -68,16 +71,17 @@ sources = ["nis2.txt", "cyber-resilience-act.txt", "product-liability.txt", "rad
 [[topic]]
 id = "selling-products"
 title = "Placing physical products on the EU market"
-question = """A small manufacturer and online seller of consumer products (some with batteries and packaging).
-What must be in place before and after sale: economic operator roles, safety and market surveillance duties,
+question = """The company in the brief has its battery-powered scale built by a contract factory outside the EU and sells it online.
+Which economic operator role does it have, and
+what must be in place before and after sale: economic operator roles, safety and market surveillance duties,
 consumer guarantees and repair, sustainability information, packaging and battery obligations? Give the
 deadlines and the transition dates, and note where acts define the same role differently."""
 sources = ["product-safety.txt", "market-surveillance.txt", "sale-of-goods.txt", "right-to-repair.txt", "green-transition-consumers.txt", "packaging.txt", "batteries.txt", "ecodesign.txt", "energy-labelling.txt", "toy-safety.txt"]
 
 [[topic]]
 id = "small-employer"
-title = "Rules for a ten-person employer"
-question = """Which workplace rules bind a company with ten employees: working time, information on working
+title = "Rules for a 14-person employer"
+question = """Which workplace rules bind the company in the brief, with 14 employees: working time, information on working
 conditions, leave, pay transparency, minimum wage frameworks, temporary agency staff, health and safety and
 internal whistleblowing channels? Mark every threshold that depends on headcount and every rule the Member
 State must still transpose."""

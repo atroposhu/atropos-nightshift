@@ -38,3 +38,11 @@ def test_timeout(tmp_path):
         with pytest.raises(BudgetTimeout):
             with b.reserve(5):
                 pass
+
+
+def test_request_slots(tmp_path):
+    b = InflightBudget(tmp_path, limit=10_000, max_requests=2, poll=0.01, max_wait=0.05)
+    with b.reserve(1), b.reserve(1):
+        with pytest.raises(BudgetTimeout):
+            with b.reserve(1):
+                pass

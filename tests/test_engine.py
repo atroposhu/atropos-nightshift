@@ -77,10 +77,10 @@ def test_full_loop(tmp_path):
     # the research call for "retention" only saw its two sources
     retention_payload = next(p for p in t.payloads if "How long must invoices" in p["messages"][1]["content"])
     assert "=== gamma.txt ===" not in retention_payload["messages"][1]["content"]
-    page = (cfg.vault_dir / "Research" / "retention.md").read_text()
+    page = (cfg.vault_dir / "research" / "retention.md").read_text()
     assert chr(0x2014) not in page and "Quotes verified: 1 of 2." in page and "holds" in page
-    assert (cfg.vault_dir / "Planner" / "Round 1.md").exists()
-    assert (cfg.vault_dir / "00 Index.md").exists()
+    assert (cfg.vault_dir / "planner" / "round-1.md").exists()
+    assert (cfg.vault_dir / "index.md").exists()
     again = build(cfg)
     assert again.written == []
 
@@ -124,3 +124,31 @@ question = "Why?"
     assert cfg.effort == "max" and cfg.max_calls == 7 and cfg.sources_root == (tmp_path / "docs").resolve()
     assert cfg.stop_at.utcoffset() == dt.timedelta(hours=1)
     assert cfg.topics[0].title == "t1"
+
+
+def test_brief_goes_into_every_call_after_the_corpus(tmp_path):
+    cfg, eng, t = make(tmp_path)
+    cfg.brief = "# Example Bakery Ltd\nA 12-person bakery that sells online."
+    eng.run()
+    for p in t.payloads:
+        user = p["messages"][1]["content"]
+        assert "<brief>\n# Example Bakery Ltd" in user
+        assert user.index("</corpus>") < user.index("<brief>")
+
+
+def test_digest_reports_new_contradictions_flags_and_next(tmp_path):
+    from nightshift.digest import write
+    cfg, eng, t = make(tmp_path, max_calls=5)
+    eng.run(publish=lambda: build(cfg))
+    text, path = write(cfg)
+    assert path.exists() and path.parent.name == "digest"
+    assert "## What is new" in text and "[Retention](../research/retention.md)" in text
+    assert "retention differs" in text                       # the planner's contradiction
+    assert "quote not verified" in text                      # F1 in every report has a bad quote
+    assert "## Next questions" in text and "Withdrawal" in text   # queued, not yet researched
+    again, _ = write(cfg)
+    assert "- nothing new" in again                          # since the last digest
+    index = (cfg.vault_dir / "index.md").read_text()
+    build(cfg)
+    assert "digest/" in (cfg.vault_dir / "index.md").read_text()
+    assert "[[" not in index

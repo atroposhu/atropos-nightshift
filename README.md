@@ -1,0 +1,169 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/atropos-logo-feher.svg">
+    <img src="docs/img/atropos-logo-fekete.svg" alt="Atropos" width="220">
+  </picture>
+</p>
+
+<h1 align="center">Atropos Nightshift</h1>
+
+<p align="center"><b>Atropos Nightshift is an open-source, self-feeding research loop on SubQ Savant: it grows a
+knowledge base about your company or project overnight, reads whole sources in one request, checks its own
+citations, and decides by itself what to research next.</b></p>
+
+<p align="center">
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#why-this-needs-long-context">Why long context</a> ·
+  <a href="#how-it-uses-subq-savant">How it uses SubQ Savant</a> ·
+  <a href="#the-numbers">Numbers</a> ·
+  <a href="examples/eu-sme-rulebook/vault/index.md">The demo knowledge base</a> ·
+  <a href="AGENTS.md">AGENTS.md</a>
+</p>
+
+---
+
+This is how we built our own self-feeding knowledge base that knows our company. Nightshift is the general
+version of it.
+
+You give it two things: **your sources** (documents, code, legal texts, exported web pages) and a short
+**`brief.md`**: who you are, what you want to know, which questions are open. Then it runs on its own, for
+hours or days, until the limits you set:
+
+1. **Plan.** In one request, Savant reads the whole knowledge base so far together with the sources. It finds
+   gaps, contradictions and open questions, and decides what to research next. This is the self-feeding part:
+   it learns from its own results what it still has to find out.
+2. **Research.** Each task reads its whole source set in one request and writes a cited report.
+3. **Check.** A sceptical second call reviews the report. The machine re-checks every citation (does the
+   document and line exist, is the quote verbatim) and flags what it cannot verify.
+4. **Remember.** Results go into the knowledge base: a plain Markdown folder with cross-links (comfortable in
+   Obsidian, but any Markdown reader or git works). Only changed pages are written. The ledger logs every token.
+5. **Morning.** `nightshift digest` tells you what is new, what contradicts what, what was flagged, and what
+   the next question is. You read what changed and decide what to act on. Nightshift itself only writes
+   knowledge: it never sends, files or decides anything.
+
+There are no summaries in the loop and no vector store: **the agent's memory is the request.**
+
+The demo in this repository grows a knowledge base for a fictional 14-person company
+([`brief.md`](examples/eu-sme-rulebook/brief.md)) from the **EU SME rulebook**: 77 EU acts in English (GDPR,
+AI Act, DSA, Data Act, NIS2, Cyber Resilience Act, VAT and ViDA, e-invoicing, consumer and product law,
+employment directives), about 2.7M tokens.
+
+## Why this needs long context
+
+<!-- RESULTS:BENCH -->
+
+## Quickstart
+
+```bash
+pip install git+https://github.com/atroposhu/atropos-nightshift      # Python 3.12, no dependencies
+export SUBQ_API_KEY=...                                               # from console.subq.ai
+nightshift run -c examples/eu-sme-rulebook/nightshift.toml            # run from a clone of this repo
+```
+
+In the morning: `nightshift digest -c <config>`. Before spending a call, `nightshift estimate -c <config>`
+prints the token size of every topic and of the planner memory.
+
+For your own company or project: copy [`examples/eu-sme-rulebook/nightshift.toml`](examples/eu-sme-rulebook/nightshift.toml)
+and [`brief.md`](examples/eu-sme-rulebook/brief.md), point `[sources] root` at your folder, describe yourself
+in the brief, and write a few starting `[[topic]]` questions. The planner takes it from there.
+
+| Command | What it does | Calls the model |
+| :- | :- | :- |
+| `nightshift run -c <config>` | the loop: plan, research, check, remember; then a digest | yes |
+| `nightshift digest -c <config>` | what is new, contradicted, flagged, and the next questions | no |
+| `nightshift estimate -c <config>` | token sizes of sources, topics and planner memory | no |
+| `nightshift publish -c <config>` | rebuild the knowledge base from the run state | no |
+| `nightshift verify <answer.md> --corpus <dir>` | check the citations and quotes of any answer | no |
+| `nightshift ledger <ledger.jsonl>` | daily token and citation summary | no |
+| `nightshift mask <files>` | scan files for secrets and personal data (counts only) | no |
+| `nightshift bench prepare/run/score` | the long-context benchmark below | `run` only |
+
+## How it works
+
+![Architecture](docs/img/architecture.svg)
+
+| Step | What happens | Code |
+| :- | :- | :- |
+| Brief | `brief.md` goes into every request after the sources: the work stays about you. | [`config.py`](nightshift/config.py) |
+| Mask | Keys, tokens, passwords, e-mail addresses, IBANs, card and phone numbers become `[MASK:kind]` before anything leaves the machine. | [`masking.py`](nightshift/masking.py) |
+| Research | Each task reads its sources with line numbers and writes a report plus JSON findings, each with a verbatim quote. | [`engine.py`](nightshift/engine.py) |
+| Review | A second call re-reads the sources and judges every finding: holds, wrong or unclear. | [`prompts.py`](nightshift/prompts.py) |
+| Check | Every `path:line` must exist; every quote must be verbatim within three lines of its location. | [`citations.py`](nightshift/citations.py) |
+| Plan | One request: all sources + all reports + all reviews. Output: contradictions, gaps, next tasks. | [`engine.py`](nightshift/engine.py) |
+| Queue | Parallel calls under a shared in-flight token budget, with back-off on 429 and 5xx, a call cap and a hard stop time. | [`budget.py`](nightshift/budget.py), [`client.py`](nightshift/client.py) |
+| Remember | A Markdown knowledge base with cross-links; only changed pages are written, nothing is deleted. A ledger line per call. | [`publish.py`](nightshift/publish.py), [`ledger.py`](nightshift/ledger.py) |
+| Digest | The morning summary: new pages, contradictions, flagged claims, next questions. | [`digest.py`](nightshift/digest.py) |
+
+More in [docs/architecture.md](docs/architecture.md).
+
+## How it uses SubQ Savant
+
+Every model call in Nightshift is a SubQ Savant call (`subq-savant-1.4`, Chat Completions, streamed, reasoning
+effort `high`), through [`nightshift/client.py`](nightshift/client.py). Savant does all the reading and writing:
+
+- **The planner is the long-context part.** It gets the complete source corpus and every report and review
+  the run has produced, in a fixed order, in one request: about 2.8M tokens on the demo, growing with every
+  round, inside Savant's 4M-token window. Its job needs all of it at once: to say that report 4 contradicts
+  report 1, or that no report has looked at Article 30 of an act, it has to see both reports, the act and
+  everything else.
+- **Research and review calls** read whole acts rather than chunks (130k to 420k tokens per topic on the demo),
+  so a report can compare provisions across a set of laws.
+- **The benchmark** puts the whole 2.7M-token corpus into one request (arm A) and compares it with 128k
+  windows and with retrieval, using the same Savant model, the same prompt and the same effort.
+
+We use nothing else: no embeddings, no other model, no summariser. The only code that touches the network is
+`HttpTransport` in `client.py`.
+
+## The numbers
+
+<!-- RESULTS:LEDGER -->
+
+## The demo: the EU SME rulebook
+
+> **Not legal advice.** The vault is a research aid written by a language model from the official texts. Only
+> the texts published in the Official Journal of the EU are authentic. Read the cited provision before you rely
+> on anything, and ask a lawyer where it matters.
+
+<!-- RESULTS:DEMO -->
+
+**Sources and reuse.** The acts are fetched in English from the Publications Office of the European Union
+(`https://publications.europa.eu/resource/celex/<CELEX>`; the list with CELEX numbers is in
+[`sources.toml`](examples/eu-sme-rulebook/sources.toml), the fetcher is
+[`fetch.py`](examples/eu-sme-rulebook/fetch.py)). They are reused under Commission Decision 2011/833/EU on the
+reuse of Commission documents, which allows reuse for commercial or non-commercial purposes, free of charge and
+without an individual application (Article 4), on the condition of acknowledging the source (Article 6). Source:
+© European Union, https://eur-lex.europa.eu. The plain-text versions here are not the authentic texts, and the
+EU institutions are not responsible for this project. Details:
+[`examples/eu-sme-rulebook/README.md`](examples/eu-sme-rulebook/README.md).
+
+## Honest limits
+
+<!-- RESULTS:LIMITS -->
+
+## Repository map
+
+| Path | What |
+| :- | :- |
+| [`nightshift/`](nightshift/) | the package (standard library only) |
+| [`tests/`](tests/) | fast tests with a fake SubQ transport (`python -m pytest -q`) |
+| [`examples/eu-sme-rulebook/`](examples/eu-sme-rulebook/) | demo corpus, config, benchmark, run state and vault |
+| [`docs/architecture.md`](docs/architecture.md) | how the loop, the limits and the state work |
+| [`docs/benchmark.md`](docs/benchmark.md) | the pre-registered benchmark and its results |
+| [`docs/ledger.md`](docs/ledger.md) | our team's Savant usage, day by day |
+| [`AGENTS.md`](AGENTS.md) | instructions for coding agents |
+
+## Built by Atropos
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/atropos-logo-feher.svg">
+    <img src="docs/img/atropos-logo-fekete.svg" alt="Atropos" width="140">
+  </picture>
+</p>
+
+Atropos builds an AI back office for small and medium-sized companies in Europe: it reads what comes in, does
+the work, and waits for a person to approve what goes out. Nightshift is the self-feeding research loop we
+built to grow a knowledge base that knows our own company, and then made general. MIT licensed, see [LICENSE](LICENSE).
+
+SubQ and SubQ Savant are names of Subquadratic Inc., used here only to describe what the project runs on. This
+project is not affiliated with or endorsed by Subquadratic.

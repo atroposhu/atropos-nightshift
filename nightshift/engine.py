@@ -60,7 +60,8 @@ class Engine:
                  retry_pauses: tuple[float, ...] | None = None, forbidden: list[str] | None = None):
         self.cfg = cfg
         self.client = client
-        self.budget = budget or InflightBudget(cfg.state_dir / "budget", cfg.max_inflight_tokens)
+        self.budget = budget or InflightBudget(cfg.state_dir / "budget", cfg.max_inflight_tokens,
+                                              max_requests=cfg.max_concurrent_requests)
         self.now = now
         self.log = log
         self.retry_pauses = retry_pauses
@@ -178,6 +179,9 @@ class Engine:
 
     # ------------------------------------------------------------------ roles
 
+    def _brief(self) -> str:
+        return prompts.BRIEF.format(brief=self.cfg.brief) if self.cfg.brief else ""
+
     def task_corpus(self, task: Task) -> Corpus:
         if not task.sources:
             return self.corpus
@@ -191,7 +195,7 @@ class Engine:
 
     def research(self, task: Task) -> None:
         sub = self.task_corpus(task)
-        user = (f"<corpus>\n{sub.render()}\n</corpus>\n\n"
+        user = (f"<corpus>\n{sub.render()}\n</corpus>\n\n" + self._brief()
                 + prompts.RESEARCH.format(title=task.title, question=task.question, evidence_rules=prompts.EVIDENCE_RULES))
         done, _, cites, findings = self._complete_and_check("research", task.id, user, self.cfg.effort, sub.lines(), "findings")
         self._write_result("reports", task, done, cites, findings, sources=[d.path for d in sub.documents])
@@ -201,7 +205,7 @@ class Engine:
         sub = self.task_corpus(task)
         doc = Document(f"reports/{task.id}.md", report.read_text(encoding="utf-8").rstrip("\n").split("\n"))
         corpus = Corpus([*sub.documents, doc])
-        user = (f"<corpus>\n{corpus.render()}\n</corpus>\n\n"
+        user = (f"<corpus>\n{corpus.render()}\n</corpus>\n\n" + self._brief()
                 + prompts.SKEPTIC.format(report_path=doc.path, evidence_rules=prompts.EVIDENCE_RULES))
         done, data, cites, findings = self._complete_and_check("skeptic", task.id, user, self.cfg.effort, corpus.lines(), "verdicts")
         verdicts = [v for v in data.get("verdicts", []) if isinstance(v, dict)] if data else []
@@ -211,6 +215,7 @@ class Engine:
     def _write_result(self, folder: str, task: Task, done: Completion, cites: dict, findings: dict | None,
                       sources: list[str], extra: dict | None = None) -> None:
         meta = {
+            "finished_at": self.now().isoformat(timespec="seconds"),
             "task": task.to_dict(), "sources": sources, "citations": cites, "checked": findings,
             "usage": {"input_tokens": done.input_tokens, "output_tokens": done.output_tokens, "total_s": done.total_s},
             **(extra or {}),
@@ -233,7 +238,7 @@ class Engine:
     def plan(self, round_no: int) -> list[Task]:
         memory, full = self.planner_memory()
         done_ids = ", ".join(f"{t.id} ({t.title})" for t in self.tasks()) or "nothing yet"
-        user = (f"<corpus>\n{memory.render()}\n</corpus>\n\n"
+        user = (f"<corpus>\n{memory.render()}\n</corpus>\n\n" + self._brief()
                 + prompts.PLANNER.format(project=self.cfg.name, max_tasks=self.cfg.tasks_per_round,
                                          max_sources=MAX_SOURCES_PER_TASK, done=done_ids,
                                          evidence_rules=prompts.EVIDENCE_RULES))
@@ -246,7 +251,8 @@ class Engine:
         (self.state / "planner").mkdir(parents=True, exist_ok=True)
         (self.state / "planner" / f"{name}.md").write_text(done.text.rstrip() + "\n", encoding="utf-8")
         (self.state / "planner" / f"{name}.json").write_text(json.dumps({
-            "round": round_no, "memory_documents": len(memory.documents), "full_sources_in_memory": full,
+            "round": round_no, "finished_at": self.now().isoformat(timespec="seconds"),
+            "memory_documents": len(memory.documents), "full_sources_in_memory": full,
             "usage": {"input_tokens": done.input_tokens, "output_tokens": done.output_tokens, "total_s": done.total_s},
             "citations": cites, "checked": checked, "accepted": [t.to_dict() for t in accepted], "rejected": rejected,
         }, indent=1, ensure_ascii=False), encoding="utf-8")

@@ -20,6 +20,7 @@ class Topic:
 class Config:
     base: Path
     name: str = "Nightshift project"
+    brief: str = ""
     disclaimer: str = ""
     model: str = "subq-savant-1.4"
     api_base: str = "https://api.subq.ai/v1"
@@ -28,6 +29,7 @@ class Config:
     max_output_tokens: int | None = None
     bytes_per_token: float = 3.6
     max_inflight_tokens: int = 4_500_000
+    max_concurrent_requests: int = 9
     max_input_tokens: int = 3_700_000
     max_calls: int = 40
     stop_at: dt.datetime | None = None
@@ -60,6 +62,12 @@ def load(path: Path) -> Config:
         stop_at = dt.datetime.fromisoformat(stop_at)
     if isinstance(stop_at, dt.datetime) and stop_at.tzinfo is None:
         raise ValueError("limits.stop_at needs a UTC offset, for example 2026-12-14T06:00:00+01:00")
+    brief = ""
+    if project.get("brief"):
+        brief_path = (base / project["brief"]).resolve()
+        if not brief_path.exists():
+            raise ValueError(f"project.brief not found: {brief_path}")
+        brief = brief_path.read_text(encoding="utf-8").strip()
     topics = [Topic(t["id"], t.get("title", t["id"]), t["question"], list(t.get("sources", [])))
               for t in data.get("topic", [])]
     ids = [t.id for t in topics]
@@ -68,6 +76,7 @@ def load(path: Path) -> Config:
     return Config(
         base=base,
         name=project.get("name", "Nightshift project"),
+        brief=brief,
         disclaimer=project.get("disclaimer", ""),
         model=model.get("name", "subq-savant-1.4"),
         api_base=model.get("api_base", "https://api.subq.ai/v1"),
@@ -76,6 +85,7 @@ def load(path: Path) -> Config:
         max_output_tokens=model.get("max_output_tokens"),
         bytes_per_token=float(model.get("bytes_per_token", 3.6)),
         max_inflight_tokens=int(limits.get("max_inflight_tokens", 4_500_000)),
+        max_concurrent_requests=int(limits.get("max_concurrent_requests", 9)),
         max_input_tokens=int(limits.get("max_input_tokens", 3_700_000)),
         max_calls=int(limits.get("max_calls", 40)),
         stop_at=stop_at,
