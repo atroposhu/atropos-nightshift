@@ -32,7 +32,7 @@ the full sources, and the planner page says so. On the demo corpus it never had 
 
 | Mechanism | Where | What it does |
 | :- | :- | :- |
-| In-flight budget | `budget.py` | Reserves the estimated input tokens and a request slot before a call; waits when either account limit (5M tokens, 10 requests in flight) would be exceeded. File-locked, so several processes can share one budget (`NIGHTSHIFT_BUDGET_DIR`). |
+| In-flight budget | `budget.py` | Reserves the estimated input tokens and a request slot for each attempt of a call (nothing is held during a back-off); waits when either account limit (5M tokens, 10 requests in flight) would be exceeded. File-locked, so several processes can share one budget (`NIGHTSHIFT_BUDGET_DIR`). |
 | Retries | `client.with_retries` | 429, 5xx, network errors and empty answers retry the whole call after 60, 180, 300, 600 s. |
 | Hard stops | `Engine._guard` | No call starts after `stop_at` or beyond `max_calls`; checked again after the budget wait. |
 | Masking | `masking.py` | API keys, tokens, private keys, connection strings, password assignments, e-mail addresses, IBANs (checksum), card numbers (Luhn), phone numbers. The key itself is always masked. |

@@ -11,7 +11,7 @@ from . import ledger
 from .config import Config
 from .vault import VaultWriter, front_matter
 
-NOTICE = ("> [!note] Machine-written\n> Written by SubQ Savant inside an Atropos Nightshift run. Every quote below "
+NOTICE = ("> [!NOTE]\n> **Machine-written.**\n> Written by SubQ Savant inside an Atropos Nightshift run. Every quote below "
           "was checked by a machine against the sources; the reading of the law was not. {disclaimer}\n")
 
 

@@ -152,3 +152,14 @@ def test_digest_reports_new_contradictions_flags_and_next(tmp_path):
     build(cfg)
     assert "digest/" in (cfg.vault_dir / "index.md").read_text()
     assert "[[" not in index
+
+
+def test_budget_is_not_held_during_back_off(tmp_path):
+    from nightshift.client import TransientError
+    cfg, eng, t = make(tmp_path)
+    t.failures = [TransientError("HTTP 429")]
+    seen = []
+    eng.retry_pauses = (0,)
+    eng.sleep = lambda s: seen.append(eng.budget.in_flight())
+    eng.call("research", "x", "<corpus>\n=== a.txt ===\n1| hi\n</corpus>", "low")
+    assert seen == [0]

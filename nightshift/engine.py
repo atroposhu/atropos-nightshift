@@ -12,13 +12,14 @@ import datetime as dt
 import json
 import re
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
 from . import ledger, prompts
-from .budget import InflightBudget
+from .budget import BudgetTimeout, InflightBudget
 from .citations import check_citations, check_findings, extract_json, resolve
 from .client import Completion, NightshiftError, SubQClient, with_retries
 from .config import Config
@@ -65,6 +66,7 @@ class Engine:
         self.now = now
         self.log = log
         self.retry_pauses = retry_pauses
+        self.sleep = time.sleep
         self.masker = Masker(forbidden=list(forbidden or []))
         self._corpus: Corpus | None = None
         self._lock = threading.Lock()
@@ -132,20 +134,28 @@ class Engine:
             raise NightshiftError(f"{role} {task_id}: about {tokens:,} tokens, above max_input_tokens")
         self._guard()
         entry = {"role": role, "task": task_id, "model": self.cfg.model, "estimated_tokens": tokens}
-        with self.budget.reserve(tokens):
-            with self._lock:
-                self._guard()
-                self.calls_made += 1
-            entry["time"] = self.now().isoformat(timespec="seconds")
-            self.log(f"call  {role:8} {task_id} (~{tokens:,} tokens)")
+        with self._lock:
+            self._guard()
+            self.calls_made += 1
+        entry["time"] = self.now().isoformat(timespec="seconds")
+        self.log(f"call  {role:8} {task_id} (~{tokens:,} tokens)")
+
+        def attempt() -> Completion:
+            # The budget is reserved per attempt, so a call waiting out a back-off holds nothing.
             try:
-                kwargs = {} if self.retry_pauses is None else {"pauses": self.retry_pauses}
-                done = with_retries(
-                    lambda: self.client.complete(prompts.SYSTEM, user, effort, self.cfg.max_output_tokens),
-                    log=self.log, **kwargs)
-            except NightshiftError as e:
-                ledger.append(self.cfg.ledger_path, {**entry, "error": str(e)[:300]})
-                raise
+                with self.budget.reserve(tokens):
+                    if self.cfg.stop_at and self.now() >= self.cfg.stop_at:
+                        raise StopRun(f"stop_at {self.cfg.stop_at.isoformat()} reached")
+                    return self.client.complete(prompts.SYSTEM, user, effort, self.cfg.max_output_tokens)
+            except BudgetTimeout as e:
+                raise NightshiftError(str(e)) from None
+
+        try:
+            kwargs = {} if self.retry_pauses is None else {"pauses": self.retry_pauses}
+            done = with_retries(attempt, log=self.log, sleep=self.sleep, **kwargs)
+        except NightshiftError as e:
+            ledger.append(self.cfg.ledger_path, {**entry, "error": str(e)[:300]})
+            raise
         entry.update({
             "input_tokens": done.input_tokens, "output_tokens": done.output_tokens,
             "cached_tokens": done.cached_tokens, "first_token_s": done.first_token_s,

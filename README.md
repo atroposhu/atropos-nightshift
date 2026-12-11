@@ -155,7 +155,24 @@ We use nothing else: no embeddings, no other model, no summariser. The only code
 
 ## The numbers
 
-<!-- RESULTS:LEDGER -->
+Before it was a public tool, Nightshift's parts ran for ten days inside our team. Every call is in the
+ledger ([docs/ledger.md](docs/ledger.md), [`data/ledger-summary.json`](data/ledger-summary.json)):
+
+| | |
+| :- | -: |
+| SubQ Savant calls | 1,661 |
+| Input tokens read | 956,191,866 |
+| Output tokens written | 49,370,702 |
+| Calls over 1M input tokens | 318 |
+| Largest single request | 3,321,792 tokens |
+| `path:line` citations checked by machine | 96,070, of which 87,188 (90.8%) pointed to a real document and line |
+
+One honest line about accounts: our team has two SubQ accounts, the founder's early waitlist account and the
+company account, used by the same team; the numbers above are both together. Every call for this contest
+(the benchmark and the demo in this repository) ran on the company account only.
+
+The 9.2% of citations that pointed nowhere is exactly why Nightshift checks every citation by machine and
+flags what fails, instead of trusting the model.
 
 ## The demo: the EU SME rulebook
 
