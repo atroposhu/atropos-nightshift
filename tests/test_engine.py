@@ -166,3 +166,31 @@ def test_budget_is_not_held_during_back_off(tmp_path):
     eng.sleep = lambda s: seen.append(eng.budget.in_flight())
     eng.call("research", "x", "<corpus>\n=== a.txt ===\n1| hi\n</corpus>", "low")
     assert seen == [0]
+
+
+def test_every_attempt_counts_against_max_calls_and_goes_in_the_ledger(tmp_path):
+    from nightshift.client import TransientError
+    from nightshift.engine import StopRun
+    import pytest
+    cfg, eng, t = make(tmp_path, max_calls=1)
+    t.failures = [TransientError("empty answer")] * 4
+    eng.retry_pauses = (0, 0, 0, 0)
+    eng.sleep = lambda s: None
+    with pytest.raises(StopRun):
+        eng.call("research", "x", "<corpus>\n=== a.txt ===\n1| hi\n</corpus>", "low")
+    assert len(t.payloads) == 1 and eng.calls_made == 1
+    lines = ledger.read(cfg.ledger_path)
+    assert len(lines) == 1 and "empty answer" in lines[0]["error"]
+
+
+def test_retries_spend_the_cap_and_failed_attempts_are_logged(tmp_path):
+    from nightshift.client import TransientError
+    cfg, eng, t = make(tmp_path, max_calls=3)
+    t.failures = [TransientError("HTTP 429"), TransientError("HTTP 503")]
+    eng.retry_pauses = (0, 0, 0)
+    eng.sleep = lambda s: None
+    done, entry = eng.call("research", "x", "<corpus>\n=== a.txt ===\n1| hi\n</corpus>", "low")
+    assert len(t.payloads) == 3 and eng.calls_made == 3
+    errors = [e["error"] for e in ledger.read(cfg.ledger_path)]
+    assert errors == ["HTTP 429", "HTTP 503"]          # the successful attempt is written by the caller
+    assert entry["attempt"] == 3 and entry["error"] is None

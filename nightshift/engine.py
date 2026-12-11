@@ -134,29 +134,33 @@ class Engine:
         if tokens > self.cfg.max_input_tokens:
             raise NightshiftError(f"{role} {task_id}: about {tokens:,} tokens, above max_input_tokens")
         self._guard()
-        entry = {"role": role, "task": task_id, "model": self.cfg.model, "estimated_tokens": tokens}
-        with self._lock:
-            self._guard()
-            self.calls_made += 1
-        entry["time"] = self.now().isoformat(timespec="seconds")
+        base = {"role": role, "task": task_id, "model": self.cfg.model, "estimated_tokens": tokens}
         self.log(f"call  {role:8} {task_id} (~{tokens:,} tokens)")
+        attempts = 0
+        entry: dict = {}
 
         def attempt() -> Completion:
-            # The budget is reserved per attempt, so a call waiting out a back-off holds nothing.
+            # Every HTTP attempt is a call: it spends the cap, reserves the budget and gets a ledger line,
+            # because the provider may have processed (and counted) a request whose answer never arrived.
+            nonlocal attempts, entry
+            with self._lock:
+                self._guard()
+                self.calls_made += 1
+            attempts += 1
+            entry = {**base, "attempt": attempts, "time": self.now().isoformat(timespec="seconds")}
             try:
+                # The budget is held only while the request runs, never during a back-off.
                 with self.budget.reserve(tokens):
-                    if self.cfg.stop_at and self.now() >= self.cfg.stop_at:
-                        raise StopRun(f"stop_at {self.cfg.stop_at.isoformat()} reached")
                     return self.client.complete(prompts.SYSTEM, user, effort, self.cfg.max_output_tokens)
             except BudgetTimeout as e:
+                ledger.append(self.cfg.ledger_path, {**entry, "error": str(e)[:300]})
                 raise NightshiftError(str(e)) from None
+            except NightshiftError as e:
+                ledger.append(self.cfg.ledger_path, {**entry, "error": str(e)[:300]})
+                raise
 
-        try:
-            kwargs = {} if self.retry_pauses is None else {"pauses": self.retry_pauses}
-            done = with_retries(attempt, log=self.log, sleep=self.sleep, **kwargs)
-        except NightshiftError as e:
-            ledger.append(self.cfg.ledger_path, {**entry, "error": str(e)[:300]})
-            raise
+        kwargs = {} if self.retry_pauses is None else {"pauses": self.retry_pauses}
+        done = with_retries(attempt, log=self.log, sleep=self.sleep, **kwargs)
         entry.update({
             "input_tokens": done.input_tokens, "output_tokens": done.output_tokens,
             "cached_tokens": done.cached_tokens, "first_token_s": done.first_token_s,
