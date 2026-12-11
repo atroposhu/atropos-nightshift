@@ -78,11 +78,11 @@ def summary(entries: list[dict]) -> dict:
 
 
 def markdown_table(days: list[dict]) -> str:
-    rows = ["| Day | Calls | Input tokens | Output tokens | Max input | Calls over 1M | Model hours | Citations (valid / total) |",
+    rows = ["| Day | Requests answered | Input tokens | Output tokens | Max input | Calls over 1M | Model hours | Citations (valid / total) |",
             "| :- | -: | -: | -: | -: | -: | -: | -: |"]
     for d in days:
         rows.append(
-            f"| {d['day']} | {d['calls']:,} | {d['input_tokens']:,} | {d['output_tokens']:,} | {d['max_input_tokens']:,} "
+            f"| {d['day']} | {d['succeeded']:,} | {d['input_tokens']:,} | {d['output_tokens']:,} | {d['max_input_tokens']:,} "
             f"| {d['calls_over_1m']:,} | {d['model_hours']} | {d['citations_valid']:,} / {d['citations_total']:,} |"
         )
     return "\n".join(rows)

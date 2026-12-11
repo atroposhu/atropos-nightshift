@@ -38,20 +38,22 @@ def blocks(d: dict) -> dict[str, str]:
     w, a = d["window_totals"], d["totals"]
     since, to = _day(d["window"]["from"]), _stamp(d["window"]["to"])
     pct = 100 * a["citations_valid"] / a["citations_total"] if a["citations_total"] else 0
-    team = f"""| | |
+    vpct = 100 * w["citations_valid"] / w["citations_total"] if w["citations_total"] else 0
+    team = f"""| Since {since} | Our team |
 | :- | -: |
-| SubQ Savant calls | at least {a['calls']:,} |
-| Input tokens read | about {_m(a['input_tokens'])} |
-| Output tokens written | about {_m(a['output_tokens'])} |
-| Calls over 1M input tokens | at least {a['calls_over_1m']:,} |
-| Largest single request | {a['max_input_tokens']:,} tokens |
-| `path:line` citations checked by machine | {a['citations_total']:,}, of which {a['citations_valid']:,} ({pct:.1f}%) pointed to a real document and line |
+| SubQ Savant requests answered | {w['succeeded']:,}+ |
+| Input tokens read | about {_m(w['input_tokens'])} |
+| Requests over 1M input tokens | {w['calls_over_1m']:,}+ |
+| Largest single request | {w['max_input_tokens']:,} tokens |
+| `path:line` citations checked by machine | {w['citations_total']:,} |
+| ... of which pointed to a real document and line | {w['citations_valid']:,} ({vpct:.1f}%) |
 
-From 2 December 2026 to {to}, including our contest runs (the benchmark and demo in this repository, and our
-second entry). A few calls are missing from the ledgers (runs we moved between processes), so the counts are
-lower bounds.
+From {since} to {to}, both accounts together, including our contest runs (the benchmark and demo in this
+repository, and our second entry). "Answered" counts requests that returned an answer; a few calls are
+missing from the ledgers (runs we moved between processes), so these are lower bounds. The longer view from
+2 December, day by day: [docs/ledger.md](docs/ledger.md).
 
-The {100 - pct:.1f}% of citations that pointed nowhere is exactly why Nightshift checks every citation by machine
+The {100 - vpct:.1f}% of citations that pointed nowhere is exactly why Nightshift checks every citation by machine
 and flags what fails, instead of trusting the model."""
     price = f"""**Why it is affordable.** Re-reading the whole knowledge base every night only makes sense at Savant's price.
 Our team's {_m(w['input_tokens'])} input tokens from {since} to {to} would have cost **about
@@ -61,11 +63,14 @@ output; the free week meant we paid nothing). SubQ describes Savant as working "
     ledger = f"""Export time: {d['exported_at']}. The totals are both accounts together and include the contest runs
 (this benchmark and demo, and our second entry); a few calls are missing from the ledgers, so the counts are lower bounds.
 
-| | Calls | Input tokens | Output tokens | Calls over 1M | Calls over 3M | Median input | Model hours | Citations valid / total | List price |
-| :- | -: | -: | -: | -: | -: | -: | -: | -: | -: |
-| Since 2 December | {a['calls']:,} | {a['input_tokens']:,} | {a['output_tokens']:,} | {a['calls_over_1m']:,} | {a['calls_over_3m']:,} | {a['median_input_tokens']:,} | {a['model_hours']} | {a['citations_valid']:,} / {a['citations_total']:,} | USD {a['list_price_usd']:,.2f} |
-| Since {since} | {w['calls']:,} | {w['input_tokens']:,} | {w['output_tokens']:,} | {w['calls_over_1m']:,} | {w['calls_over_3m']:,} | {w['median_input_tokens']:,} | {w['model_hours']} | {w['citations_valid']:,} / {w['citations_total']:,} | USD {w['list_price_usd']:,.2f} |
+| Window | Requests answered | Failed | Input tokens | Output tokens | Over 1M | Over 3M | Median input | Model hours | Citations valid / total | List price |
+| :- | -: | -: | -: | -: | -: | -: | -: | -: | -: | -: |
+| Since 2 December 2026 | {a['succeeded']:,} | {a['failed']:,} | {a['input_tokens']:,} | {a['output_tokens']:,} | {a['calls_over_1m']:,} | {a['calls_over_3m']:,} | {a['median_input_tokens']:,} | {a['model_hours']} | {a['citations_valid']:,} / {a['citations_total']:,} | USD {a['list_price_usd']:,.2f} |
+| Since {since} | {w['succeeded']:,} | {w['failed']:,} | {w['input_tokens']:,} | {w['output_tokens']:,} | {w['calls_over_1m']:,} | {w['calls_over_3m']:,} | {w['median_input_tokens']:,} | {w['model_hours']} | {w['citations_valid']:,} / {w['citations_total']:,} | USD {w['list_price_usd']:,.2f} |
 
+"Requests answered" counts requests that returned an answer ("Failed" ended with an error; a few more were cut
+off without one and are in neither column). "Over 1M" counts answered requests with more than a million input
+tokens. "Citations" counts every answer, including the failed ones that still reported citations.
 "Model hours" is the summed wall-clock time of the calls; calls ran in parallel. A citation is "valid" when
 the cited document and line exist; whether the cited line supports the claim is checked separately (quotes)
 and by the sceptical review. List price: SubQ's published Savant rates, USD 0.10 per million input tokens,

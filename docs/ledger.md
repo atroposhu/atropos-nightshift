@@ -19,11 +19,14 @@ benchmark and the demo in this repository) ran on the company account only.
 Export time: 2026-12-11T23:45:24+01:00. The totals are both accounts together and include the contest runs
 (this benchmark and demo, and our second entry); a few calls are missing from the ledgers, so the counts are lower bounds.
 
-| | Calls | Input tokens | Output tokens | Calls over 1M | Calls over 3M | Median input | Model hours | Citations valid / total | List price |
-| :- | -: | -: | -: | -: | -: | -: | -: | -: | -: |
-| Since 2 December | 1,897 | 1,011,404,064 | 56,193,430 | 327 | 13 | 147,368 | 264.6 | 91,154 / 100,380 | USD 127.78 |
-| Since 7 December 2026 | 1,862 | 1,001,174,817 | 55,940,745 | 325 | 13 | 147,368 | 262.5 | 91,045 / 100,271 | USD 127.05 |
+| Window | Requests answered | Failed | Input tokens | Output tokens | Over 1M | Over 3M | Median input | Model hours | Citations valid / total | List price |
+| :- | -: | -: | -: | -: | -: | -: | -: | -: | -: | -: |
+| Since 2 December 2026 | 1,865 | 7 | 1,011,404,064 | 56,193,430 | 327 | 13 | 147,368 | 264.6 | 91,154 / 100,380 | USD 127.78 |
+| Since 7 December 2026 | 1,837 | 7 | 1,001,174,817 | 55,940,745 | 325 | 13 | 147,368 | 262.5 | 91,045 / 100,271 | USD 127.05 |
 
+"Requests answered" counts requests that returned an answer ("Failed" ended with an error; a few more were cut
+off without one and are in neither column). "Over 1M" counts answered requests with more than a million input
+tokens. "Citations" counts every answer, including the failed ones that still reported citations.
 "Model hours" is the summed wall-clock time of the calls; calls ran in parallel. A citation is "valid" when
 the cited document and line exist; whether the cited line supports the claim is checked separately (quotes)
 and by the sceptical review. List price: SubQ's published Savant rates, USD 0.10 per million input tokens,
@@ -32,16 +35,16 @@ cached tokens, so the price is (input minus cached) at 0.10, plus cached at 0.01
 
 ## Day by day
 
-| Day | Calls | Input tokens | Output tokens | Max input | Calls over 1M | Model hours | Citations (valid / total) |
+| Day | Requests answered | Input tokens | Output tokens | Max input | Calls over 1M | Model hours | Citations (valid / total) |
 | :- | -: | -: | -: | -: | -: | -: | -: |
-| 2026-12-02 | 13 | 1,123,957 | 5,218 | 164,052 | 0 | 0.1 | 15 / 15 |
-| 2026-12-03 | 18 | 7,192,183 | 147,645 | 1,197,396 | 2 | 1.9 | 62 / 62 |
+| 2026-12-02 | 11 | 1,123,957 | 5,218 | 164,052 | 0 | 0.1 | 15 / 15 |
+| 2026-12-03 | 13 | 7,192,183 | 147,645 | 1,197,396 | 2 | 1.9 | 62 / 62 |
 | 2026-12-04 | 4 | 1,913,107 | 99,822 | 675,052 | 0 | 0.1 | 32 / 32 |
-| 2026-12-07 | 169 | 117,199,543 | 4,774,233 | 3,321,792 | 42 | 25.2 | 5,279 / 5,893 |
-| 2026-12-08 | 254 | 155,415,950 | 6,927,252 | 3,321,559 | 53 | 37.2 | 16,457 / 17,584 |
-| 2026-12-09 | 410 | 188,014,868 | 12,117,977 | 2,913,594 | 49 | 64.4 | 23,824 / 26,403 |
-| 2026-12-10 | 410 | 246,487,859 | 13,121,700 | 3,210,164 | 86 | 63.3 | 21,047 / 23,494 |
-| 2026-12-11 | 619 | 294,056,597 | 18,999,583 | 3,033,282 | 95 | 72.3 | 24,438 / 26,897 |
+| 2026-12-07 | 154 | 117,199,543 | 4,774,233 | 3,321,792 | 42 | 25.2 | 5,279 / 5,893 |
+| 2026-12-08 | 252 | 155,415,950 | 6,927,252 | 3,321,559 | 53 | 37.2 | 16,457 / 17,584 |
+| 2026-12-09 | 408 | 188,014,868 | 12,117,977 | 2,913,594 | 49 | 64.4 | 23,824 / 26,403 |
+| 2026-12-10 | 408 | 246,487,859 | 13,121,700 | 3,210,164 | 86 | 63.3 | 21,047 / 23,494 |
+| 2026-12-11 | 615 | 294,056,597 | 18,999,583 | 3,033,282 | 95 | 72.3 | 24,438 / 26,897 |
 <!-- /numbers:ledger -->
 
 ## The contest runs

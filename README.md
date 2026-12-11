@@ -159,22 +159,23 @@ We use nothing else: no embeddings, no other model, no summariser. The only code
 
 ## The numbers
 
-Before it was a public tool, Nightshift's parts ran inside our team, since 2 December 2026. Every call is in the
+Before it was a public tool, Nightshift's parts ran inside our team. Every call is in the
 ledger ([docs/ledger.md](docs/ledger.md), [`data/ledger-summary.json`](data/ledger-summary.json)):
 
 <!-- numbers:team -->
-| | |
+| Since 7 December 2026 | Our team |
 | :- | -: |
-| SubQ Savant calls | at least 1,897 |
-| Input tokens read | about 1.01 billion |
-| Output tokens written | about 56M |
-| Calls over 1M input tokens | at least 327 |
+| SubQ Savant requests answered | 1,837+ |
+| Input tokens read | about 1.00 billion |
+| Requests over 1M input tokens | 325+ |
 | Largest single request | 3,321,792 tokens |
-| `path:line` citations checked by machine | 100,380, of which 91,154 (90.8%) pointed to a real document and line |
+| `path:line` citations checked by machine | 100,271 |
+| ... of which pointed to a real document and line | 91,045 (90.8%) |
 
-From 2 December 2026 to 11 December 2026, 23:45 CET, including our contest runs (the benchmark and demo in this repository, and our
-second entry). A few calls are missing from the ledgers (runs we moved between processes), so the counts are
-lower bounds.
+From 7 December 2026 to 11 December 2026, 23:45 CET, both accounts together, including our contest runs (the benchmark and demo in this
+repository, and our second entry). "Answered" counts requests that returned an answer; a few calls are
+missing from the ledgers (runs we moved between processes), so these are lower bounds. The longer view from
+2 December, day by day: [docs/ledger.md](docs/ledger.md).
 
 The 9.2% of citations that pointed nowhere is exactly why Nightshift checks every citation by machine
 and flags what fails, instead of trusting the model.
