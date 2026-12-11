@@ -71,7 +71,7 @@ answer and the scoring: [docs/benchmark.md](docs/benchmark.md).
 
 <!-- numbers:price -->
 **Why it is affordable.** Re-reading the whole knowledge base every night only makes sense at Savant's price.
-Our team's 1.00 billion input tokens from 7 December 2026 to 11 December 2026, 23:42 CET would have cost **about
+Our team's 1.00 billion input tokens from 7 December 2026 to 11 December 2026, 23:45 CET would have cost **about
 USD 127 at SubQ's published list prices** (USD 0.10 per million input tokens, 0.01 cached, 0.50
 output; the free week meant we paid nothing). SubQ describes Savant as working "at 20x lower cost than Sonnet"
 (subq.ai, 11 December 2026).
@@ -164,14 +164,14 @@ ledger ([docs/ledger.md](docs/ledger.md), [`data/ledger-summary.json`](data/ledg
 <!-- numbers:team -->
 | | |
 | :- | -: |
-| SubQ Savant calls | at least 1,894 |
+| SubQ Savant calls | at least 1,897 |
 | Input tokens read | about 1.01 billion |
 | Output tokens written | about 56M |
 | Calls over 1M input tokens | at least 327 |
 | Largest single request | 3,321,792 tokens |
 | `path:line` citations checked by machine | 100,380, of which 91,154 (90.8%) pointed to a real document and line |
 
-From 2 December 2026 to 11 December 2026, 23:42 CET, including our contest runs (the benchmark and demo in this repository, and our
+From 2 December 2026 to 11 December 2026, 23:45 CET, including our contest runs (the benchmark and demo in this repository, and our
 second entry). A few calls are missing from the ledgers (runs we moved between processes), so the counts are
 lower bounds.
 

@@ -16,13 +16,13 @@ company account, used by the same team; the numbers are both together, and every
 benchmark and the demo in this repository) ran on the company account only.
 
 <!-- numbers:ledger -->
-Export time: 2026-12-11T23:42:32+01:00. The totals are both accounts together and include the contest runs
+Export time: 2026-12-11T23:45:24+01:00. The totals are both accounts together and include the contest runs
 (this benchmark and demo, and our second entry); a few calls are missing from the ledgers, so the counts are lower bounds.
 
 | | Calls | Input tokens | Output tokens | Calls over 1M | Calls over 3M | Median input | Model hours | Citations valid / total | List price |
 | :- | -: | -: | -: | -: | -: | -: | -: | -: | -: |
-| Since 2 December | 1,894 | 1,011,210,483 | 56,146,867 | 327 | 13 | 147,469 | 264.4 | 91,154 / 100,380 | USD 127.74 |
-| Since 7 December 2026 | 1,859 | 1,000,981,236 | 55,894,182 | 325 | 13 | 147,469 | 262.3 | 91,045 / 100,271 | USD 127.00 |
+| Since 2 December | 1,897 | 1,011,404,064 | 56,193,430 | 327 | 13 | 147,368 | 264.6 | 91,154 / 100,380 | USD 127.78 |
+| Since 7 December 2026 | 1,862 | 1,001,174,817 | 55,940,745 | 325 | 13 | 147,368 | 262.5 | 91,045 / 100,271 | USD 127.05 |
 
 "Model hours" is the summed wall-clock time of the calls; calls ran in parallel. A citation is "valid" when
 the cited document and line exist; whether the cited line supports the claim is checked separately (quotes)
@@ -41,7 +41,7 @@ cached tokens, so the price is (input minus cached) at 0.10, plus cached at 0.01
 | 2026-12-08 | 254 | 155,415,950 | 6,927,252 | 3,321,559 | 53 | 37.2 | 16,457 / 17,584 |
 | 2026-12-09 | 410 | 188,014,868 | 12,117,977 | 2,913,594 | 49 | 64.4 | 23,824 / 26,403 |
 | 2026-12-10 | 410 | 246,487,859 | 13,121,700 | 3,210,164 | 86 | 63.3 | 21,047 / 23,494 |
-| 2026-12-11 | 616 | 293,863,016 | 18,953,020 | 3,033,282 | 95 | 72.1 | 24,438 / 26,897 |
+| 2026-12-11 | 619 | 294,056,597 | 18,999,583 | 3,033,282 | 95 | 72.3 | 24,438 / 26,897 |
 <!-- /numbers:ledger -->
 
 ## The contest runs
