@@ -78,4 +78,6 @@ SUBQ_API_KEY=... .venv/bin/nightshift run -c examples/eu-sme-rulebook/nightshift
   benchmark. Results go below the line in `docs/benchmark.md`.
 - Corpus files are verbatim official texts, except for whitespace and the em dash written as a hyphen.
 - House style for prose: no em dash (U+2014).
+- Usage numbers in README.md and docs/ledger.md sit between `<!-- numbers:... -->` markers and are rendered
+  from `data/ledger-summary.json` by `python scripts/render_numbers.py`; never edit them by hand.
 - Tests use `tests/fakes.py`; add a fake answer rather than calling the network.
