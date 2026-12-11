@@ -194,3 +194,23 @@ def test_retries_spend_the_cap_and_failed_attempts_are_logged(tmp_path):
     errors = [e["error"] for e in ledger.read(cfg.ledger_path)]
     assert errors == ["HTTP 429", "HTTP 503"]          # the successful attempt is written by the caller
     assert entry["attempt"] == 3 and entry["error"] is None
+
+
+def test_stop_at_is_checked_again_after_waiting_for_the_budget(tmp_path):
+    import contextlib
+    import pytest
+    from nightshift.engine import StopRun
+    start = dt.datetime(2026, 12, 14, 5, 59, tzinfo=dt.timezone.utc)
+    cfg, eng, t = make(tmp_path, stop_at=start + dt.timedelta(minutes=1))
+    clock = {"now": start}
+    eng.now = lambda: clock["now"]
+
+    @contextlib.contextmanager
+    def busy_budget(tokens):
+        clock["now"] = start + dt.timedelta(minutes=30)   # the shared budget stayed full past stop_at
+        yield
+
+    eng.budget.reserve = busy_budget
+    with pytest.raises(StopRun):
+        eng.call("research", "x", "<corpus>\n=== a.txt ===\n1| hi\n</corpus>", "low")
+    assert t.payloads == [] and eng.calls_made == 0

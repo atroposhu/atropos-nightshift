@@ -151,6 +151,12 @@ class Engine:
             try:
                 # The budget is held only while the request runs, never during a back-off.
                 with self.budget.reserve(tokens):
+                    # The wait for the shared budget can outlast stop_at: check the deadline again right before
+                    # sending. A request that was never sent does not count as a call.
+                    if self.cfg.stop_at and self.now() >= self.cfg.stop_at:
+                        with self._lock:
+                            self.calls_made -= 1
+                        raise StopRun(f"stop_at {self.cfg.stop_at.isoformat()} reached")
                     return self.client.complete(prompts.SYSTEM, user, effort, self.cfg.max_output_tokens)
             except BudgetTimeout as e:
                 ledger.append(self.cfg.ledger_path, {**entry, "error": str(e)[:300]})
