@@ -1,74 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 760" width="800" height="760" role="img" aria-labelledby="t d">
   <title id="t">Atropos Nightshift architecture</title>
-  <desc id="d">Sources are masked and fed to parallel research calls; each report gets a sceptical review and machine citation checks; the planner reads the whole corpus plus every report and review in one request and queues the next tasks; everything is written to a Markdown knowledge base, a ledger and a morning digest.</desc>
+  <desc id="d">The sources and brief.md feed a planner that reads the whole memory in one request. It queues research tasks; each report gets a sceptical review and machine checks of every citation, and the results feed the next plan. Everything is written to a Markdown knowledge base, a ledger and a morning digest.</desc>
   <style>
-    .bg { fill: #000000; }
-    .box { fill: #0C0C0C; stroke: #5E5E5E; stroke-width: 1.5; }
-    .hot { fill: #140700; stroke: #FF4B00; stroke-width: 2; }
-    .t { font-family: Inter, "Helvetica Neue", Arial, sans-serif; fill: #FFFFFF; font-size: 19px; font-weight: 500; letter-spacing: -0.01em; }
-    .s { font-family: Inter, "Helvetica Neue", Arial, sans-serif; fill: #A8A8A8; font-size: 14px; }
-    .o { font-family: Inter, "Helvetica Neue", Arial, sans-serif; fill: #FF6A2B; font-size: 14px; font-weight: 500; }
-    .l { stroke: #A8A8A8; stroke-width: 1.5; fill: none; }
-    .lo { stroke: #FF4B00; stroke-width: 2; fill: none; }
-    .grid { stroke: #222222; stroke-width: 1; }
+    .box { fill: #0C0C0C; stroke: #5E5E5E; stroke-width: 2; }
+    .hot { fill: #1A0900; stroke: #FF4B00; stroke-width: 3; }
+    .t { font-family: Inter, "Helvetica Neue", Arial, sans-serif; fill: #FFFFFF; font-size: 26px; font-weight: 500; }
+    .s { font-family: Inter, "Helvetica Neue", Arial, sans-serif; fill: #B8B8B8; font-size: 20px; }
+    .o { font-family: Inter, "Helvetica Neue", Arial, sans-serif; fill: #FF6A2B; font-size: 20px; font-weight: 500; }
+    .l { stroke: #A8A8A8; stroke-width: 2.5; fill: none; }
+    .lo { stroke: #FF4B00; stroke-width: 3; fill: none; }
   </style>
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#A8A8A8"/></marker>
-    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF4B00"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#A8A8A8"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF4B00"/></marker>
   </defs>
-  <rect class="bg" width="1200" height="600"/>
-  <g class="grid">
-    <line x1="100" y1="0" x2="100" y2="600"/><line x1="200" y1="0" x2="200" y2="600"/><line x1="300" y1="0" x2="300" y2="600"/>
-    <line x1="400" y1="0" x2="400" y2="600"/><line x1="500" y1="0" x2="500" y2="600"/><line x1="600" y1="0" x2="600" y2="600"/>
-    <line x1="700" y1="0" x2="700" y2="600"/><line x1="800" y1="0" x2="800" y2="600"/><line x1="900" y1="0" x2="900" y2="600"/>
-    <line x1="1000" y1="0" x2="1000" y2="600"/><line x1="1100" y1="0" x2="1100" y2="600"/>
-  </g>
+  <rect width="800" height="760" fill="#000000"/>
 
-  <rect class="box" x="40" y="60" width="220" height="110"/>
-  <text class="t" x="60" y="100">Sources + brief.md</text>
-  <text class="s" x="60" y="126">who you are, what to know</text>
-  <text class="s" x="60" y="148">masked before sending</text>
+  <rect class="box" x="40" y="30" width="720" height="90"/>
+  <text class="t" x="64" y="68">Your sources + brief.md</text>
+  <text class="s" x="64" y="100">who you are, what you want to know; masked before sending</text>
+  <path class="l" d="M400 120 V168" marker-end="url(#a)"/>
 
-  <rect class="box" x="340" y="60" width="240" height="110"/>
-  <text class="t" x="360" y="100">Research calls</text>
-  <text class="s" x="360" y="126">parallel, budgeted queue</text>
-  <text class="s" x="360" y="148">one report per task</text>
+  <rect class="hot" x="40" y="176" width="720" height="150"/>
+  <text class="t" x="64" y="218">Plan: the whole memory in one request</text>
+  <text class="s" x="64" y="252">all sources + every report + every review</text>
+  <text class="s" x="64" y="280">finds gaps and contradictions, decides what is next</text>
+  <text class="o" x="64" y="310">no summaries, no vector store</text>
+  <path class="lo" d="M400 326 V384" marker-end="url(#ao)"/>
+  <text class="o" x="414" y="362">next tasks</text>
 
-  <rect class="box" x="660" y="60" width="240" height="110"/>
-  <text class="t" x="680" y="100">Sceptical review</text>
-  <text class="s" x="680" y="126">a second call re-reads</text>
-  <text class="s" x="680" y="148">the cited sources</text>
+  <rect class="box" x="40" y="392" width="224" height="120"/>
+  <text class="t" x="60" y="432">Research</text>
+  <text class="s" x="60" y="464">whole sources,</text>
+  <text class="s" x="60" y="490">cited report</text>
+  <rect class="box" x="288" y="392" width="224" height="120"/>
+  <text class="t" x="308" y="432">Review</text>
+  <text class="s" x="308" y="464">a sceptical</text>
+  <text class="s" x="308" y="490">second call</text>
+  <rect class="box" x="536" y="392" width="224" height="120"/>
+  <text class="t" x="556" y="432">Check</text>
+  <text class="s" x="556" y="464">line exists,</text>
+  <text class="s" x="556" y="490">quote verbatim</text>
+  <path class="l" d="M264 452 H280" marker-end="url(#a)"/>
+  <path class="l" d="M512 452 H528" marker-end="url(#a)"/>
+  <path class="lo" d="M760 452 H782 V250 H768" marker-end="url(#ao)"/>
 
-  <rect class="box" x="960" y="60" width="200" height="110"/>
-  <text class="t" x="980" y="100">Machine checks</text>
-  <text class="s" x="980" y="126">path:line exists</text>
-  <text class="s" x="980" y="148">quote is verbatim</text>
-
-  <path class="l" d="M260 115 H330" marker-end="url(#a)"/>
-  <path class="l" d="M580 115 H650" marker-end="url(#a)"/>
-  <path class="l" d="M900 115 H950" marker-end="url(#a)"/>
-
-  <rect class="hot" x="340" y="280" width="560" height="140"/>
-  <text class="t" x="364" y="322">Plan: the whole memory in one request</text>
-  <text class="s" x="364" y="350">all sources + every report + every review, in a fixed order</text>
-  <text class="s" x="364" y="374">finds gaps and contradictions in its own work, decides what is next</text>
-  <text class="o" x="364" y="402">no summaries, no vector store: the memory is the request</text>
-
-  <path class="lo" d="M1060 170 V350 H910" marker-end="url(#ao)"/>
-  <path class="lo" d="M150 170 V350 H330" marker-end="url(#ao)"/>
-  <path class="lo" d="M620 280 V180 H470 V178" marker-end="url(#ao)"/>
-  <text class="o" x="632" y="240">next tasks</text>
-
-  <rect class="box" x="190" y="480" width="260" height="80"/>
-  <text class="t" x="210" y="514">Knowledge base</text>
-  <text class="s" x="210" y="540">plain Markdown, cross-linked</text>
-  <rect class="box" x="490" y="480" width="220" height="80"/>
-  <text class="t" x="510" y="514">Ledger</text>
-  <text class="s" x="510" y="540">every token, every citation</text>
-  <rect class="box" x="750" y="480" width="260" height="80"/>
-  <text class="t" x="770" y="514">Morning digest</text>
-  <text class="s" x="770" y="540">new, contradicted, flagged, next</text>
-  <path class="l" d="M420 420 V470" marker-end="url(#a)"/>
-  <path class="l" d="M600 420 V470" marker-end="url(#a)"/>
-  <path class="l" d="M820 420 V470" marker-end="url(#a)"/>
+  <path class="l" d="M400 512 V562" marker-end="url(#a)"/>
+  <rect class="box" x="40" y="570" width="224" height="150"/>
+  <text class="t" x="60" y="610">Knowledge</text>
+  <text class="t" x="60" y="642">base</text>
+  <text class="s" x="60" y="676">Markdown,</text>
+  <text class="s" x="60" y="702">cross-linked</text>
+  <rect class="box" x="288" y="570" width="224" height="150"/>
+  <text class="t" x="308" y="610">Ledger</text>
+  <text class="s" x="308" y="644">every token,</text>
+  <text class="s" x="308" y="670">every citation</text>
+  <rect class="box" x="536" y="570" width="224" height="150"/>
+  <text class="t" x="556" y="610">Morning</text>
+  <text class="t" x="556" y="642">digest</text>
+  <text class="s" x="556" y="676">new, contradicted,</text>
+  <text class="s" x="556" y="702">flagged, next</text>
 </svg>
