@@ -7,57 +7,64 @@
     .t { font-family: Inter, "Helvetica Neue", Arial, sans-serif; fill: #FFFFFF; font-size: 26px; font-weight: 500; }
     .s { font-family: Inter, "Helvetica Neue", Arial, sans-serif; fill: #B8B8B8; font-size: 20px; }
     .o { font-family: Inter, "Helvetica Neue", Arial, sans-serif; fill: #FF6A2B; font-size: 20px; font-weight: 500; }
-    .l { stroke: #A8A8A8; stroke-width: 2.5; fill: none; }
-    .lo { stroke: #FF4B00; stroke-width: 3; fill: none; }
+    .l { stroke: #A8A8A8; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .lo { stroke: #FF4B00; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
   </style>
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#A8A8A8"/></marker>
-    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF4B00"/></marker>
+    <!-- Fixed-size heads (user units, not scaled by the stroke): the tip sits exactly at the end of the line. -->
+    <marker id="a" viewBox="0 0 12 12" refX="12" refY="6" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,1.5 L12,6 L0,10.5 L2.5,6 z" fill="#A8A8A8"/></marker>
+    <marker id="ao" viewBox="0 0 12 12" refX="12" refY="6" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0,1.5 L12,6 L0,10.5 L2.5,6 z" fill="#FF4B00"/></marker>
   </defs>
   <rect width="800" height="760" fill="#000000"/>
 
   <rect class="box" x="40" y="30" width="720" height="90"/>
   <text class="t" x="64" y="68">Your sources + brief.md</text>
   <text class="s" x="64" y="100">who you are, what you want to know; masked before sending</text>
-  <path class="l" d="M400 120 V168" marker-end="url(#a)"/>
+  <path class="l" d="M400 122 V173" marker-end="url(#a)"/>
 
   <rect class="hot" x="40" y="176" width="720" height="150"/>
   <text class="t" x="64" y="218">Plan: the whole memory in one request</text>
   <text class="s" x="64" y="252">all sources + every report + every review</text>
   <text class="s" x="64" y="280">finds gaps and contradictions, decides what is next</text>
   <text class="o" x="64" y="310">no summaries, no vector store</text>
-  <path class="lo" d="M400 326 V384" marker-end="url(#ao)"/>
-  <text class="o" x="414" y="362">next tasks</text>
+  <path class="lo" d="M147 328 V389" marker-end="url(#ao)"/>
+  <text class="o" x="161" y="364">next tasks</text>
 
-  <rect class="box" x="40" y="392" width="224" height="120"/>
+  <rect class="box" x="40" y="392" width="214" height="120"/>
   <text class="t" x="60" y="432">Research</text>
   <text class="s" x="60" y="464">whole sources,</text>
   <text class="s" x="60" y="490">cited report</text>
-  <rect class="box" x="288" y="392" width="224" height="120"/>
-  <text class="t" x="308" y="432">Review</text>
-  <text class="s" x="308" y="464">a sceptical</text>
-  <text class="s" x="308" y="490">second call</text>
-  <rect class="box" x="536" y="392" width="224" height="120"/>
-  <text class="t" x="556" y="432">Check</text>
-  <text class="s" x="556" y="464">line exists,</text>
-  <text class="s" x="556" y="490">quote verbatim</text>
-  <path class="l" d="M264 452 H280" marker-end="url(#a)"/>
-  <path class="l" d="M512 452 H528" marker-end="url(#a)"/>
-  <path class="lo" d="M760 452 H782 V250 H768" marker-end="url(#ao)"/>
+  <rect class="box" x="293" y="392" width="214" height="120"/>
+  <text class="t" x="313" y="432">Review</text>
+  <text class="s" x="313" y="464">a sceptical</text>
+  <text class="s" x="313" y="490">second call</text>
+  <rect class="box" x="546" y="392" width="214" height="120"/>
+  <text class="t" x="566" y="432">Check</text>
+  <text class="s" x="566" y="464">line exists,</text>
+  <text class="s" x="566" y="490">quote verbatim</text>
+  <path class="l" d="M256 452 H290" marker-end="url(#a)"/>
+  <path class="l" d="M509 452 H543" marker-end="url(#a)"/>
+  <!-- The loop: the checked results go back into the next plan. -->
+  <path class="lo" d="M762 452 H784 V251 H763" marker-end="url(#ao)"/>
 
-  <path class="l" d="M400 512 V562" marker-end="url(#a)"/>
-  <rect class="box" x="40" y="570" width="224" height="150"/>
+  <!-- Everything is written down: one line to all three outputs. -->
+  <path class="l" d="M400 514 V541 M147 541 H653"/>
+  <path class="l" d="M147 541 V567" marker-end="url(#a)"/>
+  <path class="l" d="M400 541 V567" marker-end="url(#a)"/>
+  <path class="l" d="M653 541 V567" marker-end="url(#a)"/>
+
+  <rect class="box" x="40" y="570" width="214" height="150"/>
   <text class="t" x="60" y="610">Knowledge</text>
   <text class="t" x="60" y="642">base</text>
   <text class="s" x="60" y="676">Markdown,</text>
   <text class="s" x="60" y="702">cross-linked</text>
-  <rect class="box" x="288" y="570" width="224" height="150"/>
-  <text class="t" x="308" y="610">Ledger</text>
-  <text class="s" x="308" y="644">every token,</text>
-  <text class="s" x="308" y="670">every citation</text>
-  <rect class="box" x="536" y="570" width="224" height="150"/>
-  <text class="t" x="556" y="610">Morning</text>
-  <text class="t" x="556" y="642">digest</text>
-  <text class="s" x="556" y="676">new, contradicted,</text>
-  <text class="s" x="556" y="702">flagged, next</text>
+  <rect class="box" x="293" y="570" width="214" height="150"/>
+  <text class="t" x="313" y="610">Ledger</text>
+  <text class="s" x="313" y="644">every token,</text>
+  <text class="s" x="313" y="670">every citation</text>
+  <rect class="box" x="546" y="570" width="214" height="150"/>
+  <text class="t" x="566" y="610">Morning</text>
+  <text class="t" x="566" y="642">digest</text>
+  <text class="s" x="566" y="676">new, contradicted,</text>
+  <text class="s" x="566" y="702">flagged, next</text>
 </svg>
