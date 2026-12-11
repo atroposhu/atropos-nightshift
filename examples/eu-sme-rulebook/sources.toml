@@ -1,0 +1,388 @@
+# The EU SME rulebook: EU legal acts a small or medium-sized company runs into, in English.
+# Each act is fetched from the Publications Office of the EU (CELLAR) by its CELEX number.
+# Reuse: Commission Decision 2011/833/EU (see README.md in this folder).
+
+[[act]]
+id = "gdpr"
+title = "General Data Protection Regulation (EU) 2016/679"
+celex = "32016R0679"
+
+[[act]]
+id = "eprivacy"
+title = "ePrivacy Directive 2002/58/EC"
+celex = "32002L0058"
+
+[[act]]
+id = "ai-act"
+title = "Artificial Intelligence Act, Regulation (EU) 2024/1689"
+celex = "32024R1689"
+
+[[act]]
+id = "dsa"
+title = "Digital Services Act, Regulation (EU) 2022/2065"
+celex = "32022R2065"
+
+[[act]]
+id = "data-act"
+title = "Data Act, Regulation (EU) 2023/2854"
+celex = "32023R2854"
+
+[[act]]
+id = "data-governance-act"
+title = "Data Governance Act, Regulation (EU) 2022/868"
+celex = "32022R0868"
+
+[[act]]
+id = "nis2"
+title = "NIS2 Directive (EU) 2022/2555"
+celex = "32022L2555"
+
+[[act]]
+id = "cyber-resilience-act"
+title = "Cyber Resilience Act, Regulation (EU) 2024/2847"
+celex = "32024R2847"
+
+[[act]]
+id = "vat-directive"
+title = "VAT Directive 2006/112/EC"
+celex = "32006L0112"
+
+[[act]]
+id = "vat-implementing-regulation"
+title = "VAT Implementing Regulation (EU) No 282/2011"
+celex = "32011R0282"
+
+[[act]]
+id = "vida-directive"
+title = "VAT in the Digital Age (ViDA) Directive (EU) 2025/516"
+celex = "32025L0516"
+
+[[act]]
+id = "vida-regulation"
+title = "ViDA administrative cooperation Regulation (EU) 2025/517"
+celex = "32025R0517"
+
+[[act]]
+id = "einvoicing-directive"
+title = "Electronic invoicing in public procurement, Directive 2014/55/EU"
+celex = "32014L0055"
+
+[[act]]
+id = "late-payment"
+title = "Late Payment Directive 2011/7/EU"
+celex = "32011L0007"
+
+[[act]]
+id = "consumer-rights"
+title = "Consumer Rights Directive 2011/83/EU"
+celex = "32011L0083"
+
+[[act]]
+id = "unfair-commercial-practices"
+title = "Unfair Commercial Practices Directive 2005/29/EC"
+celex = "32005L0029"
+
+[[act]]
+id = "unfair-contract-terms"
+title = "Unfair Contract Terms Directive 93/13/EEC"
+celex = "31993L0013"
+
+[[act]]
+id = "omnibus"
+title = "Better enforcement and modernisation (Omnibus) Directive (EU) 2019/2161"
+celex = "32019L2161"
+
+[[act]]
+id = "digital-content"
+title = "Digital Content and Digital Services Directive (EU) 2019/770"
+celex = "32019L0770"
+
+[[act]]
+id = "sale-of-goods"
+title = "Sale of Goods Directive (EU) 2019/771"
+celex = "32019L0771"
+
+[[act]]
+id = "price-indication"
+title = "Price Indication Directive 98/6/EC"
+celex = "31998L0006"
+
+[[act]]
+id = "green-transition-consumers"
+title = "Empowering consumers for the green transition, Directive (EU) 2024/825"
+celex = "32024L0825"
+
+[[act]]
+id = "right-to-repair"
+title = "Right to Repair Directive (EU) 2024/1799"
+celex = "32024L1799"
+
+[[act]]
+id = "product-safety"
+title = "General Product Safety Regulation (EU) 2023/988"
+celex = "32023R0988"
+
+[[act]]
+id = "product-liability"
+title = "Product Liability Directive (EU) 2024/2853"
+celex = "32024L2853"
+
+[[act]]
+id = "accessibility-act"
+title = "European Accessibility Act, Directive (EU) 2019/882"
+celex = "32019L0882"
+
+[[act]]
+id = "ecommerce"
+title = "Electronic Commerce Directive 2000/31/EC"
+celex = "32000L0031"
+
+[[act]]
+id = "platform-to-business"
+title = "Platform-to-business Regulation (EU) 2019/1150"
+celex = "32019R1150"
+
+[[act]]
+id = "geo-blocking"
+title = "Geo-blocking Regulation (EU) 2018/302"
+celex = "32018R0302"
+
+[[act]]
+id = "whistleblowing"
+title = "Whistleblower Protection Directive (EU) 2019/1937"
+celex = "32019L1937"
+
+[[act]]
+id = "accounting-directive"
+title = "Accounting Directive 2013/34/EU"
+celex = "32013L0034"
+
+[[act]]
+id = "sme-definition"
+title = "Commission Recommendation 2003/361/EC on the definition of SMEs"
+celex = "32003H0361"
+
+[[act]]
+id = "eidas"
+title = "eIDAS Regulation (EU) No 910/2014"
+celex = "32014R0910"
+
+[[act]]
+id = "payment-services"
+title = "Payment Services Directive (EU) 2015/2366"
+celex = "32015L2366"
+
+[[act]]
+id = "pay-transparency"
+title = "Pay Transparency Directive (EU) 2023/970"
+celex = "32023L0970"
+
+[[act]]
+id = "digital-markets-act"
+title = "Digital Markets Act, Regulation (EU) 2022/1925"
+celex = "32022R1925"
+
+[[act]]
+id = "consumer-credit"
+title = "Consumer Credit Directive (EU) 2023/2225"
+celex = "32023L2225"
+
+[[act]]
+id = "csrd"
+title = "Corporate Sustainability Reporting Directive (EU) 2022/2464"
+celex = "32022L2464"
+
+[[act]]
+id = "csddd"
+title = "Corporate Sustainability Due Diligence Directive (EU) 2024/1760"
+celex = "32024L1760"
+
+[[act]]
+id = "deforestation"
+title = "Deforestation Regulation (EU) 2023/1115"
+celex = "32023R1115"
+
+[[act]]
+id = "ecodesign"
+title = "Ecodesign for Sustainable Products Regulation (EU) 2024/1781"
+celex = "32024R1781"
+
+[[act]]
+id = "machinery"
+title = "Machinery Regulation (EU) 2023/1230"
+celex = "32023R1230"
+
+[[act]]
+id = "market-surveillance"
+title = "Market Surveillance Regulation (EU) 2019/1020"
+celex = "32019R1020"
+
+[[act]]
+id = "working-time"
+title = "Working Time Directive 2003/88/EC"
+celex = "32003L0088"
+
+[[act]]
+id = "transparent-working-conditions"
+title = "Transparent and Predictable Working Conditions Directive (EU) 2019/1152"
+celex = "32019L1152"
+
+[[act]]
+id = "platform-work"
+title = "Platform Work Directive (EU) 2024/2831"
+celex = "32024L2831"
+
+[[act]]
+id = "dac7"
+title = "DAC7, Directive (EU) 2021/514 on administrative cooperation in taxation"
+celex = "32021L0514"
+
+[[act]]
+id = "eidas2"
+title = "European Digital Identity Framework, Regulation (EU) 2024/1183"
+celex = "32024R1183"
+
+[[act]]
+id = "representative-actions"
+title = "Representative Actions Directive (EU) 2020/1828"
+celex = "32020L1828"
+
+[[act]]
+id = "trade-secrets"
+title = "Trade Secrets Directive (EU) 2016/943"
+celex = "32016L0943"
+
+[[act]]
+id = "copyright-dsm"
+title = "Copyright in the Digital Single Market Directive (EU) 2019/790"
+celex = "32019L0790"
+
+[[act]]
+id = "ecommerce-vat-package"
+title = "E-commerce VAT Directive (EU) 2017/2455"
+celex = "32017L2455"
+
+[[act]]
+id = "instant-payments"
+title = "Instant Payments Regulation (EU) 2024/886"
+celex = "32024R0886"
+
+[[act]]
+id = "aml-regulation"
+title = "Anti-Money Laundering Regulation (EU) 2024/1624"
+celex = "32024R1624"
+
+[[act]]
+id = "packaging"
+title = "Packaging and Packaging Waste Regulation (EU) 2025/40"
+celex = "32025R0040"
+
+[[act]]
+id = "customs-code"
+title = "Union Customs Code, Regulation (EU) No 952/2013"
+celex = "32013R0952"
+
+[[act]]
+id = "batteries"
+title = "Batteries Regulation (EU) 2023/1542"
+celex = "32023R1542"
+
+[[act]]
+id = "cbam"
+title = "Carbon Border Adjustment Mechanism, Regulation (EU) 2023/956"
+celex = "32023R0956"
+
+[[act]]
+id = "construction-products"
+title = "Construction Products Regulation (EU) 2024/3110"
+celex = "32024R3110"
+
+[[act]]
+id = "taxonomy"
+title = "Taxonomy Regulation (EU) 2020/852"
+celex = "32020R0852"
+
+[[act]]
+id = "weee"
+title = "Waste Electrical and Electronic Equipment Directive 2012/19/EU"
+celex = "32012L0019"
+
+[[act]]
+id = "rohs"
+title = "Restriction of Hazardous Substances Directive 2011/65/EU"
+celex = "32011L0065"
+
+[[act]]
+id = "radio-equipment"
+title = "Radio Equipment Directive 2014/53/EU"
+celex = "32014L0053"
+
+[[act]]
+id = "public-procurement"
+title = "Public Procurement Directive 2014/24/EU"
+celex = "32014L0024"
+
+[[act]]
+id = "services-directive"
+title = "Services Directive 2006/123/EC"
+celex = "32006L0123"
+
+[[act]]
+id = "work-life-balance"
+title = "Work-life Balance Directive (EU) 2019/1158"
+celex = "32019L1158"
+
+[[act]]
+id = "minimum-wages"
+title = "Adequate Minimum Wages Directive (EU) 2022/2041"
+celex = "32022L2041"
+
+[[act]]
+id = "temporary-agency-work"
+title = "Temporary Agency Work Directive 2008/104/EC"
+celex = "32008L0104"
+
+[[act]]
+id = "osh-framework"
+title = "Occupational Safety and Health Framework Directive 89/391/EEC"
+celex = "31989L0391"
+
+[[act]]
+id = "company-law"
+title = "Company Law Directive (EU) 2017/1132"
+celex = "32017L1132"
+
+[[act]]
+id = "restructuring"
+title = "Preventive Restructuring Directive (EU) 2019/1023"
+celex = "32019L1023"
+
+[[act]]
+id = "energy-labelling"
+title = "Energy Labelling Regulation (EU) 2017/1369"
+celex = "32017R1369"
+
+[[act]]
+id = "professional-qualifications"
+title = "Recognition of Professional Qualifications Directive 2005/36/EC"
+celex = "32005L0036"
+
+[[act]]
+id = "toy-safety"
+title = "Toy Safety Directive 2009/48/EC"
+celex = "32009L0048"
+
+[[act]]
+id = "f-gas"
+title = "Fluorinated Greenhouse Gases Regulation (EU) 2024/573"
+celex = "32024R0573"
+
+[[act]]
+id = "insurance-distribution"
+title = "Insurance Distribution Directive (EU) 2016/97"
+celex = "32016L0097"
+
+[[act]]
+id = "mortgage-credit"
+title = "Mortgage Credit Directive 2014/17/EU"
+celex = "32014L0017"

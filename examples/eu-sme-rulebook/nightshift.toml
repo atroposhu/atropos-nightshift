@@ -1,0 +1,84 @@
+# Atropos Nightshift on the EU SME rulebook (77 EU acts in English, about 2.7M tokens).
+# Run from the repository root:  nightshift run -c examples/eu-sme-rulebook/nightshift.toml
+
+[project]
+name = "EU SME rulebook"
+disclaimer = "Not legal advice: a research aid built from the official texts, which alone are authentic."
+
+[model]
+name = "subq-savant-1.4"
+effort = "high"
+planner_effort = "high"
+# Measured on this corpus with line-number prefixes: 5.16 bytes per token. 5.0 keeps a margin.
+bytes_per_token = 5.0
+
+[limits]
+max_inflight_tokens = 4_500_000   # SubQ's per-account in-flight limit is about 5M input tokens
+max_input_tokens = 3_700_000      # Savant's window is 4M; leave room for the answer
+max_calls = 45
+stop_at = "2026-12-14T06:00:00+01:00"
+parallel = 3
+rounds = 4
+tasks_per_round = 4
+
+[sources]
+root = "corpus"
+include = ["*.txt"]
+
+[output]
+state = "state"
+vault = "vault"
+
+[[topic]]
+id = "online-shop-data"
+title = "Personal data and online duties of a small web shop"
+question = """A small company sells goods to consumers through its own website and uses cookies, a newsletter and a
+cloud provider. Which obligations does it carry under these acts (information duties, consent, records, data
+access and sharing, notice-and-action, consumer information), which of them have SME or microenterprise
+exemptions, and where do the acts overlap or pull in different directions?"""
+sources = ["gdpr.txt", "eprivacy.txt", "dsa.txt", "consumer-rights.txt", "ecommerce.txt", "data-act.txt", "omnibus.txt"]
+
+[[topic]]
+id = "vat-and-einvoicing"
+title = "VAT, e-invoicing and digital reporting after ViDA"
+question = """What changes for a small cross-border supplier of goods and services with VAT in the Digital Age:
+e-invoicing, digital reporting requirements, the timeline of application, the deemed-supplier rules for platforms,
+and the existing simplifications (SME scheme, OSS, invoicing rules)? Separate what applies now from what applies
+later, with dates."""
+sources = ["vat-directive.txt", "vat-implementing-regulation.txt", "vida-directive.txt", "vida-regulation.txt", "einvoicing-directive.txt", "ecommerce-vat-package.txt", "dac7.txt", "late-payment.txt"]
+
+[[topic]]
+id = "ai-in-an-sme"
+title = "Using and building AI in a small company"
+question = """A 30-person company uses general-purpose AI models in its own product and for internal work. Which
+AI Act roles can it have (provider, deployer and others), which obligations follow from each and from when,
+what SME-specific measures exist (sandboxes, fees, simplified documentation), and how do the GDPR, the Data
+Act, copyright rules and product liability interact with those duties?"""
+sources = ["ai-act.txt", "gdpr.txt", "product-liability.txt", "data-act.txt", "copyright-dsm.txt"]
+
+[[topic]]
+id = "cyber-duties"
+title = "Cybersecurity duties of a small software supplier"
+question = """A small company sells software and a connected device in the EU. When is it in scope of NIS2 and
+of the Cyber Resilience Act, what do the reporting obligations require (deadlines, recipients, content), how
+does product liability change for software, and where do the size thresholds and exemptions differ between
+the acts?"""
+sources = ["nis2.txt", "cyber-resilience-act.txt", "product-liability.txt", "radio-equipment.txt", "eidas2.txt", "sme-definition.txt"]
+
+[[topic]]
+id = "selling-products"
+title = "Placing physical products on the EU market"
+question = """A small manufacturer and online seller of consumer products (some with batteries and packaging).
+What must be in place before and after sale: economic operator roles, safety and market surveillance duties,
+consumer guarantees and repair, sustainability information, packaging and battery obligations? Give the
+deadlines and the transition dates, and note where acts define the same role differently."""
+sources = ["product-safety.txt", "market-surveillance.txt", "sale-of-goods.txt", "right-to-repair.txt", "green-transition-consumers.txt", "packaging.txt", "batteries.txt", "ecodesign.txt", "energy-labelling.txt", "toy-safety.txt"]
+
+[[topic]]
+id = "small-employer"
+title = "Rules for a ten-person employer"
+question = """Which workplace rules bind a company with ten employees: working time, information on working
+conditions, leave, pay transparency, minimum wage frameworks, temporary agency staff, health and safety and
+internal whistleblowing channels? Mark every threshold that depends on headcount and every rule the Member
+State must still transpose."""
+sources = ["working-time.txt", "transparent-working-conditions.txt", "work-life-balance.txt", "minimum-wages.txt", "pay-transparency.txt", "temporary-agency-work.txt", "osh-framework.txt", "whistleblowing.txt", "platform-work.txt"]

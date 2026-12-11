@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atropos-nightshift"
+version = "0.1.0"
+description = "An overnight research harness for SubQ Savant: a planner whose memory is one multi-million-token request."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Atropos" }]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+nightshift = "nightshift.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["nightshift*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

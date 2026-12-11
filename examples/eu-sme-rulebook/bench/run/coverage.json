@@ -1,0 +1,53 @@
+{
+ "B": {
+  "0.1M": {
+   "planted": 10,
+   "both_halves_in_one_context": 2,
+   "at_least_one_half_seen": 10
+  },
+  "1M": {
+   "planted": 10,
+   "both_halves_in_one_context": 0,
+   "at_least_one_half_seen": 10
+  },
+  "2.4M": {
+   "planted": 10,
+   "both_halves_in_one_context": 0,
+   "at_least_one_half_seen": 10
+  }
+ },
+ "C": {
+  "0.1M": {
+   "planted": 10,
+   "both_halves_in_one_context": 0,
+   "at_least_one_half_seen": 4
+  },
+  "1M": {
+   "planted": 10,
+   "both_halves_in_one_context": 0,
+   "at_least_one_half_seen": 4
+  },
+  "2.4M": {
+   "planted": 10,
+   "both_halves_in_one_context": 0,
+   "at_least_one_half_seen": 2
+  }
+ },
+ "O": {
+  "0.1M": {
+   "planted": 10,
+   "both_halves_in_one_context": 7,
+   "at_least_one_half_seen": 10
+  },
+  "1M": {
+   "planted": 10,
+   "both_halves_in_one_context": 10,
+   "at_least_one_half_seen": 10
+  },
+  "2.4M": {
+   "planted": 10,
+   "both_halves_in_one_context": 7,
+   "at_least_one_half_seen": 10
+  }
+ }
+}
