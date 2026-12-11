@@ -7,6 +7,12 @@
 
 <h1 align="center">Atropos Nightshift</h1>
 
+<p align="center">
+  <a href="https://github.com/atroposhu/atropos-nightshift/actions/workflows/test.yml"><img src="https://github.com/atroposhu/atropos-nightshift/actions/workflows/test.yml/badge.svg" alt="tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/python-3.12-blue" alt="Python 3.12">
+</p>
+
 <p align="center"><b>Atropos Nightshift is an open-source, self-feeding research loop on SubQ Savant: it grows a
 knowledge base about your company or project overnight, reads whole sources in one request, checks its own
 citations, and decides by itself what to research next.</b></p>
