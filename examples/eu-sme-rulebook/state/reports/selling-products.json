@@ -1,0 +1,305 @@
+{
+ "finished_at": "2026-12-11T19:45:32+01:00",
+ "task": {
+  "id": "selling-products",
+  "title": "Placing physical products on the EU market",
+  "question": "The company in the brief has its battery-powered scale built by a contract factory outside the EU and sells it online.\nWhich economic operator role does it have, and\nwhat must be in place before and after sale: economic operator roles, safety and market surveillance duties,\nconsumer guarantees and repair, sustainability information, packaging and battery obligations? Give the\ndeadlines and the transition dates, and note where acts define the same role differently.",
+  "sources": [
+   "product-safety.txt",
+   "market-surveillance.txt",
+   "sale-of-goods.txt",
+   "right-to-repair.txt",
+   "green-transition-consumers.txt",
+   "packaging.txt",
+   "batteries.txt",
+   "ecodesign.txt",
+   "energy-labelling.txt",
+   "toy-safety.txt"
+  ],
+  "origin": "seed",
+  "status": "queued",
+  "why": ""
+ },
+ "sources": [
+  "batteries.txt",
+  "ecodesign.txt",
+  "energy-labelling.txt",
+  "green-transition-consumers.txt",
+  "market-surveillance.txt",
+  "packaging.txt",
+  "product-safety.txt",
+  "right-to-repair.txt",
+  "sale-of-goods.txt",
+  "toy-safety.txt"
+ ],
+ "citations": {
+  "total": 110,
+  "valid": 110,
+  "broken": []
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "claim": "Kettle & Fern is the manufacturer of the scale because it has the product designed and manufactured and markets it under its own name, even though the factory is outside the EU.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "product-safety.txt:290",
+      "quote": "‘manufacturer’ means any natural or legal person who manufactures a product or has a product designed or manufactured, and markets that product under that person’s name or trademark;",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F2",
+    "claim": "Because it is established in Hungary and the scale comes from a third country, the company also holds the importer's duties when it places the product on the Union market.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "product-safety.txt:294",
+      "quote": "‘importer’ means any natural or legal person established within the Union who places a product from a third country on the Union market;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "batteries.txt:462",
+      "quote": "‘importer’ means any natural or legal person established within the Union who places on the market a battery from a third country;",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F3",
+    "claim": "The battery due-diligence chapter does not apply to the company because its turnover is below EUR 40 million.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "batteries.txt:969",
+      "quote": "This Chapter does not apply to economic operators that had a net turnover of less than EUR 40 million in the financial year preceding the last financial year",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F4",
+    "claim": "From 18 February 2027 the portable battery in the scale must be readily removable and replaceable by the end-user.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "batteries.txt:610",
+      "quote": "Any natural or legal person that places on the market products incorporating portable batteries shall ensure that those batteries are readily removable and replaceable by the end-user at any time during the lifetime of the product.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "batteries.txt:1723",
+      "quote": "Article 11 shall apply from 18 February 2027;",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F5",
+    "claim": "Battery labelling is staggered: separate-collection symbol from 18 August 2025, general and capacity labels from 18 August 2026, QR code from 18 February 2027.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "batteries.txt:645",
+      "quote": "From 18 August 2026 or 18 months after the date of entry into force of the implementing act referred to in paragraph 10, whichever is the latest, batteries shall bear a label containing the general information on batteries set out in Part A of Annex VI.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "batteries.txt:648",
+      "quote": "From 18 August 2025, all batteries shall be marked with the symbol for separate collection of batteries (‘separate collection symbol’) as shown in Part B of Annex VI.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "batteries.txt:654",
+      "quote": "From 18 February 2027, all batteries shall be marked with a QR code as described in Part C of Annex VI.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F6",
+    "claim": "When selling batteries directly to end users in another Member State, the company must appoint an extended producer responsibility representative in each such Member State.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "batteries.txt:1138",
+      "quote": "A producer as defined in Article 3, point (47)(d) shall appoint an authorised representative for extended producer responsibility in each Member State in which it sells batteries.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F7",
+    "claim": "A product can only be placed on the market if an economic operator established in the Union is responsible for the market-surveillance liaison tasks.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "product-safety.txt:505",
+      "quote": "A product covered by this Regulation shall not be placed on the market unless there is an economic operator established in the Union who is responsible for the tasks set out in Article 4(3) of Regulation (EU) 2019/1020 in respect to that product.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F8",
+    "claim": "Online offers of the scale must display the manufacturer's identity and address, product identification and safety information.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "product-safety.txt:542",
+      "quote": "Where economic operators make products available on the market online or through other means of distance sales, the offer of those products shall clearly and visibly indicate at least the following information:",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F9",
+    "claim": "Consumers have a two-year legal guarantee period against the seller for lack of conformity.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "sale-of-goods.txt:283",
+      "quote": "The seller shall be liable to the consumer for any lack of conformity which exists at the time when the goods were delivered and which becomes apparent within two years of that time.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F10",
+    "claim": "From 31 July 2026, choosing repair within the legal guarantee extends the liability period once by 12 months.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "right-to-repair.txt:297",
+      "quote": "Where, in accordance with Article 13(2), repair takes place as the remedy to bring the goods into conformity, the liability period shall be extended once by 12 months.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "right-to-repair.txt:349",
+      "quote": "Article 16 of this Directive shall not apply to sales contracts concluded before 31 July 2026.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F11",
+    "claim": "The Packaging Regulation starts applying on 12 August 2026.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "packaging.txt:1830",
+      "quote": "It shall apply from 12 August 2026.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F12",
+    "claim": "Packaging must carry the harmonised material-composition label from 12 August 2028 (or later if the implementing acts come later).",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "packaging.txt:841",
+      "quote": "From 12 August 2028 or 24 months from the date of entry into force of the implementing acts adopted pursuant to paragraphs 6 or 7 of this Article, whichever is the latest, packaging placed on the market shall be marked with a harmonised label containing information on its material composition in order to facilitate consumer sorting.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F13",
+    "claim": "Plastic parts of packaging will have to contain minimum recycled content from 1 January 2030 (or later if the implementing act comes later).",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "packaging.txt:705",
+      "quote": "By 1 January 2030 or 3 years from the date of entry into force of the implementing act referred to in paragraph 8 of this Article, whichever is the latest, any plastic part of packaging placed on the market shall contain the following minimum percentage of recycled content recovered from post-consumer plastic waste",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F14",
+    "claim": "The Packaging Regulation's re-use and refill exemptions are reserved for micro-enterprises, so a 14-person company cannot assume they apply.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "packaging.txt:1166",
+      "quote": "Final distributors shall be exempt from the application of this Article if they fall within the definition of a micro-enterprise set out in Recommendation 2003/361/EC as applicable on 11 February 2025.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "packaging.txt:1098",
+      "quote": "fall within the definition of micro-enterprise as set out in Recommendation 2003/361/EC as applicable on 11 February 2025.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F15",
+    "claim": "From 27 September 2026 the consumer green-transition rules apply, banning for example generic environmental claims without demonstrated excellent environmental performance.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "green-transition-consumers.txt:256",
+      "quote": "They shall apply those measures from 27 September 2026.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "green-transition-consumers.txt:299",
+      "quote": "Making a generic environmental claim for which the trader is not able to demonstrate recognised excellent environmental performance relevant to the claim.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   }
+  ],
+  "total": 15,
+  "verified": 15,
+  "quotes_total": 22,
+  "quotes_verified": 22
+ },
+ "usage": {
+  "input_tokens": 433160,
+  "output_tokens": 24252,
+  "total_s": 456.98
+ }
+}

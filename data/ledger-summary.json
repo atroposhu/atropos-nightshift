@@ -1,21 +1,21 @@
 {
  "about": "Our team's SubQ Savant calls, 2026-12-02 to the export time, both accounts together (the company account and the founder's early waitlist account, used by the same team). Numbers only: no prompts, answers or paths.",
- "exported_at": "2026-12-11T19:02:40+01:00",
+ "exported_at": "2026-12-11T23:02:04+01:00",
  "model": "subq-savant-1.4",
  "totals": {
-  "calls": 1661,
-  "succeeded": 1631,
+  "calls": 1680,
+  "succeeded": 1650,
   "failed": 6,
-  "input_tokens": 956191866,
-  "cached_tokens": 14733312,
-  "output_tokens": 49370702,
-  "model_hours": 241.4,
+  "input_tokens": 960685815,
+  "cached_tokens": 14775424,
+  "output_tokens": 50014653,
+  "model_hours": 243.9,
   "max_input_tokens": 3321792,
-  "median_input_tokens": 199799,
-  "calls_over_1m": 318,
+  "median_input_tokens": 191634,
+  "calls_over_1m": 319,
   "calls_over_3m": 12,
-  "citations_total": 96070,
-  "citations_valid": 87188
+  "citations_total": 97168,
+  "citations_valid": 88166
  },
  "days": [
   {
@@ -132,51 +132,51 @@
   },
   {
    "day": "2026-12-11",
-   "calls": 383,
-   "succeeded": 381,
+   "calls": 402,
+   "succeeded": 400,
    "failed": 2,
-   "input_tokens": 238844399,
-   "cached_tokens": 1299456,
-   "output_tokens": 12176855,
-   "model_hours": 49.1,
+   "input_tokens": 243338348,
+   "cached_tokens": 1341568,
+   "output_tokens": 12820806,
+   "model_hours": 51.6,
    "max_input_tokens": 3008224,
-   "median_input_tokens": 149085,
-   "calls_over_1m": 86,
+   "median_input_tokens": 148445,
+   "calls_over_1m": 87,
    "calls_over_3m": 1,
-   "citations_total": 22587,
-   "citations_valid": 20472
+   "citations_total": 23685,
+   "citations_valid": 21450
   }
  ],
  "by_account": {
   "company": {
-   "calls": 981,
-   "succeeded": 960,
+   "calls": 990,
+   "succeeded": 969,
    "failed": 5,
-   "input_tokens": 619106073,
+   "input_tokens": 622942148,
    "cached_tokens": 7592320,
-   "output_tokens": 33078377,
-   "model_hours": 163.0,
+   "output_tokens": 33462185,
+   "model_hours": 164.7,
    "max_input_tokens": 3321792,
-   "median_input_tokens": 321841,
-   "calls_over_1m": 204,
+   "median_input_tokens": 321751,
+   "calls_over_1m": 205,
    "calls_over_3m": 11,
-   "citations_total": 59587,
-   "citations_valid": 53990
+   "citations_total": 60178,
+   "citations_valid": 54497
   },
   "founder_early_access": {
-   "calls": 680,
-   "succeeded": 671,
+   "calls": 690,
+   "succeeded": 681,
    "failed": 1,
-   "input_tokens": 337085793,
-   "cached_tokens": 7140992,
-   "output_tokens": 16292325,
-   "model_hours": 78.4,
+   "input_tokens": 337743667,
+   "cached_tokens": 7183104,
+   "output_tokens": 16552468,
+   "model_hours": 79.3,
    "max_input_tokens": 3008224,
-   "median_input_tokens": 101301,
+   "median_input_tokens": 99095,
    "calls_over_1m": 114,
    "calls_over_3m": 1,
-   "citations_total": 36483,
-   "citations_valid": 33198
+   "citations_total": 36990,
+   "citations_valid": 33669
   }
  }
 }

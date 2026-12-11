@@ -1,0 +1,289 @@
+{
+ "finished_at": "2026-12-11T21:54:24+01:00",
+ "task": {
+  "id": "data-act-exemption-subcontracting",
+  "title": "Does the contract factory remove the Data Act small-enterprise exemption?",
+  "question": "Where our small enterprise has a non-EU contract factory manufacture the connected scale, does that mean we are 'subcontracted to manufacture or design a connected product' under Article 7(1), so that the Chapter II data-access exemption is lost?",
+  "sources": [
+   "data-act.txt",
+   "sme-definition.txt"
+  ],
+  "origin": "planner round 2",
+  "status": "queued",
+  "why": "The online-shop report says the exemption likely applies and its review says the position is unclear because of the contract factory; the answer changes what data the scale and app must make available from 12 September 2026."
+ },
+ "sources": [
+  "data-act.txt",
+  "sme-definition.txt",
+  "reports/data-act-exemption-subcontracting.md"
+ ],
+ "citations": {
+  "total": 28,
+  "valid": 28,
+  "broken": []
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "verdict": "holds",
+    "reason": "Article 7(1) is quoted correctly; the exemption is expressly Chapter II only and conditioned on no non-SME partner/linked enterprise and no subcontracting.",
+    "evidence": [
+     {
+      "location": "data-act.txt:507",
+      "quote": "The obligations of this Chapter shall not apply to data generated through the use of connected products manufactured or designed or related services provided by a microenterprise or a small enterprise",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F2",
+    "verdict": "holds",
+    "reason": "Recital 41 describes the enterprise that subcontracts to a micro/small enterprise as the one able to compensate the subcontractor, which supports reading the proviso as aimed at the SME doing the manufacturing. This is a recital-based interpretation, not an operative definition.",
+    "evidence": [
+     {
+      "location": "data-act.txt:103",
+      "quote": "In such situations, the enterprise which has subcontracted the manufacturing or design to a microenterprise or a small enterprise is able to compensate the subcontractor appropriately.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F3",
+    "verdict": "holds",
+    "reason": "The partner (25% capital/voting rights) and linked (including dominant influence by contract) definitions are quoted verbatim and support the condition analysis.",
+    "evidence": [
+     {
+      "location": "sme-definition.txt:70",
+      "quote": "between which there is the following relationship: an enterprise (upstream enterprise) holds, either solely or jointly with one or more linked enterprises within the meaning of paragraph 3, 25 % or more of the capital or voting rights of another enterprise (downstream enterprise).",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "sme-definition.txt:79",
+      "quote": "an enterprise has the right to exercise a dominant influence over another enterprise pursuant to a contract entered into with that enterprise or to a provision in its memorandum or articles of association;",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F4",
+    "verdict": "holds",
+    "reason": "14 persons fails the micro headcount limb (fewer than 10) and EUR 2.1 million exceeds the EUR 2 million micro figure; the small-enterprise ceilings (fewer than 50 persons, EUR 10 million) are met.",
+    "evidence": [
+     {
+      "location": "sme-definition.txt:65",
+      "quote": "a small enterprise is defined as an enterprise which employs fewer than 50 persons and whose annual turnover and/or annual balance sheet total does not exceed EUR 10 million.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "sme-definition.txt:66",
+      "quote": "a microenterprise is defined as an enterprise which employs fewer than 10 persons and whose annual turnover and/or annual balance sheet total does not exceed EUR 2 million.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F5",
+    "verdict": "holds",
+    "reason": "If the factory is neither partner nor linked, the enterprise is autonomous and only its own accounts count; the proportional and 100% aggregation rules are quoted verbatim.",
+    "evidence": [
+     {
+      "location": "sme-definition.txt:102",
+      "quote": "In the case of an autonomous enterprise, the data, including the number of staff, are determined exclusively on the basis of the accounts of that enterprise.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "sme-definition.txt:104",
+      "quote": "Aggregation is proportional to the percentage interest in the capital or voting rights (whichever is greater).",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "sme-definition.txt:105",
+      "quote": "is added 100 % of the data of any enterprise, which is linked directly or indirectly to the enterprise in question",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F6",
+    "verdict": "holds",
+    "reason": "The place of establishment of the manufacturer is expressly irrelevant to scope, and the legal-representative duty is limited to entities not established in the Union.",
+    "evidence": [
+     {
+      "location": "data-act.txt:293",
+      "quote": "manufacturers of connected products placed on the market in the Union and providers of related services, irrespective of the place of establishment of those manufacturers and providers",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "data-act.txt:1018",
+      "quote": "Any entity falling within the scope of this Regulation that makes connected products available or offers services in the Union, and which is not established in the Union, shall designate a legal representative in one of the Member States.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F7",
+    "verdict": "holds",
+    "reason": "Article 7(1) uses 'manufactured or designed'; designing the scale is enough on the plain wording, regardless of who physically builds it.",
+    "evidence": [
+     {
+      "location": "data-act.txt:507",
+      "quote": "connected products manufactured or designed or related services provided by a microenterprise or a small enterprise",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F8",
+    "verdict": "holds",
+    "reason": "The exemption is textually limited to 'this Chapter' (Chapter II), so the other chapters are not displaced. Their individual scopes still apply, which the claim implies rather than states.",
+    "evidence": [
+     {
+      "location": "data-act.txt:282",
+      "quote": "Chapter III applies to any private sector data that is subject to statutory data sharing obligations",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "data-act.txt:286",
+      "quote": "Chapter V applies to any private sector data with a focus on non-personal data",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "data-act.txt:288",
+      "quote": "Chapter VI applies to any data and services processed by providers of data processing services",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F9",
+    "verdict": "holds",
+    "reason": "Recital 41 is quoted verbatim and says a small enterprise can still be a data holder where it is not the manufacturer or a related-service provider.",
+    "evidence": [
+     {
+      "location": "data-act.txt:103",
+      "quote": "A microenterprise or a small enterprise may nevertheless be subject to the requirements laid down by this Regulation as data holder where it is not the manufacturer of the connected product or a provider of related services.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F10",
+    "verdict": "holds",
+    "reason": "The Article 2 definitions list contains no definition of 'subcontracted', and the operative phrase is quoted verbatim.",
+    "evidence": [
+     {
+      "location": "data-act.txt:316",
+      "quote": "For the purposes of this Regulation, the following definitions apply:",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "data-act.txt:507",
+      "quote": "where the microenterprise and small enterprise is not subcontracted to manufacture or design a connected product or to provide a related service",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F11",
+    "verdict": "holds",
+    "reason": "All three dates and their scope are quoted verbatim.",
+    "evidence": [
+     {
+      "location": "data-act.txt:1148",
+      "quote": "It shall apply from 12 September 2025.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "data-act.txt:1149",
+      "quote": "The obligation resulting from Article 3(1) shall apply to connected products and the services related to them placed on the market after 12 September 2026.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "data-act.txt:833",
+      "quote": "From 12 January 2027, providers of data processing services shall not impose any switching charges on the customer for the switching process.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F12",
+    "verdict": "holds",
+    "reason": "The conditional is supported by the definition and by Article 7(1), but whether the app actually qualifies as a related service (connected at purchase so that its absence prevents a function) is a factual question the corpus cannot decide.",
+    "evidence": [
+     {
+      "location": "data-act.txt:328",
+      "quote": "means a digital service, other than an electronic communications service, including software, which is connected with the product at the time of the purchase, rent or lease in such a way that its absence would prevent the connected product from performing one or more of its functions",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "data-act.txt:507",
+      "quote": "related services provided by a microenterprise or a small enterprise",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F13",
+    "verdict": "holds",
+    "reason": "The two-consecutive-accounting-period rule is quoted verbatim.",
+    "evidence": [
+     {
+      "location": "sme-definition.txt:90",
+      "quote": "this will not result in the loss or acquisition of the status of medium-sized, small or microenterprise unless those ceilings are exceeded over two consecutive accounting periods.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   }
+  ],
+  "total": 13,
+  "verified": 13,
+  "quotes_total": 24,
+  "quotes_verified": 24
+ },
+ "usage": {
+  "input_tokens": 67703,
+  "output_tokens": 8941,
+  "total_s": 152.16
+ },
+ "verdict_counts": {
+  "holds": 13
+ }
+}

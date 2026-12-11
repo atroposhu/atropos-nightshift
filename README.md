@@ -39,7 +39,7 @@ hours or days, until the limits you set:
    Obsidian, but any Markdown reader or git works). Only changed pages are written. The ledger logs every token.
 5. **Morning.** `nightshift digest` tells you what is new, what contradicts what, what was flagged, and what
    the next question is. You read what changed and decide what to act on. Nightshift itself only writes
-   knowledge: it never sends, files or decides anything.
+   knowledge: it never sends, files or changes anything outside its own folders.
 
 There are no summaries in the loop and no vector store: **the agent's memory is the request.**
 
@@ -160,18 +160,20 @@ ledger ([docs/ledger.md](docs/ledger.md), [`data/ledger-summary.json`](data/ledg
 
 | | |
 | :- | -: |
-| SubQ Savant calls | 1,661 |
-| Input tokens read | 956,191,866 |
-| Output tokens written | 49,370,702 |
-| Calls over 1M input tokens | 318 |
+| SubQ Savant calls | 1,680 |
+| Input tokens read | 960,685,815 |
+| Output tokens written | 50,014,653 |
+| Calls over 1M input tokens | 319 |
 | Largest single request | 3,321,792 tokens |
-| `path:line` citations checked by machine | 96,070, of which 87,188 (90.8%) pointed to a real document and line |
+| `path:line` citations checked by machine | 97,168, of which 88,166 (90.7%) pointed to a real document and line |
+
+Numbers as of 2026-12-11 23:02 CET, 2 to 11 December 2026.
 
 One honest line about accounts: our team has two SubQ accounts, the founder's early waitlist account and the
 company account, used by the same team; the numbers above are both together. Every call for this contest
 (the benchmark and the demo in this repository) ran on the company account only.
 
-The 9.2% of citations that pointed nowhere is exactly why Nightshift checks every citation by machine and
+The 9.3% of citations that pointed nowhere is exactly why Nightshift checks every citation by machine and
 flags what fails, instead of trusting the model.
 
 ## The demo: the EU SME rulebook
@@ -180,7 +182,40 @@ flags what fails, instead of trusting the model.
 > the texts published in the Official Journal of the EU are authentic. Read the cited provision before you rely
 > on anything, and ask a lawyer where it matters.
 
-<!-- RESULTS:DEMO -->
+Start here: [the knowledge base](examples/eu-sme-rulebook/vault/index.md), the
+[brief](examples/eu-sme-rulebook/brief.md) it was written for, and [the morning digest](examples/eu-sme-rulebook/vault/digest/).
+
+The run, on 11 December 2026 from 19:18 to 23:17 CET ([ledger](examples/eu-sme-rulebook/state/ledger.jsonl)):
+
+| | |
+| :- | -: |
+| Model calls | 40 (0 failed) |
+| Input tokens | 20,879,207 |
+| Planner requests (the whole knowledge base and all 77 acts, one request each) | 4: 2,938,531 / 2,966,974 / 2,998,940 / 3,033,282 tokens |
+| Research tasks, each with a sceptical review | 18 (6 from the brief, 12 the planner chose) |
+| Findings whose every quote verified by machine | 228 of 238 (444 of 455 quotes) |
+| `path:line` citations pointing to a real document and line | 2,032 of 2,035 |
+| Sceptical review verdicts | 236 holds, 1 unclear, 1 wrong |
+| Next questions queued for the following night | 4 |
+
+The ten findings with an unverified quote are flagged on their pages and listed in the digest.
+
+**One thing the planner caught.** In one 2.94M-token request over all 77 acts and the run's own reports, the
+planner noticed that the 2006 VAT Directive in the corpus still prints a EUR 100,000 threshold for distance
+sales per Member State (Article 34(1)(b)), while Directive (EU) 2017/2455 deletes that article (Article 2,
+point (4)) and puts one EU-wide EUR 10,000 threshold in its place (new Article 59c(1)(c)); VAT in the Digital
+Age, Directive (EU) 2025/516, amends Article 59c again from 1 January 2027 (Article 2, point (4), and
+Article 6(2)). Neither text alone gives the current rule. We checked both quotes and every article number
+against the texts by hand ([round 1](examples/eu-sme-rulebook/vault/planner/round-1.md)).
+
+**And one thing it corrected by itself.** A first-round report said the Data Act's small-enterprise exemption
+probably covers the company's connected scale; its sceptical review marked that unclear, because Article 7(1)
+withdraws the exemption from an enterprise that is "subcontracted to manufacture or design" a product, and the
+company uses a contract factory. The next planner round turned the doubt into a research task of its own. That
+task read the article together with Recital 41 and concluded that the proviso is about a small company that
+*is* a subcontractor, not one that *hires* one, so the exemption stands
+([the resulting page](examples/eu-sme-rulebook/vault/research/data-act-exemption-subcontracting.md)). Nobody
+asked for that task: the loop found its own open question and closed it.
 
 **Sources and reuse.** The acts are fetched in English from the Publications Office of the European Union
 (`https://publications.europa.eu/resource/celex/<CELEX>`; the list with CELEX numbers is in
@@ -196,7 +231,9 @@ EU institutions are not responsible for this project. Details:
 
 - **A checked quote is not a checked reading.** The machine proves that a cited line exists and that the quote
   is verbatim. Whether the line means what the report says is judged by the sceptical review, which is another
-  Savant call, not an independent model or a person. Treat every page as a well-sourced draft.
+  Savant call, not an independent model or a person, and it is lenient: in the demo it upheld 236 of 238
+  findings. The planner, which compares reports with each other, caught more. Treat every page as a
+  well-sourced draft.
 - **The memory has a ceiling.** The planner's request is limited by Savant's 4M-token window. When the sources
   plus the knowledge base no longer fit, the planner gets an inventory of the sources instead of their full
   text, and its page says so. On the demo it never had to.

@@ -1,0 +1,327 @@
+{
+ "finished_at": "2026-12-11T19:27:38+01:00",
+ "task": {
+  "id": "ai-in-an-sme",
+  "title": "Using and building AI in a small company",
+  "question": "The company in the brief builds an AI recipe assistant on a third-party general-purpose model. Which\nAI Act roles can it have (provider, deployer and others), which obligations follow from each and from when,\nwhat SME-specific measures exist (sandboxes, fees, simplified documentation), and how do the GDPR, the Data\nAct, copyright rules and product liability interact with those duties?",
+  "sources": [
+   "ai-act.txt",
+   "gdpr.txt",
+   "product-liability.txt",
+   "data-act.txt",
+   "copyright-dsm.txt"
+  ],
+  "origin": "seed",
+  "status": "queued",
+  "why": ""
+ },
+ "sources": [
+  "ai-act.txt",
+  "copyright-dsm.txt",
+  "data-act.txt",
+  "gdpr.txt",
+  "product-liability.txt"
+ ],
+ "citations": {
+  "total": 117,
+  "valid": 117,
+  "broken": []
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "claim": "Kettle & Fern is the provider of the recipe assistant AI system and a downstream provider integrating a third-party model; it is not automatically the provider of the general-purpose AI model itself.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "ai-act.txt:441",
+      "quote": "‘provider’ means a natural or legal person, public authority, agency or other body that develops an AI system or a general-purpose AI model or that has an AI system or a general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "ai-act.txt:593",
+      "quote": "‘downstream provider’ means a provider of an AI system, including a general-purpose AI system, which integrates an AI model, regardless of whether the AI model is provided by themselves and vertically integrated or provided by another entity based on contractual relations.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F2",
+    "claim": "The AI Act's transparency duties for the app include telling people they are interacting with AI and marking generated content, and those Article 50 duties apply from 2 August 2026.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "ai-act.txt:1290",
+      "quote": "Providers shall ensure that AI systems intended to interact directly with natural persons are designed and developed in such a way that the natural persons concerned are informed that they are interacting with an AI system, unless this is obvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking into account the circumstances and the context of use.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "ai-act.txt:1291",
+      "quote": "Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, shall ensure that the outputs of the AI system are marked in a machine-readable format and detectable as artificially generated or manipulated.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "ai-act.txt:2199",
+      "quote": "It shall apply from 2 August 2026.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F3",
+    "claim": "High-risk duties are triggered only by Article 6/Annex III or product legislation; a recipe assistant is not listed, but AI used for employment, worker management or performance monitoring can be high-risk.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "ai-act.txt:653",
+      "quote": "In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "ai-act.txt:2382",
+      "quote": "Employment, workers’ management and access to self-employment:",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "ai-act.txt:2386",
+      "quote": "AI systems intended to be used to make decisions affecting terms of work-related relationships, the promotion or termination of work-related contractual relationships, to allocate tasks based on individual behaviour or personal traits or characteristics or to monitor and evaluate the performance and behaviour of persons in such relationships.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F4",
+    "claim": "SME-specific AI Act measures include priority and free access to sandboxes, reduced conformity-assessment fees, simplified technical documentation and lower fine caps; some simplifications depend on high-risk or microenterprise status.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "ai-act.txt:1549",
+      "quote": "provide SMEs, including start-ups, having a registered office or a branch in the Union, with priority access to the AI regulatory sandboxes, to the extent that they fulfil the eligibility conditions and selection criteria;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "ai-act.txt:1448",
+      "quote": "that access to the AI regulatory sandboxes is free of charge for SMEs, including start-ups, without prejudice to exceptional costs that national competent authorities may recover in a fair and proportionate manner;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "ai-act.txt:1556",
+      "quote": "The specific interests and needs of the SME providers, including start-ups, shall be taken into account when setting the fees for conformity assessment under Article 43, reducing those fees proportionately to their size, market size and other relevant indicators.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "ai-act.txt:2028",
+      "quote": "In the case of SMEs, including start-ups, each fine referred to in this Article shall be up to the percentages or amount referred to in paragraphs 3, 4 and 5, whichever thereof is lower.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F5",
+    "claim": "GDPR applies now and makes Kettle & Fern a controller for most customer and employee data; there is no general SME exemption, only a narrow record-keeping derogation below 250 employees.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "gdpr.txt:416",
+      "quote": "‘controller’ means the natural or legal person, public authority, agency or other body which, alone or jointly with others, determines the purposes and means of the processing of personal data;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "gdpr.txt:898",
+      "quote": "The obligations referred to in paragraphs 1 and 2 shall not apply to an enterprise or an organisation employing fewer than 250 persons unless the processing it carries out is likely to result in a risk to the rights and freedoms of data subjects, the processing is not occasional, or the processing includes special categories of data as referred to in Article 9(1) or personal data relating to criminal convictions and offences referred to in Article 10.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "gdpr.txt:1794",
+      "quote": "It shall apply from 25 May 2018.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F6",
+    "claim": "The Data Act covers the connected scale and related app from 12 September 2025, with Article 3(1) design duties applying to products placed on the market after 12 September 2026; a micro/small-enterprise exemption may apply but is fact-dependent.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "data-act.txt:293",
+      "quote": "manufacturers of connected products placed on the market in the Union and providers of related services, irrespective of the place of establishment of those manufacturers and providers;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "data-act.txt:342",
+      "quote": "‘data holder’ means a natural or legal person that has the right or obligation, in accordance with this Regulation, applicable Union law or national legislation adopted in accordance with Union law, to use and make available data, including, where contractually agreed, product data or related service data which it has retrieved or generated during the provision of a related service;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "data-act.txt:1148",
+      "quote": "It shall apply from 12 September 2025.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "data-act.txt:1149",
+      "quote": "The obligation resulting from Article 3(1) shall apply to connected products and the services related to them placed on the market after 12 September 2026.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F7",
+    "claim": "Under the Product Liability Directive, software is a product and an own-brand company that has a product designed or manufactured can be a manufacturer; liability cannot be excluded by contract and applies to products placed after 9 December 2026.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "product-liability.txt:174",
+      "quote": "‘product’ means all movables, even if integrated into, or inter-connected with, another movable or an immovable; it includes electricity, digital manufacturing files, raw materials and software;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "product-liability.txt:204",
+      "quote": "has a product designed or manufactured, or who, by putting their name, trademark or other distinguishing features on that product, presents themselves as its manufacturer; or",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "product-liability.txt:157",
+      "quote": "This Directive shall apply to products placed on the market or put into service after 9 December 2026.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "product-liability.txt:376",
+      "quote": "Member States shall ensure that the liability of an economic operator pursuant to this Directive is not, in relation to the injured person, limited or excluded by a contractual provision or by national law.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F8",
+    "claim": "For copyright, commercial text-and-data-mining relies on the Article 4 exception subject to rightholders' opt-out; the third-party model provider carries the AI Act copyright-policy and training-summary duties, but that does not clear Kettle & Fern's own copying or outputs.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "copyright-dsm.txt:249",
+      "quote": "Member States shall provide for an exception or limitation to the rights provided for in Article 5(a) and Article 7(1) of Directive 96/9/EC, Article 2 of Directive 2001/29/EC, Article 4(1)(a) and (b) of Directive 2009/24/EC and Article 15(1) of this Directive for reproductions and extractions of lawfully accessible works and other subject matter for the purposes of text and data mining.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "copyright-dsm.txt:251",
+      "quote": "The exception or limitation provided for in paragraph 1 shall apply on condition that the use of works and other subject matter referred to in that paragraph has not been expressly reserved by their rightholders in an appropriate manner, such as machine-readable means in the case of content made publicly available online.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "ai-act.txt:1334",
+      "quote": "put in place a policy to comply with Union law on copyright and related rights, and in particular to identify and comply with, including through state-of-the-art technologies, a reservation of rights expressed pursuant to Article 4(3) of Directive (EU) 2019/790;",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F9",
+    "claim": "The compliance calendar is staggered: AI Act prohibitions and AI literacy from 2 February 2025, general-purpose model duties from 2 August 2025, transparency and high-risk rules from 2 August 2026, Data Act from 12 September 2025/2026, and Product Liability from 9 December 2026.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "ai-act.txt:2202",
+      "quote": "Chapters I and II shall apply from 2 February 2025;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "ai-act.txt:2204",
+      "quote": "Chapter III Section 4, Chapter V, Chapter VII and Chapter XII and Article 78 shall apply from 2 August 2025, with the exception of Article 101;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "ai-act.txt:2199",
+      "quote": "It shall apply from 2 August 2026.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "data-act.txt:1148",
+      "quote": "It shall apply from 12 September 2025.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "product-liability.txt:157",
+      "quote": "This Directive shall apply to products placed on the market or put into service after 9 December 2026.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F10",
+    "claim": "As an employer, Kettle & Fern must inform workers' representatives and affected workers before putting a high-risk AI system into service at the workplace; GDPR employment rules and the narrow record-keeping derogation also apply.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "ai-act.txt:1027",
+      "quote": "Before putting into service or using a high-risk AI system at the workplace, deployers who are employers shall inform workers’ representatives and the affected workers that they will be subject to the use of the high-risk AI system.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "gdpr.txt:1734",
+      "quote": "Member States may, by law or by collective agreements, provide for more specific rules to ensure the protection of the rights and freedoms in respect of the processing of employees' personal data in the employment context,",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "gdpr.txt:898",
+      "quote": "The obligations referred to in paragraphs 1 and 2 shall not apply to an enterprise or an organisation employing fewer than 250 persons unless the processing it carries out is likely to result in a risk to the rights and freedoms of data subjects, the processing is not occasional, or the processing includes special categories of data as referred to in Article 9(1) or personal data relating to criminal convictions and offences referred to in Article 10.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   }
+  ],
+  "total": 10,
+  "verified": 10,
+  "quotes_total": 34,
+  "quotes_verified": 34
+ },
+ "usage": {
+  "input_tokens": 293358,
+  "output_tokens": 28574,
+  "total_s": 544.62
+ }
+}

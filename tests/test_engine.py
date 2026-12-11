@@ -64,9 +64,11 @@ def test_full_loop(tmp_path):
     tasks = {x.id: x for x in eng.tasks()}
     assert set(tasks) == {"retention", "all", "withdrawal-rules"}
     assert all(x.status == "done" for x in tasks.values())
+    # the last round still plans; its tasks wait for the next run (the fake planner repeats an id, so none here)
+    assert (cfg.state_dir / "planner" / "round-2.json").exists()
     assert tasks["withdrawal-rules"].sources == ["gamma.txt"]
     roles = [e["role"] for e in ledger.read(cfg.ledger_path)]
-    assert sorted(roles) == ["planner", "research", "research", "research", "skeptic", "skeptic", "skeptic"]
+    assert sorted(roles) == ["planner", "planner", "research", "research", "research", "skeptic", "skeptic", "skeptic"]
     plan = json.loads((cfg.state_dir / "planner" / "round-1.json").read_text())
     assert plan["full_sources_in_memory"] is True
     assert plan["checked"]["contradictions"]["verified"] == 1
@@ -142,6 +144,7 @@ def test_digest_reports_new_contradictions_flags_and_next(tmp_path):
     eng.run(publish=lambda: build(cfg))
     text, path = write(cfg)
     assert path.exists() and path.parent.name == "digest"
+    assert "Since the start of the run: " in text
     assert "## What is new" in text and "[Retention](../research/retention.md)" in text
     assert "retention differs" in text                       # the planner's contradiction
     assert "quote not verified" in text                      # F1 in every report has a bad quote

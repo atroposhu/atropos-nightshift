@@ -1,0 +1,365 @@
+{
+ "finished_at": "2026-12-11T23:01:41+01:00",
+ "task": {
+  "id": "payments-in-the-shop",
+  "title": "payments-in-the-shop",
+  "question": "Which payment methods must our web shop accept and how - strong customer authentication, limits on surcharges, verification of the payee and the duties that come with instant credit transfers - and who bears the loss if a payment is fraudulent or sent to the wrong account?",
+  "sources": [
+   "payment-services.txt",
+   "instant-payments.txt",
+   "consumer-rights.txt",
+   "ecommerce.txt",
+   "geo-blocking.txt"
+  ],
+  "origin": "planner round 3",
+  "status": "queued",
+  "why": "No report covers payment law, even though the shop takes payments and the corpus contains both PSD2 and the Instant Payments Regulation; the duties include security, fee limits and liability for a misdirected transfer."
+ },
+ "sources": [
+  "consumer-rights.txt",
+  "ecommerce.txt",
+  "geo-blocking.txt",
+  "instant-payments.txt",
+  "payment-services.txt",
+  "reports/payments-in-the-shop.md"
+ ],
+ "citations": {
+  "total": 43,
+  "valid": 43,
+  "broken": []
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "verdict": "holds",
+    "reason": "Geo-blocking recital 32 states that traders are in principle free to choose which means of payment to accept.",
+    "evidence": [
+     {
+      "location": "geo-blocking.txt:81",
+      "quote": "Under Union law, traders are, in principle, free to decide which means of payment they wish to accept.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F2",
+    "verdict": "holds",
+    "reason": "Supported by Article 5(1), but the prohibition is conditional on the three situations in points (a)-(c): electronic credit transfer, direct debit or card-based payment within the same brand/category; authentication under PSD2; and an accepted currency.",
+    "evidence": [
+     {
+      "location": "geo-blocking.txt:176",
+      "quote": "A trader shall not, within the range of means of payment accepted by the trader, apply, for reasons related to a customer’s nationality, place of residence or place of establishment, the location of the payment account, the place of establishment of the payment service provider or the place of issue of the payment instrument within the Union, different conditions for a payment transaction, where:",
+      "verified": false,
+      "problem": "quote not found within 3 lines of the location"
+     },
+     {
+      "location": "geo-blocking.txt:178",
+      "quote": "the payment transaction is made through an electronic transaction by credit transfer, direct debit or a card-based payment instrument within the same payment brand and category;",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": false
+   },
+   {
+    "id": "F3",
+    "verdict": "holds",
+    "reason": "Consumer Rights Article 19 caps consumer surcharges at the trader’s cost; PSD2 Article 62(3)-(4) caps charges at direct costs and bans them for regulated interchange fees and SEPA payments.",
+    "evidence": [
+     {
+      "location": "consumer-rights.txt:463",
+      "quote": "Member States shall prohibit traders from charging consumers, in respect of the use of a given means of payment, fees that exceed the cost borne by the trader for the use of such means.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "payment-services.txt:1143",
+      "quote": "In any case, Member States shall ensure that the payee shall not request charges for the use of payment instruments for which interchange fees are regulated under Chapter II of Regulation (EU) 2015/751 and for those payment services to which Regulation (EU) No 260/2012 applies.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F4",
+    "verdict": "holds",
+    "reason": "PSPs must apply SCA, including dynamic linking, and payee-side failure to accept SCA triggers a refund of damage to the payer’s PSP. The Directive regulates PSPs rather than expressly regulating the merchant’s checkout design.",
+    "evidence": [
+     {
+      "location": "payment-services.txt:1465",
+      "quote": "Member States shall ensure that a payment service provider applies strong customer authentication where the payer:",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "payment-services.txt:1472",
+      "quote": "Member States shall ensure that, for electronic remote payment transactions, payment service providers apply strong customer authentication that includes elements which dynamically link the transaction to a specific amount and a specific payee.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "payment-services.txt:1297",
+      "quote": "Where the payee or the payment service provider of the payee fails to accept strong customer authentication, it shall refund the financial damage caused to the payer’s payment service provider.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F5",
+    "verdict": "holds",
+    "reason": "The cited lines support the next-business-day refund, the EUR 50 cap, full liability for fraud or gross negligence, and the no-SCA rule.",
+    "evidence": [
+     {
+      "location": "payment-services.txt:1283",
+      "quote": "in the case of an unauthorised payment transaction, the payer’s payment service provider refunds the payer the amount of the unauthorised payment transaction immediately, and in any event no later than by the end of the following business day",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "payment-services.txt:1289",
+      "quote": "the payer may be obliged to bear the losses relating to any unauthorised payment transactions, up to a maximum of EUR 50, resulting from the use of a lost or stolen payment instrument or from the misappropriation of a payment instrument.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "payment-services.txt:1295",
+      "quote": "The payer shall bear all of the losses relating to any unauthorised payment transactions if they were incurred by the payer acting fraudulently or failing to fulfil one or more of the obligations set out in Article 69 with intent or gross negligence.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "payment-services.txt:1297",
+      "quote": "Where the payer’s payment service provider does not require strong customer authentication, the payer shall not bear any financial losses unless the payer has acted fraudulently.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F6",
+    "verdict": "holds",
+    "reason": "Article 88(2)-(3) exactly supports this: no PSP liability for a wrong unique identifier, but recovery efforts and cooperation are required.",
+    "evidence": [
+     {
+      "location": "payment-services.txt:1395",
+      "quote": "If the unique identifier provided by the payment service user is incorrect, the payment service provider shall not be liable under Article 89 for non-execution or defective execution of the payment transaction.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "payment-services.txt:1396",
+      "quote": "However, the payer’s payment service provider shall make reasonable efforts to recover the funds involved in the payment transaction. The payee’s payment service provider shall cooperate in those efforts also by communicating to the payer’s payment service provider all relevant information for the collection of funds.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F7",
+    "verdict": "holds",
+    "reason": "Verification of payee is free, must match IBAN and name, and a payer’s PSP that fails to provide it must refund and restore the account where the failure causes a defective payment.",
+    "evidence": [
+     {
+      "location": "instant-payments.txt:159",
+      "quote": "The services referred to in Article 5c shall be provided to all PSUs free of charge.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "instant-payments.txt:166",
+      "quote": "the payer’s PSP shall provide a service for matching the payment account identifier specified in point (1)(a) of the Annex with the name of the payee",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "instant-payments.txt:181",
+      "quote": "the payer’s PSP shall without delay refund the payer the amount transferred and, where applicable, restore the debited payment account to the state in which it would have been had the transaction not taken place.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F8",
+    "verdict": "holds",
+    "reason": "The two compliance dates are stated expressly in Article 5c(9).",
+    "evidence": [
+     {
+      "location": "instant-payments.txt:184",
+      "quote": "PSPs located in a Member State whose currency is the euro shall comply with this Article by 9 October 2025.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "instant-payments.txt:185",
+      "quote": "PSPs located in a Member State whose currency is not the euro shall comply with this Article by 9 July 2027.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F9",
+    "verdict": "holds",
+    "reason": "The cited provisions require PSPs offering ordinary credit transfers to offer instant transfers, set the 10-second availability/confirmation rule, cap charges, and require restoration if confirmation fails.",
+    "evidence": [
+     {
+      "location": "instant-payments.txt:123",
+      "quote": "PSPs that offer to their PSUs a payment service of sending and receiving credit transfers shall offer to all of their PSUs a payment service of sending and receiving instant credit transfers.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "instant-payments.txt:142",
+      "quote": "the payee’s PSP shall, within 10 seconds of the time of receipt of the payment order for an instant credit transfer by the payer’s PSP, make the amount of the payment transaction available on the payee’s payment account in the currency in which the payee’s account is denominated and confirm the completion of the payment transaction to the payer’s PSP;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "instant-payments.txt:158",
+      "quote": "Any charges levied by a PSP on payers and payees in respect of sending and receiving instant credit transfers shall not be higher than the charges levied by that PSP in respect of sending and receiving other credit transfers of corresponding type.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "instant-payments.txt:147",
+      "quote": "Notwithstanding Article 89 of Directive (EU) 2015/2366, where the payer’s PSP has not received a message from the payee’s PSP confirming that the funds were made available on the payee’s payment account within 10 seconds of the time of receipt, the payer’s PSP shall immediately restore the payment account of the payer to the state in which it would have been had the transaction not taken place.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F10",
+    "verdict": "holds",
+    "reason": "The button label and the means-of-payment notice are required. The “not bound” consequence in the cited line is expressly tied to the button-labelling subparagraph, not to the means-of-payment notice.",
+    "evidence": [
+     {
+      "location": "consumer-rights.txt:334",
+      "quote": "If placing an order entails activating a button or a similar function, the button or similar function shall be labelled in an easily legible manner only with the words ‘order with obligation to pay’ or a corresponding unambiguous formulation indicating that placing the order entails an obligation to pay the trader.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "consumer-rights.txt:334",
+      "quote": "If the trader has not complied with this subparagraph, the consumer shall not be bound by the contract or order.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "consumer-rights.txt:335",
+      "quote": "Trading websites shall indicate clearly and legibly at the latest at the beginning of the ordering process whether any delivery restrictions apply and which means of payment are accepted.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F11",
+    "verdict": "holds",
+    "reason": "Article 10 requires pre-order information, Article 11 requires electronic acknowledgement of the order, and Article 11(2) requires means to correct input errors.",
+    "evidence": [
+     {
+      "location": "ecommerce.txt:190",
+      "quote": "In addition to other information requirements established by Community law, Member States shall ensure, except when otherwise agreed by parties who are not consumers, that at least the following information is given by the service provider clearly, comprehensibly and unambiguously and prior to the order being placed by the recipient of the service:",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "ecommerce.txt:201",
+      "quote": "the service provider has to acknowledge the receipt of the recipient’s order without undue delay and by electronic means",
+      "verified": false,
+      "problem": "quote not found within 3 lines of the location"
+     },
+     {
+      "location": "ecommerce.txt:203",
+      "quote": "the service provider makes available to the recipient of the service appropriate, effective and accessible technical means allowing him to identify and correct input errors, prior to the placing of the order.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": false
+   },
+   {
+    "id": "F12",
+    "verdict": "holds",
+    "reason": "Article 22 makes default-option consent ineffective and gives the consumer a reimbursement right.",
+    "evidence": [
+     {
+      "location": "consumer-rights.txt:473",
+      "quote": "If the trader has not obtained the consumer’s express consent but has inferred it by using default options which the consumer is required to reject in order to avoid the additional payment, the consumer shall be entitled to reimbursement of this payment.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F13",
+    "verdict": "holds",
+    "reason": "Article 13(1) requires reimbursement by the same means of payment unless the consumer expressly agrees otherwise and incurs no fees.",
+    "evidence": [
+     {
+      "location": "consumer-rights.txt:389",
+      "quote": "The trader shall carry out the reimbursement referred to in the first subparagraph using the same means of payment as the consumer used for the initial transaction, unless the consumer has expressly agreed otherwise and provided that the consumer does not incur any fees as a result of such reimbursement.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F14",
+    "verdict": "holds",
+    "reason": "PSD2 Article 61(1) lets non-consumer users agree out of Article 74 (EUR 50 cap), Articles 76-77 (refunds) and Article 89 (defective execution liability), among others.",
+    "evidence": [
+     {
+      "location": "payment-services.txt:1134",
+      "quote": "Where the payment service user is not a consumer, the payment service user and the payment service provider may agree that Article 62(1), Article 64(3), and Articles 72, 74, 76, 77, 80 and 89 do not apply in whole or in part.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F15",
+    "verdict": "holds",
+    "reason": "Article 71(1) requires notification without undue delay and no later than 13 months after the debit date.",
+    "evidence": [
+     {
+      "location": "payment-services.txt:1273",
+      "quote": "The payment service user shall obtain rectification of an unauthorised or incorrectly executed payment transaction from the payment service provider only if the payment service user notifies the payment service provider without undue delay on becoming aware of any such transaction giving rise to a claim, including that under Article 89, and no later than 13 months after the debit date.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   }
+  ],
+  "total": 15,
+  "verified": 13,
+  "quotes_total": 33,
+  "quotes_verified": 31
+ },
+ "usage": {
+  "input_tokens": 141962,
+  "output_tokens": 18790,
+  "total_s": 283.56
+ },
+ "verdict_counts": {
+  "holds": 15
+ }
+}

@@ -1,0 +1,231 @@
+{
+ "finished_at": "2026-12-11T22:55:18+01:00",
+ "task": {
+  "id": "ucpd-web-shop",
+  "title": "ucpd-web-shop",
+  "question": "Which of our web-shop practices - claims about the scale and the AI assistant, was/now prices, reviews and the subscription - are unfair or prohibited outright under the Unfair Commercial Practices Directive, and can consumers or an authority obtain an injunction or a fine against us?",
+  "sources": [
+   "unfair-commercial-practices.txt",
+   "omnibus.txt",
+   "green-transition-consumers.txt",
+   "price-indication.txt",
+   "consumer-rights.txt",
+   "representative-actions.txt"
+  ],
+  "origin": "planner round 3",
+  "status": "queued",
+  "why": "The base UCPD text is in the corpus but only its Omnibus amendments have been examined; bait advertising, aggressive practices and inertia selling are unchecked, and both the shop and the AI assistant make claims that fall under it."
+ },
+ "sources": [
+  "consumer-rights.txt",
+  "green-transition-consumers.txt",
+  "omnibus.txt",
+  "price-indication.txt",
+  "representative-actions.txt",
+  "unfair-commercial-practices.txt",
+  "reports/ucpd-web-shop.md"
+ ],
+ "citations": {
+  "total": 25,
+  "valid": 25,
+  "broken": []
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "verdict": "holds",
+    "reason": "The UCPD defines 'trader' with no size threshold and applies before, during and after a transaction; the full text contains no SME or microenterprise carve-out.",
+    "evidence": [
+     {
+      "location": "unfair-commercial-practices.txt:80",
+      "quote": "any natural or legal person who, in commercial practices covered by this Directive, is acting for purposes relating to his trade, business, craft or profession",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F2",
+    "verdict": "holds",
+    "reason": "Main characteristics expressly include method and date of manufacture or provision, origin and expected results; deceptive overall presentation counts even if factually correct. The 'our own AI' example is an application of that rule, not a separate rule.",
+    "evidence": [
+     {
+      "location": "unfair-commercial-practices.txt:139",
+      "quote": "A commercial practice shall be regarded as misleading if it contains false information and is therefore untruthful or in any way, including overall presentation, deceives or is likely to deceive the average consumer, even if the information is factually correct",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F3",
+    "verdict": "holds",
+    "reason": "Annex I point 20 bans describing a product as 'free' where the consumer must pay more than the unavoidable cost. Holds only if the AI assistant is in fact gated behind the subscription; the corpus cannot decide that factual premise.",
+    "evidence": [
+     {
+      "location": "unfair-commercial-practices.txt:443",
+      "quote": "Describing a product as ‘gratis’, ‘free’, ‘without charge’ or similar if the consumer has to pay anything other than the unavoidable cost of responding to the commercial practice and collecting or paying for delivery of the item.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F4",
+    "verdict": "holds",
+    "reason": "UCPD Annex I point 10 is an all-circumstances ban; the green transition directive adds the parallel ban on presenting legally required product features as distinctive.",
+    "evidence": [
+     {
+      "location": "unfair-commercial-practices.txt:423",
+      "quote": "Presenting rights given to consumers in law as a distinctive feature",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F5",
+    "verdict": "holds",
+    "reason": "The three Annex I points are quoted correctly and are all-circumstances bans, not case-by-case tests.",
+    "evidence": [
+     {
+      "location": "green-transition-consumers.txt:319",
+      "quote": "Presenting a good as allowing repair when it does not.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F6",
+    "verdict": "holds",
+    "reason": "Both entries are correctly cited and apply from 27 September 2026. Minor imprecision: 'unless recognised excellent environmental performance is demonstrated' is the exception for generic claims (4a); a sustainability label is allowed if based on a certification scheme or established by public authorities (2a).",
+    "evidence": [
+     {
+      "location": "green-transition-consumers.txt:299",
+      "quote": "Making a generic environmental claim for which the trader is not able to demonstrate recognised excellent environmental performance relevant to the claim.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F7",
+    "verdict": "holds",
+    "reason": "Article 6a(1)-(2) of Directive 98/6/EC as inserted by the Omnibus. Note 6a(3)-(5) let Member States vary the period for rapidly deteriorating goods, products on the market under 30 days and progressive reductions; none of that changes the rule for the scale.",
+    "evidence": [
+     {
+      "location": "omnibus.txt:168",
+      "quote": "The prior price means the lowest price applied by the trader during a period of time not shorter than 30 days prior to the application of the price reduction.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F8",
+    "verdict": "holds",
+    "reason": "Bait advertising is Annex I point 5, an all-circumstances ban, correctly quoted.",
+    "evidence": [
+     {
+      "location": "unfair-commercial-practices.txt:404",
+      "quote": "Making an invitation to purchase products at a specified price without disclosing the existence of any reasonable grounds the trader may have for believing that he will not be able to offer for supply",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F9",
+    "verdict": "holds",
+    "reason": "Annex I points 23b and 23c plus the Article 7(6) material-information duty on review verification are all quoted correctly.",
+    "evidence": [
+     {
+      "location": "omnibus.txt:276",
+      "quote": "Stating that reviews of a product are submitted by consumers who have actually used or purchased the product without reasonable and proportionate steps to check that they originate from such consumers.",
+      "verified": false,
+      "problem": "quote not found within 3 lines of the location"
+     }
+    ],
+    "verified": false
+   },
+   {
+    "id": "F10",
+    "verdict": "holds",
+    "reason": "Total price per billing period, the explicit order acknowledgement, the ban on pre-ticked extras, the aggressive-practice evidence on cancellation barriers and the omission rule are each correctly cited.",
+    "evidence": [
+     {
+      "location": "consumer-rights.txt:278",
+      "quote": "In the case of a contract of indeterminate duration or a contract containing a subscription, the total price shall include the total costs per billing period.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F11",
+    "verdict": "holds",
+    "reason": "Enforcement standing (including competitors), the power to order cessation, the UCPD's listing in Annex I to the Representative Actions Directive and the injunctive/redress measures all check out. The opt-in/opt-out point is better supported by representative-actions.txt:104 than by :285, but is correct.",
+    "evidence": [
+     {
+      "location": "representative-actions.txt:255",
+      "quote": "Member States shall ensure that qualified entities are entitled to seek at least the following measures:",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F12",
+    "verdict": "holds",
+    "reason": "Article 11a of the UCPD as inserted by the Omnibus provides exactly these individual remedies.",
+    "evidence": [
+     {
+      "location": "omnibus.txt:237",
+      "quote": "Consumers harmed by unfair commercial practices, shall have access to proportionate and effective remedies, including compensation for damage suffered by the consumer and, where relevant, a price reduction or the termination of the contract.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F13",
+    "verdict": "holds",
+    "reason": "Penalties are left to national law but must be effective, proportionate and dissuasive. The 4 % floor applies when penalties are imposed under Article 21 of Regulation 2017/2394 (widespread infringements), so 'cross-border-type' is a fair but loose paraphrase; 4 % of EUR 2.1 m is EUR 84 000 and the EUR 2 m floor applies where turnover data are unavailable.",
+    "evidence": [
+     {
+      "location": "omnibus.txt:257",
+      "quote": "the maximum amount of such fines being at least 4 %",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   }
+  ],
+  "total": 13,
+  "verified": 12,
+  "quotes_total": 13,
+  "quotes_verified": 12
+ },
+ "usage": {
+  "input_tokens": 100120,
+  "output_tokens": 15642,
+  "total_s": 102.76
+ },
+ "verdict_counts": {
+  "holds": 13
+ }
+}

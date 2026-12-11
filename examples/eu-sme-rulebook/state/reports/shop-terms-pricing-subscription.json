@@ -1,0 +1,293 @@
+{
+ "finished_at": "2026-12-11T21:44:52+01:00",
+ "task": {
+  "id": "shop-terms-pricing-subscription",
+  "title": "Web-shop terms, price display and the app subscription",
+  "question": "Which consumer-contract rules govern our web-shop terms, our price displays (including unit price and prior-price announcements) and the app's optional subscription - unfair terms, price indication, withdrawal rights and conformity for digital services?",
+  "sources": [
+   "unfair-contract-terms.txt",
+   "price-indication.txt",
+   "omnibus.txt",
+   "consumer-rights.txt",
+   "digital-content.txt"
+  ],
+  "origin": "planner round 2",
+  "status": "queued",
+  "why": "No report examines the Unfair Contract Terms Directive, the Price Indication Directive or the Digital Content Directive, all of which apply to the shop's consumer contracts and to the subscription."
+ },
+ "sources": [
+  "consumer-rights.txt",
+  "digital-content.txt",
+  "omnibus.txt",
+  "price-indication.txt",
+  "unfair-contract-terms.txt"
+ ],
+ "citations": {
+  "total": 159,
+  "valid": 159,
+  "broken": []
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "claim": "Any announced price reduction must state the prior price, defined as the lowest price applied in at least the 30 days before the reduction.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "omnibus.txt:168",
+      "quote": "The prior price means the lowest price applied by the trader during a period of time not shorter than 30 days prior to the application of the price reduction.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "omnibus.txt:167",
+      "quote": "Any announcement of a price reduction shall indicate the prior price applied by the trader for a determined period of time prior to the application of the price reduction.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F2",
+    "claim": "The web shop must show both the selling price and the unit price, and any advertisement mentioning the selling price must also show the unit price.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "price-indication.txt:59",
+      "quote": "The selling price and the unit price shall be indicated for all products referred to in Article 1, the indication of the unit price being subject to the provisions of Article 5.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "price-indication.txt:66",
+      "quote": "Any advertisement which mentions the selling price of products referred to in Article 1 shall also indicate the unit price subject to Article 5.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F3",
+    "claim": "Standard web-shop terms are unfair if they cause a significant imbalance to the consumer's detriment contrary to good faith, and must be drafted in plain, intelligible language.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "unfair-contract-terms.txt:52",
+      "quote": "A contractual term which has not been individually negotiated shall be regarded as unfair if, contrary to the requirement of good faith, it causes a significant imbalance in the parties' rights and obligations arising under the contract, to the detriment of the consumer.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "unfair-contract-terms.txt:61",
+      "quote": "In the case of contracts where all or certain terms offered to the consumer are in writing, these terms must always be drafted in plain, intelligible language.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F4",
+    "claim": "An unfair term does not bind the consumer, but the rest of the contract can continue to bind the parties.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "unfair-contract-terms.txt:63",
+      "quote": "Member States shall lay down that unfair terms used in a contract concluded with a consumer by a seller or supplier shall, as provided for under their national law, not be binding on the consumer and that the contract shall continue to bind the parties upon those terms if it is capable of continuing in existence without the unfair terms.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F5",
+    "claim": "Price and main-subject-matter terms escape the fairness test only if they are in plain intelligible language.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "unfair-contract-terms.txt:59",
+      "quote": "Assessment of the unfair nature of the terms shall relate neither to the definition of the main subject matter of the contract nor to the adequacy of the price and remuneration, on the one hand, as against the services or goods supplies in exchange, on the other, in so far as these terms are in plain intelligible language.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F6",
+    "claim": "Consumers have 14 days to withdraw from distance contracts; for service contracts the period runs from conclusion of the contract.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "consumer-rights.txt:349",
+      "quote": "Save where the exceptions provided for in Article 16 apply, the consumer shall have a period of 14 days to withdraw from a distance or off-premises contract, without giving any reason, and without incurring any costs other than those provided for in Article 13(2) and Article 14.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "consumer-rights.txt:352",
+      "quote": "in the case of service contracts, the day of the conclusion of the contract;",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F7",
+    "claim": "If the withdrawal information is omitted, the withdrawal period is extended by 12 months, reduced to 14 days once the information is given.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "consumer-rights.txt:366",
+      "quote": "If the trader has not provided the consumer with the information on the right of withdrawal as required by point (h) of Article 6(1), the withdrawal period shall expire 12 months from the end of the initial withdrawal period, as determined in accordance with Article 9(2).",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "consumer-rights.txt:367",
+      "quote": "If the trader has provided the consumer with the information provided for in paragraph 1 of this Article within 12 months from the day referred to in Article 9(2), the withdrawal period shall expire 14 days after the day upon which the consumer receives that information.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F8",
+    "claim": "The digital-content withdrawal exception now requires prior express consent, acknowledgement of losing the right, and the trader's confirmation of the contract.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "omnibus.txt:445",
+      "quote": "contracts for the supply of digital content which is not supplied on a tangible medium if the performance has begun and, if the contract places the consumer under an obligation to pay, where:",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "omnibus.txt:451",
+      "quote": "the trader has provided confirmation in accordance with Article 7(2) or Article 8(7).",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F9",
+    "claim": "For continuous supply such as a subscription, the digital service must stay in conformity for the whole contract period and must receive the necessary updates, including security updates.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "digital-content.txt:323",
+      "quote": "Where the contract provides for a continuous supply of digital content or digital service over a period of time, the digital content or digital service shall be in conformity throughout the duration of that period.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "digital-content.txt:313",
+      "quote": "The trader shall ensure that the consumer is informed of and supplied with updates, including security updates, that are necessary to keep the digital content or digital service in conformity, for the period of time:",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F10",
+    "claim": "On a modification with more than a minor negative impact, the consumer may terminate the subscription free of charge within 30 days.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "digital-content.txt:424",
+      "quote": "The consumer shall be entitled to terminate the contract if the modification negatively impacts the consumer's access to or use of the digital content or digital service, unless such negative impact is only minor. In that case, the consumer shall be entitled to terminate the contract free of charge within 30 days of the receipt of the information or of the time when the digital content or digital service has been modified by the trader, whichever is later.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F11",
+    "claim": "The trader bears the burden of proving conformity for defects becoming apparent within one year of supply, or for the whole supply period in continuous contracts.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "digital-content.txt:347",
+      "quote": "In cases referred to in Article 11(2), the burden of proof with regard to whether the supplied digital content or digital service was in conformity at the time of supply shall be on the trader for a lack of conformity which becomes apparent within a period of one year from the time when the digital content or digital service was supplied.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F12",
+    "claim": "Fines for consumer-law infringements covered by coordinated enforcement must be available up to at least 4% of annual turnover, or at least EUR 2 million without turnover data - with no SME carve-out.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "omnibus.txt:474",
+      "quote": "Member States shall ensure that when penalties are to be imposed in accordance with Article 21 of Regulation (EU) 2017/2394, they include the possibility either to impose fines through administrative procedures or to initiate legal proceedings for the imposition of fines, or both, the maximum amount of such fines being at least 4 % of the trader's annual turnover in the Member State or Member States concerned.",
+      "verified": false,
+      "problem": "quote not found within 3 lines of the location"
+     },
+     {
+      "location": "omnibus.txt:475",
+      "quote": "For cases where a fine is to be imposed in accordance with paragraph 3, but information on the trader's annual turnover is not available, Member States shall introduce the possibility to impose fines, the maximum amount of which shall be at least EUR 2 million.",
+      "verified": false,
+      "problem": "quote not found within 3 lines of the location"
+     }
+    ],
+    "verified": false
+   },
+   {
+    "id": "F13",
+    "claim": "The only small-business relief in these texts is the Price Indication Directive's transitional provision for small retail businesses - not a general exemption.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "price-indication.txt:75",
+      "quote": "If the obligation to indicate the unit price were to constitute an excessive burden for certain small retail businesses because of the number of products on sale, the sales area, the nature of the place of sale, specific conditions of sale where the product is not directly accessible for the consumer or certain forms of business, such as certain types of itinerant trade, Member States may, for a transitional period following the date referred to in Article 11 (1), provide that the obligation to indicate the unit price of products other than those sold in bulk, which are sold in the said businesses, shall not apply, subject to Article 12.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F14",
+    "claim": "For subscription contracts, the pre-contract information must include total costs per billing period and the conditions for terminating an automatically extended contract.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "consumer-rights.txt:278",
+      "quote": "In the case of a contract of indeterminate duration or a contract containing a subscription, the total price shall include the total costs per billing period.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "consumer-rights.txt:298",
+      "quote": "the duration of the contract, where applicable, or, if the contract is of indeterminate duration or is to be extended automatically, the conditions for terminating the contract;",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   }
+  ],
+  "total": 14,
+  "verified": 13,
+  "quotes_total": 23,
+  "quotes_verified": 21
+ },
+ "usage": {
+  "input_tokens": 73941,
+  "output_tokens": 13976,
+  "total_s": 171.1
+ }
+}

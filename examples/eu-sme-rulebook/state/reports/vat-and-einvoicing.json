@@ -1,0 +1,257 @@
+{
+ "finished_at": "2026-12-11T19:35:01+01:00",
+ "task": {
+  "id": "vat-and-einvoicing",
+  "title": "VAT, e-invoicing and digital reporting after ViDA",
+  "question": "What changes for the company in the brief, a small cross-border supplier, with VAT in the Digital Age:\ne-invoicing, digital reporting requirements, the timeline of application, the deemed-supplier rules for platforms,\nand the existing simplifications (SME scheme, OSS, invoicing rules)? Separate what applies now from what applies\nlater, with dates.",
+  "sources": [
+   "vat-directive.txt",
+   "vat-implementing-regulation.txt",
+   "vida-directive.txt",
+   "vida-regulation.txt",
+   "einvoicing-directive.txt",
+   "ecommerce-vat-package.txt",
+   "dac7.txt",
+   "late-payment.txt"
+  ],
+  "origin": "seed",
+  "status": "queued",
+  "why": ""
+ },
+ "sources": [
+  "dac7.txt",
+  "ecommerce-vat-package.txt",
+  "einvoicing-directive.txt",
+  "late-payment.txt",
+  "vat-directive.txt",
+  "vat-implementing-regulation.txt",
+  "vida-directive.txt",
+  "vida-regulation.txt"
+ ],
+ "citations": {
+  "total": 78,
+  "valid": 78,
+  "broken": []
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "claim": "From 1 July 2030 invoices must be issued as electronic invoices, with paper allowed only for transactions outside the reporting obligations.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "vida-directive.txt:549",
+      "quote": "For the purposes of this Directive, invoices shall be issued as electronic invoices. However, Member States may accept documents or messages on paper or in electronic formats other than electronic invoices for transactions not subject to the reporting obligations laid down in Chapter 6.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F2",
+    "claim": "Electronic invoices must comply with the European standard on electronic invoicing from Directive 2014/55/EU.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "vida-directive.txt:550",
+      "quote": "Electronic invoices shall comply with the European standard on electronic invoicing and the list of its syntaxes pursuant to Directive 2014/55/EU of the European Parliament and of the Council (*3).",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F3",
+    "claim": "Digital reporting for cross-border transactions replaces the recapitulative statements from 1 July 2030.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "vida-directive.txt:47",
+      "quote": "The obligation to submit recapitulative statements for the reporting of intra-Community transactions should be removed, as such transactions will be covered under the scope of the digital reporting requirements for cross-border supplies of goods and services, but with more detailed and timelier information.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "vida-directive.txt:662",
+      "quote": "Articles 265 to 271 are deleted;",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F4",
+    "claim": "Member States with a domestic real-time reporting system may align domestic e-invoicing and reporting only by 1 January 2035, so Hungary's timetable may differ from the 2030 EU deadline.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "vida-directive.txt:712",
+      "quote": "shall apply the measures regarding Article 5, point (5), related to Article 218, and the measures regarding Article 5, point (19), related to Articles 271a and 271b, by 1 January 2035, in so far as domestic electronic invoicing and reporting are concerned.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F5",
+    "claim": "From 1 July 2028 platforms facilitating short-term accommodation rental or passenger transport by road become deemed suppliers, unless the underlying supplier identifies itself for VAT and declares it will charge VAT; the rule does not cover sales of goods.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "vida-directive.txt:249",
+      "quote": "Notwithstanding Article 28, a taxable person who facilitates, through the use of an electronic interface, such as a marketplace, platform, portal or similar means, the supply, within the Union, of short-term accommodation rental services, namely the uninterrupted rental of accommodation to the same person for a maximum of 30 nights, or of passenger transport services by road, shall be deemed to have received and supplied those services themselves unless the person providing those services has:",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F6",
+    "claim": "From 1 July 2028, where the supplier is not established or VAT-identified in the Member State where VAT is due, the identified customer is liable for the VAT under a mandatory reverse charge.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "vida-directive.txt:301",
+      "quote": "Without prejudice to Articles 195 and 196, where the taxable supply of goods or services is carried out by a taxable person who is not established, and is not identified for VAT purposes by means of an individual VAT identification number as referred to in Article 214, in the Member State in which the VAT is due, the taxable person liable for payment of VAT shall be the person to whom the goods or services are supplied if that person is already identified for VAT purposes in that Member State.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F7",
+    "claim": "The Union OSS is available now for intra-Community distance sales of goods and is expanded from 1 July 2028.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "ecommerce-vat-package.txt:226",
+      "quote": "Member States shall permit any taxable person carrying out intra-Community distance sales of goods and any taxable person not established in the Member State of consumption supplying services to a non-taxable person, to use this special scheme.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F8",
+    "claim": "The EUR 10 000 threshold for keeping B2C distance sales taxed in the Member State of establishment applies only to suppliers established in a single Member State and is far exceeded at EUR 2.1 million turnover.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "ecommerce-vat-package.txt:157",
+      "quote": "the total value, exclusive of VAT, of the supplies referred to in point (b) does not in the current calendar year exceed EUR 10 000, or the equivalent in national currency, nor did it do so in the course of the preceding calendar year.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F9",
+    "claim": "On the 2006 text in this corpus, the small-enterprise exemption is capped for Hungary at EUR 35 000, so a EUR 2.1 million business does not qualify; later SME amendments are not in the corpus.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "vat-directive.txt:2273",
+      "quote": "(12) Hungary: EUR 35 000;",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F10",
+    "claim": "From 1 July 2030, for cross-border supplies or customer-paid VAT, the invoice must be issued within 10 days of the chargeable event.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "vida-directive.txt:561",
+      "quote": "For supplies of goods carried out in accordance with the conditions specified in Article 138 or for supplies of goods or services for which VAT is payable by the customer pursuant to Articles 194 to 197, an invoice shall be issued no later than 10 days following the chargeable event.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F11",
+    "claim": "The company's 30-day B2B terms are within the late-payment rules, and it is entitled to EUR 40 fixed compensation for recovery costs.",
+    "severity": "low",
+    "evidence": [
+     {
+      "location": "late-payment.txt:159",
+      "quote": "Member States shall ensure that the period for payment fixed in the contract does not exceed 60 calendar days, unless otherwise expressly agreed in the contract and provided it is not grossly unfair to the creditor within the meaning of Article 7.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "late-payment.txt:199",
+      "quote": "Member States shall ensure that, where interest for late payment becomes payable in commercial transactions in accordance with Article 3 or 4, the creditor is entitled to obtain from the debtor, as a minimum, a fixed sum of EUR 40.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F12",
+    "claim": "Selling its own scales through its own web shop does not make the company a platform operator for DAC7; that status depends on contracting with Sellers to make a Platform available to them.",
+    "severity": "low",
+    "evidence": [
+     {
+      "location": "dac7.txt:388",
+      "quote": "‘Platform Operator’ means an Entity that contracts with Sellers to make available all or part of a Platform to such Sellers.",
+      "verified": false,
+      "problem": "quote not found within 3 lines of the location"
+     }
+    ],
+    "verified": false
+   },
+   {
+    "id": "F13",
+    "claim": "Directive 2014/55/EU imposes no e-invoicing duty on private sales; it applies to invoices under public-procurement contracts, and is the source of the standard ViDA makes mandatory.",
+    "severity": "low",
+    "evidence": [
+     {
+      "location": "einvoicing-directive.txt:110",
+      "quote": "This Directive shall apply to electronic invoices issued as a result of the performance of contracts to which Directive 2009/81/EC, Directive 2014/23/EU, Directive 2014/24/EU or Directive 2014/25/EU applies.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F14",
+    "claim": "If the contract factory ships directly to consumers, the import OSS scheme only covers consignments with an intrinsic value not exceeding EUR 150.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "ecommerce-vat-package.txt:266",
+      "quote": "distance sales of goods imported from third territories or third countries shall only cover goods, except products subject to excise duty, in consignments of an intrinsic value not exceeding EUR 150.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   }
+  ],
+  "total": 14,
+  "verified": 13,
+  "quotes_total": 16,
+  "quotes_verified": 15
+ },
+ "usage": {
+  "input_tokens": 194798,
+  "output_tokens": 15817,
+  "total_s": 251.49
+ }
+}

@@ -25,6 +25,7 @@ from .client import Completion, NightshiftError, SubQClient, with_retries
 from .config import Config
 from .corpus import Corpus, Document, estimate_tokens, load
 from .masking import Masker
+from .vault import clean
 
 MAX_SOURCES_PER_TASK = 12
 
@@ -231,7 +232,7 @@ class Engine:
             **(extra or {}),
         }
         (self.state / folder).mkdir(parents=True, exist_ok=True)
-        (self.state / folder / f"{task.id}.md").write_text(done.text.rstrip() + "\n", encoding="utf-8")
+        (self.state / folder / f"{task.id}.md").write_text(clean(done.text).rstrip() + "\n", encoding="utf-8")
         (self.state / folder / f"{task.id}.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
 
     def planner_memory(self) -> tuple[Corpus, bool]:
@@ -259,7 +260,7 @@ class Engine:
         accepted, rejected = self._accept_tasks(data.get("next_tasks", []), round_no)
         name = f"round-{round_no}"
         (self.state / "planner").mkdir(parents=True, exist_ok=True)
-        (self.state / "planner" / f"{name}.md").write_text(done.text.rstrip() + "\n", encoding="utf-8")
+        (self.state / "planner" / f"{name}.md").write_text(clean(done.text).rstrip() + "\n", encoding="utf-8")
         (self.state / "planner" / f"{name}.json").write_text(json.dumps({
             "round": round_no, "finished_at": self.now().isoformat(timespec="seconds"),
             "memory_documents": len(memory.documents), "full_sources_in_memory": full,
@@ -332,11 +333,13 @@ class Engine:
                             f.result()
                 if publish:
                     publish()
+                # Every round ends with a plan. After the last round the planned tasks stay queued: they are
+                # the digest's next questions, and the first thing the next run researches.
+                if not (self.state / "planner" / f"round-{round_no}.md").exists():
+                    if not self.plan(round_no) and round_no < self.cfg.rounds:
+                        return "planner proposed no new task"
                 if round_no == self.cfg.rounds:
                     break
-                if not (self.state / "planner" / f"round-{round_no}.md").exists():
-                    if not self.plan(round_no):
-                        return "planner proposed no new task"
             return f"{self.cfg.rounds} rounds done"
         except StopRun as e:
             return str(e)

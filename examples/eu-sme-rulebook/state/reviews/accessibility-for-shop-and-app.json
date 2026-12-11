@@ -1,0 +1,138 @@
+{
+ "finished_at": "2026-12-11T20:04:12+01:00",
+ "task": {
+  "id": "accessibility-for-shop-and-app",
+  "title": "Accessibility duties for the web shop, app and scale",
+  "question": "Do the web shop, the companion app and the kitchen scale fall within the European Accessibility Act from 28 June 2025, and does a 14-person company qualify for the microenterprise exemption for services?",
+  "sources": [
+   "accessibility-act.txt",
+   "consumer-rights.txt",
+   "ecommerce.txt",
+   "dsa.txt",
+   "sme-definition.txt"
+  ],
+  "origin": "planner round 1",
+  "status": "queued",
+  "why": "The EAA is in force and no report mentions it; the web shop and app are the types of service it targets, and the company is above the 10-person micro threshold."
+ },
+ "sources": [
+  "accessibility-act.txt",
+  "consumer-rights.txt",
+  "dsa.txt",
+  "ecommerce.txt",
+  "sme-definition.txt",
+  "reports/accessibility-for-shop-and-app.md"
+ ],
+ "citations": {
+  "total": 10,
+  "valid": 10,
+  "broken": []
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "verdict": "holds",
+    "reason": "Article 2(2) applies the Directive to services provided to consumers after 28 June 2025 and point (f) lists e-commerce services; Article 3(30) defines them as distance services via websites/apps at the consumer's request to conclude a contract. The shop sells to consumers online, so it is in scope.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F2",
+    "verdict": "holds",
+    "reason": "The definition requires fewer than 10 persons AND turnover/balance sheet not exceeding EUR 2 million. With 14 persons the company is not a microenterprise regardless of the financial data, so the services exemption in Article 4(5) does not apply. Nuance: the claim that 'both tests fail' is not fully supported - only the turnover figure (EUR 2.1m) is known, and a balance sheet under EUR 2m could satisfy the alternative financial limb; the staff test alone decides it.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F3",
+    "verdict": "holds",
+    "reason": "14 persons and EUR 2.1m turnover fit the small-enterprise definition (fewer than 50 persons, up to EUR 10m) and therefore the SME category; the EAA grants no exemption to small enterprises, only to microenterprises providing services.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F4",
+    "verdict": "holds",
+    "reason": "The product scope in Article 2(1) is a closed list (computer hardware/OS, self-service terminals, terminal equipment for communications or audiovisual services, e-readers) and a Bluetooth kitchen scale matches none. No corpus line addresses kitchen scales, as the finding itself says, so it is an interpretation - but a sound one.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F5",
+    "verdict": "holds",
+    "reason": "Annex I, Section III(c) requires websites, related online applications and mobile apps to be perceivable, operable, understandable and robust.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F6",
+    "verdict": "holds",
+    "reason": "Article 2(2) lists specific services; the only software-specific one is 'e-books and dedicated software', defined in Article 3(41) as software dedicated to e-book files. The AI assistant is not that, so it is covered only through a covered service such as the shop.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F7",
+    "verdict": "holds",
+    "reason": "Recital 43 states that the e-commerce obligations apply to the online sale of any product or service, so the scale's own status does not matter for the shop.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F8",
+    "verdict": "holds",
+    "reason": "Article 14(1)(b) limits the requirements to the extent compliance is not a disproportionate burden; recital 66 excludes lack of priority, time or knowledge as legitimate reasons; Article 14(6) bars reliance where accessibility funding was received.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F9",
+    "verdict": "holds",
+    "reason": "Article 14(3) requires documentation kept for five years and produced to authorities on request; Article 14(5)(c) requires renewal at least every five years.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F10",
+    "verdict": "holds",
+    "reason": "Article 13(2) requires accessible written and oral public information kept while the service operates, and Annex V point 1 places the information in the general terms and conditions or equivalent document.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F11",
+    "verdict": "holds",
+    "reason": "Article 31(2) sets 28 June 2025 for application, Article 31(3) allows 112 obligations to be deferred to 28 June 2027, and Article 32(1) provides the transitional period ending 28 June 2030.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F12",
+    "verdict": "holds",
+    "reason": "Article 19 excludes online platforms that are micro or small enterprises from Section 3 obligations, while the Article 16 notice-and-action mechanism sits in Section 2 and applies to hosting services irrespective of size.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F13",
+    "verdict": "holds",
+    "reason": "Article 30(2) requires penalties to be effective, proportionate and dissuasive; amounts are left to Member States and nothing in the corpus sets them.",
+    "evidence": [],
+    "verified": false
+   }
+  ],
+  "total": 13,
+  "verified": 0,
+  "quotes_total": 0,
+  "quotes_verified": 0
+ },
+ "usage": {
+  "input_tokens": 160402,
+  "output_tokens": 8429,
+  "total_s": 146.27
+ },
+ "verdict_counts": {
+  "holds": 13
+ }
+}

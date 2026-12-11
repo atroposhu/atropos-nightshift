@@ -1,0 +1,267 @@
+{
+ "finished_at": "2026-12-11T19:43:46+01:00",
+ "task": {
+  "id": "small-employer",
+  "title": "Rules for a 14-person employer",
+  "question": "Which workplace rules bind the company in the brief, with 14 employees: working time, information on working\nconditions, leave, pay transparency, minimum wage frameworks, temporary agency staff, health and safety and\ninternal whistleblowing channels? Mark every threshold that depends on headcount and every rule the Member\nState must still transpose.",
+  "sources": [
+   "working-time.txt",
+   "transparent-working-conditions.txt",
+   "work-life-balance.txt",
+   "minimum-wages.txt",
+   "pay-transparency.txt",
+   "temporary-agency-work.txt",
+   "osh-framework.txt",
+   "whistleblowing.txt",
+   "platform-work.txt"
+  ],
+  "origin": "seed",
+  "status": "queued",
+  "why": ""
+ },
+ "sources": [
+  "minimum-wages.txt",
+  "osh-framework.txt",
+  "pay-transparency.txt",
+  "platform-work.txt",
+  "temporary-agency-work.txt",
+  "transparent-working-conditions.txt",
+  "whistleblowing.txt",
+  "work-life-balance.txt",
+  "working-time.txt"
+ ],
+ "citations": {
+  "total": 81,
+  "valid": 81,
+  "broken": []
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "claim": "At 14 workers the company is below the 50-worker threshold for mandatory internal whistleblowing channels, but the Member State may require them anyway and whistleblowers remain protected if they report externally.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "whistleblowing.txt:366",
+      "quote": "3. Paragraph 1 shall apply to legal entities in the private sector with 50 or more workers.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "whistleblowing.txt:370",
+      "quote": "7. Following an appropriate risk assessment taking into account the nature of the activities of the entities and the ensuing level of risk for, in particular, the environment and public health, Member States may require legal entities in the private sector with fewer than 50 workers to establish internal reporting channels and procedures in accordance with Chapter II.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "whistleblowing.txt:121",
+      "quote": "It should be clear that, in the case of legal entities in the private sector that do not provide for internal reporting channels, reporting persons should be able to report externally to the competent authorities and such persons should enjoy the protection against retaliation provided by this Directive.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F2",
+    "claim": "Pay reporting and joint pay assessments do not apply to the company, because both thresholds are set at 100 workers; the earliest reporting date is 7 June 2027 and only for larger employers.",
+    "severity": "low",
+    "evidence": [
+     {
+      "location": "pay-transparency.txt:258",
+      "quote": "Employers with 100 to 149 workers shall, by 7 June 2031 and every three years thereafter, provide the information set out in paragraph 1 relating to the previous calendar year.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "pay-transparency.txt:267",
+      "quote": "1. Member States shall take appropriate measures to ensure that employers who are subject to pay reporting pursuant to Article 9 conduct, in cooperation with their workers' representatives, a joint pay assessment where all the following conditions are met:",
+      "verified": false,
+      "problem": "quote not found within 3 lines of the location"
+     }
+    ],
+    "verified": false
+   },
+   {
+    "id": "F3",
+    "claim": "Pay transparency nonetheless applies to the company regardless of its size, so the applicant-information, pay-criteria and worker-information duties will bind it once transposed.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "pay-transparency.txt:161",
+      "quote": "1. This Directive applies to employers in public and private sectors.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "pay-transparency.txt:233",
+      "quote": "4. Employers shall provide the information referred to in paragraph 1 within a reasonable period of time but in any event within two months from the date on which the request is made.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F4",
+    "claim": "The pay transparency rules come from national transposition, due by 7 June 2026, so the company should diarise that date.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "pay-transparency.txt:415",
+      "quote": "1. Member States shall bring into force the laws, regulations and administrative provisions necessary to comply with this Directive by 7 June 2026. They shall immediately inform the Commission thereof.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F5",
+    "claim": "Member States may exempt employers with fewer than 50 workers from the pay-progression criteria obligation, which covers the company.",
+    "severity": "low",
+    "evidence": [
+     {
+      "location": "pay-transparency.txt:226",
+      "quote": "2. Member States may exempt employers with fewer than 50 workers from the obligation related to the pay progression set out in paragraph 1.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F6",
+    "claim": "Working-time limits already bind the company, including the 48-hour average week and the 11-hour daily rest.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "working-time.txt:79",
+      "quote": "(b) the average working time for each seven-day period, including overtime, does not exceed 48 hours.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "working-time.txt:67",
+      "quote": "Member States shall take the measures necessary to ensure that every worker is entitled to a minimum daily rest period of 11 consecutive hours per 24-hour period.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F7",
+    "claim": "Every worker is entitled to at least four weeks of paid annual leave.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "working-time.txt:82",
+      "quote": "1. Member States shall take the measures necessary to ensure that every worker is entitled to paid annual leave of at least four weeks in accordance with the conditions for entitlement to, and granting of, such leave laid down by national legislation and/or practice.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F8",
+    "claim": "Probationary periods are capped at six months.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "transparent-working-conditions.txt:228",
+      "quote": "1. Member States shall ensure that, where an employment relationship is subject to a probationary period as defined in national law or practice, that period shall not exceed six months.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F9",
+    "claim": "Paternity leave is 10 working days and two months of the four-month parental leave entitlement cannot be transferred between parents.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "work-life-balance.txt:153",
+      "quote": "1. Member States shall take the necessary measures to ensure that fathers or, where and insofar as recognised by national law, equivalent second parents, have the right to paternity leave of 10 working days that is to be taken on the occasion of the birth of the worker's child. Member States may determine whether to allow paternity leave to be taken partly before or only after the birth of the child and whether to allow such leave to be taken in flexible ways.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "work-life-balance.txt:159",
+      "quote": "2. Member States shall ensure that two months of parental leave cannot be transferred.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F10",
+    "claim": "As employer, the company must hold a written risk assessment and remains responsible for safety and health even where it uses external prevention services.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "osh-framework.txt:137",
+      "quote": "(a) be in possession of an assessment of the risks to safety and health at work, including those facing groups of workers exposed to particular risks;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "osh-framework.txt:62",
+      "quote": "1. The employer shall have a duty to ensure the safety and health of workers in every aspect related to the work.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F11",
+    "claim": "If the company uses temporary agency workers, it must grant them the same basic working and employment conditions as directly recruited workers in the same job.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "temporary-agency-work.txt:106",
+      "quote": "1. The basic working and employment conditions of temporary agency workers shall be, for the duration of their assignment at a user undertaking, at least those that would apply if they had been recruited directly by that undertaking to occupy the same job.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F12",
+    "claim": "The EU minimum-wage Directive does not set the wage level; the company must comply with the Hungarian minimum wage, and the Directive leaves that to Member States.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "minimum-wages.txt:114",
+      "quote": "3. In accordance with Article 153(5) TFEU, this Directive shall be without prejudice to the competence of Member States in setting the level of minimum wages, as well as to the choice of the Member States to set statutory minimum wages, to promote access to minimum wage protection provided for in collective agreements, or both.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "minimum-wages.txt:55",
+      "quote": "In accordance with Article 153(5) TFEU, this Directive neither aims to harmonise the level of minimum wages across the Union nor does it aim to establish a uniform mechanism for setting minimum wages.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   }
+  ],
+  "total": 12,
+  "verified": 11,
+  "quotes_total": 20,
+  "quotes_verified": 19
+ },
+ "usage": {
+  "input_tokens": 133013,
+  "output_tokens": 15344,
+  "total_s": 300.56
+ }
+}

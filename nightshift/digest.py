@@ -70,8 +70,8 @@ def render(cfg: Config, d: dict, since: dt.datetime | None, now: dt.datetime) ->
     u = d["usage"]
     lines = [front_matter({"type": "digest", "project": cfg.name, "at": now.isoformat(timespec="minutes")}),
              f"# Morning digest, {now:%Y-%m-%d %H:%M}", "",
-             f"Since {since:%Y-%m-%d %H:%M}" if since else "Since the start of the run",
-             f": {len(d['new'])} new research pages, {len(d['rounds'])} planner rounds, {u['calls']} model calls, "
+             (f"Since {since:%Y-%m-%d %H:%M}" if since else "Since the start of the run")
+             + f": {len(d['new'])} new research pages, {len(d['rounds'])} planner rounds, {u['calls']} model calls, "
              f"{u['input_tokens']:,} input tokens.", "",
              "Nightshift writes knowledge only. You read what changed and decide what to act on.", "",
              "## What is new", ""]

@@ -1,0 +1,247 @@
+{
+ "finished_at": "2026-12-11T21:43:10+01:00",
+ "task": {
+  "id": "geo-blocking-cross-border-shop",
+  "title": "Geo-blocking, Services Directive and cross-border access for the web shop",
+  "question": "What do the Geo-blocking Regulation and the Services Directive require of our web shop when we sell to consumers in the other eight Member States (access to the online interface, prices, payment methods), and which exceptions or objective justifications are available?",
+  "sources": [
+   "geo-blocking.txt",
+   "services-directive.txt",
+   "ecommerce.txt",
+   "consumer-rights.txt"
+  ],
+  "origin": "planner round 2",
+  "status": "queued",
+  "why": "No report covers geo-blocking or the Services Directive, and the brief asks which EU rules apply to a shop selling in nine countries; discriminatory access or payment rules are a direct enforcement risk."
+ },
+ "sources": [
+  "consumer-rights.txt",
+  "ecommerce.txt",
+  "geo-blocking.txt",
+  "services-directive.txt"
+ ],
+ "citations": {
+  "total": 42,
+  "valid": 42,
+  "broken": []
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "claim": "You may not block or limit a customer's access to your web shop for reasons of nationality, place of residence or place of establishment.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "geo-blocking.txt:155",
+      "quote": "A trader shall not, through the use of technological measures or otherwise, block or limit a customer's access to the trader's online interface for reasons related to the customer's nationality, place of residence or place of establishment.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F2",
+    "claim": "You may not redirect customers to a different country version without their explicit consent, and the original version must remain easily accessible.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "geo-blocking.txt:156",
+      "quote": "unless the customer has explicitly consented to such redirection",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "geo-blocking.txt:157",
+      "quote": "In the event of redirection with the customer's explicit consent, the version of the trader's online interface to which the customer initially sought access shall remain easily accessible to that customer.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F3",
+    "claim": "Where you deliver to a Member State, you may not apply different general conditions of access for reasons of nationality, residence or establishment.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "geo-blocking.txt:162",
+      "quote": "A trader shall not apply different general conditions of access to goods or services, for reasons related to a customer's nationality, place of residence or place of establishment, where the customer seeks to:",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "geo-blocking.txt:164",
+      "quote": "those goods are delivered to a location in a Member State to which the trader offers delivery in the general conditions of access",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F4",
+    "claim": "Different prices per Member State are allowed if offered to a specific territory or group on a non-discriminatory basis.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "geo-blocking.txt:169",
+      "quote": "The prohibition set out in paragraph 1 shall not prevent traders from offering general conditions of access, including net sale prices, which differ between Member States or within a Member State and which are offered to customers on a specific territory or to specific groups of customers on a non-discriminatory basis.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F5",
+    "claim": "Within the payment methods you accept, you may not apply different payment conditions based on nationality, residence, establishment or the location of the payment account or issuer.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "geo-blocking.txt:176",
+      "quote": "A trader shall not, within the range of means of payment accepted by the trader, apply, for reasons related to a customer's nationality, place of residence or place of establishment, the location of the payment account, the place of establishment of the payment service provider or the place of issue of the payment instrument within the Union, different conditions for a payment transaction, where:",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F6",
+    "claim": "You may withhold delivery until payment is confirmed as properly initiated, if objectively justified.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "geo-blocking.txt:183",
+      "quote": "Where justified by objective reasons, the prohibition set out in paragraph 1 shall not prevent the trader from withholding the delivery of the goods or the provision of the service, until the trader has received confirmation that the payment transaction has been properly initiated.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F7",
+    "claim": "Blocking or redirecting is permitted where necessary to comply with a legal requirement, but you must explain it in the language of the original interface.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "geo-blocking.txt:158",
+      "quote": "The prohibitions set out in paragraphs 1 and 2 shall not apply where the blocking or limitation of access, or the redirection is necessary in order to ensure compliance with a legal requirement laid down in Union law, or in the laws of a Member State in accordance with Union law, to which the trader's activities are subject.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "geo-blocking.txt:159",
+      "quote": "That explanation shall be given in the language of the online interface that the customer initially sought to access.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F8",
+    "claim": "The Regulation does not oblige you to sell to or deliver to customers you would not otherwise serve.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "geo-blocking.txt:53",
+      "quote": "the prohibition of discrimination with respect to access to online interfaces should not be understood as creating an obligation for the trader to engage in transactions with customers",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "geo-blocking.txt:73",
+      "quote": "This Regulation should, therefore, not be understood as imposing an obligation to deliver goods cross-border to another Member State where the trader would not otherwise offer the possibility of such delivery to its customers.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F9",
+    "claim": "Under the Services Directive, public general conditions of access must not discriminate by nationality or residence, though differences directly justified by objective criteria are allowed.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "services-directive.txt:616",
+      "quote": "Member States shall ensure that the general conditions of access to a service, which are made available to the public at large by the provider, do not contain discriminatory provisions relating to the nationality or place of residence of the recipient, but without precluding the possibility of providing for differences in the conditions of access where those differences are directly justified by objective criteria.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F10",
+    "claim": "Objective justifications recognised for different tariffs include distance-related costs, technical characteristics, market conditions and extra risks from differing national rules.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "services-directive.txt:206",
+      "quote": "such as additional costs incurred because of the distance involved or the technical characteristics of the provision of the service, or different market conditions, such as higher or lower demand influenced by seasonality, different vacation periods in the Member States and pricing by different competitors, or extra risks linked to rules differing from the Member State of establishment",
+      "verified": false,
+      "problem": "quote not found within 3 lines of the location"
+     }
+    ],
+    "verified": false
+   },
+   {
+    "id": "F11",
+    "claim": "Your web shop must state at the start of the ordering process whether delivery restrictions apply and which payment methods are accepted.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "consumer-rights.txt:335",
+      "quote": "Trading websites shall indicate clearly and legibly at the latest at the beginning of the ordering process whether any delivery restrictions apply and which means of payment are accepted.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F12",
+    "claim": "Prices shown must be clear and indicate whether they include tax and delivery costs.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "ecommerce.txt:159",
+      "quote": "where information society services refer to prices, these are to be indicated clearly and unambiguously and, in particular, must indicate whether they are inclusive of tax and delivery costs",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F13",
+    "claim": "You must provide complaint contact details usable by recipients resident in other Member States.",
+    "severity": "low",
+    "evidence": [
+     {
+      "location": "services-directive.txt:730",
+      "quote": "providers supply contact details, in particular a postal address, fax number or e-mail addressand telephone number to which all recipients, including those resident in another Member State, can send a complaint or a request for information about the service provided",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   }
+  ],
+  "total": 13,
+  "verified": 12,
+  "quotes_total": 17,
+  "quotes_verified": 16
+ },
+ "usage": {
+  "input_tokens": 82245,
+  "output_tokens": 8333,
+  "total_s": 68.53
+ }
+}

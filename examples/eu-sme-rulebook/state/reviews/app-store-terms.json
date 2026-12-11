@@ -1,0 +1,327 @@
+{
+ "finished_at": "2026-12-11T23:01:02+01:00",
+ "task": {
+  "id": "app-store-terms",
+  "title": "app-store-terms",
+  "question": "As a small developer that distributes our app and sells the subscription through an app store, what transparency, notice, ranking and complaint rights do we have against the store operator under the Platform-to-Business Regulation, and what does the Digital Markets Act add?",
+  "sources": [
+   "platform-to-business.txt",
+   "digital-markets-act.txt",
+   "dsa.txt",
+   "digital-content.txt",
+   "consumer-rights.txt"
+  ],
+  "origin": "planner round 3",
+  "status": "queued",
+  "why": "The app store is our route to iPhone users and handles subscription billing. The P2B Regulation is in the corpus and has never been examined, and the shop-terms report only covers our own contract with consumers."
+ },
+ "sources": [
+  "consumer-rights.txt",
+  "digital-content.txt",
+  "digital-markets-act.txt",
+  "dsa.txt",
+  "platform-to-business.txt",
+  "reports/app-store-terms.md"
+ ],
+ "citations": {
+  "total": 38,
+  "valid": 38,
+  "broken": []
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "verdict": "holds",
+    "reason": "Recital 11 gives application stores as an example of online intermediation services, and Article 1(2) applies the Regulation to business users established in the Union. The business-user definition at 138 covers a legal person offering goods or services to consumers through the service.",
+    "evidence": [
+     {
+      "location": "platform-to-business.txt:40",
+      "quote": "online software applications services, such as application stores",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "platform-to-business.txt:130",
+      "quote": "This Regulation shall apply to online intermediation services and online search engines provided, or offered to be provided, to business users and corporate website users, respectively, that have their place of establishment or residence in the Union",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F2",
+    "verdict": "holds",
+    "reason": "Article 3(2) requires notification on a durable medium with a minimum 15-day notice period (longer where technical or commercial adaptation is needed) and gives the business user a right to terminate before it expires.",
+    "evidence": [
+     {
+      "location": "platform-to-business.txt:183",
+      "quote": "That notice period shall be at least 15 days from the date on which the provider of online intermediation services notifies the business users concerned about the proposed changes.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "platform-to-business.txt:184",
+      "quote": "The business user concerned shall have the right to terminate the contract with the provider of online intermediation services before the expiry of the notice period.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F3",
+    "verdict": "holds",
+    "reason": "Article 4(1) requires the statement of reasons prior to or at the time of a restriction or suspension of individual listings; Article 4(2) requires 30 days for termination of the whole service. The report's prose correctly lists the exceptions (199-206).",
+    "evidence": [
+     {
+      "location": "platform-to-business.txt:196",
+      "quote": "with a statement of reasons for that decision on a durable medium",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "platform-to-business.txt:197",
+      "quote": "at least 30 days prior to the termination taking effect, with a statement of reasons for that decision on a durable medium",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F4",
+    "verdict": "holds",
+    "reason": "Article 3(3) expressly makes non-compliant terms and changes implemented without the required notice null and void.",
+    "evidence": [
+     {
+      "location": "platform-to-business.txt:187",
+      "quote": "Terms and conditions, or specific provisions thereof, which do not comply with the requirements of paragraph 1, as well as changes to terms and conditions implemented by a provider of online intermediation services contrary to the provisions of paragraph 2 shall be null and void.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F5",
+    "verdict": "holds",
+    "reason": "Article 5(1) requires the main ranking parameters and the reasons for their relative importance; Article 5(3) requires a description of paid possibilities to influence ranking and their effects.",
+    "evidence": [
+     {
+      "location": "platform-to-business.txt:211",
+      "quote": "Providers of online intermediation services shall set out in their terms and conditions the main parameters determining ranking and the reasons for the relative importance of those main parameters as opposed to other parameters.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "platform-to-business.txt:213",
+      "quote": "that provider shall also set out a description of those possibilities and of the effects of such remuneration on ranking",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F6",
+    "verdict": "holds",
+    "reason": "Article 5(6) relieves providers of the duty to disclose algorithms or information that would with reasonable certainty enable manipulation of search results.",
+    "evidence": [
+     {
+      "location": "platform-to-business.txt:222",
+      "quote": "not be required to disclose algorithms or any information that, with reasonable certainty, would result in the enabling of deception of consumers or consumer harm through the manipulation of search results",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F7",
+    "verdict": "holds",
+    "reason": "Article 11(1) requires the free internal complaint-handling system; Article 11(5) exempts providers that are small enterprises, i.e. the store operator, not the business user.",
+    "evidence": [
+     {
+      "location": "platform-to-business.txt:268",
+      "quote": "Providers of online intermediation services shall provide for an internal system for handling the complaints of business users.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "platform-to-business.txt:286",
+      "quote": "The provisions of this Article shall not apply to providers of online intermediation services that are small enterprises within the meaning of the Annex to Recommendation 2003/361/EC.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F8",
+    "verdict": "holds",
+    "reason": "Article 12(1) requires identifying two or more mediators; Article 12(7) exempts small providers.",
+    "evidence": [
+     {
+      "location": "platform-to-business.txt:289",
+      "quote": "Providers of online intermediation services shall identify in their terms and conditions two or more mediators with which they are willing to engage to attempt to reach an agreement with business users",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "platform-to-business.txt:308",
+      "quote": "The obligation set out in paragraph 1 shall not apply to providers of online intermediation services that are small enterprises within the meaning of the Annex to Recommendation 2003/361/EC.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F9",
+    "verdict": "holds",
+    "reason": "Article 7(1) requires the differentiated-treatment description and Article 9(1) the description of business users' access to data.",
+    "evidence": [
+     {
+      "location": "platform-to-business.txt:229",
+      "quote": "a description of any differentiated treatment which they give, or might give, in relation to goods or services offered to consumers through those online intermediation services",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "platform-to-business.txt:251",
+      "quote": "Providers of online intermediation services shall include in their terms and conditions a description of the technical and contractual access, or absence thereof, of business users to any personal data or other data, or both",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F10",
+    "verdict": "holds",
+    "reason": "Recital 46 states the Regulation does not oblige Member States to provide ex officio enforcement or fines, while Article 15(2) still requires effective, proportionate and dissuasive measures.",
+    "evidence": [
+     {
+      "location": "platform-to-business.txt:113",
+      "quote": "This Regulation should not oblige Member States to provide for ex officio enforcement or to impose fines.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "platform-to-business.txt:340",
+      "quote": "The measures provided for shall be effective, proportionate and dissuasive.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F11",
+    "verdict": "holds",
+    "reason": "Gatekeeper status depends on designation by the Commission (Article 2(1)); Article 3(2) sets presumptions based on turnover or market value and user numbers, so size alone does not designate a store.",
+    "evidence": [
+     {
+      "location": "digital-markets-act.txt:277",
+      "quote": "‘gatekeeper’ means an undertaking providing core platform services, designated pursuant to Article 3;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "digital-markets-act.txt:375",
+      "quote": "where it achieves an annual Union turnover equal to or above EUR 7,5 billion in each of the last three financial years, or where its average market capitalisation or its equivalent fair market value amounted to at least EUR 75 billion in the last financial year",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F12",
+    "verdict": "holds",
+    "reason": "Article 6(12) requires FRAND general conditions of access for listed software application stores, publication of those conditions including an alternative dispute settlement mechanism, and Article 6(13) bans disproportionate termination conditions.",
+    "evidence": [
+     {
+      "location": "digital-markets-act.txt:478",
+      "quote": "The gatekeeper shall apply fair, reasonable, and non-discriminatory general conditions of access for business users to its software application stores, online search engines and online social networking services listed in the designation decision pursuant to Article 3(9).",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "digital-markets-act.txt:479",
+      "quote": "For that purpose, the gatekeeper shall publish general conditions of access, including an alternative dispute settlement mechanism.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "digital-markets-act.txt:481",
+      "quote": "The gatekeeper shall not have general conditions for terminating the provision of a core platform service that are disproportionate. The gatekeeper shall ensure that the conditions of termination can be exercised without undue difficulty.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F13",
+    "verdict": "holds",
+    "reason": "Article 5(3) prohibits anti-steering restrictions, and Article 6(4) requires allowing third-party application stores and access by other means.",
+    "evidence": [
+     {
+      "location": "digital-markets-act.txt:438",
+      "quote": "The gatekeeper shall not prevent business users from offering the same products or services to end users through third-party online intermediation services or through their own direct online sales channel at prices or conditions that are different from those offered through the online intermediation services of the gatekeeper.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "digital-markets-act.txt:467",
+      "quote": "The gatekeeper shall allow and technically enable the installation and effective use of third-party software applications or software application stores using, or interoperating with, its operating system",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F14",
+    "verdict": "holds",
+    "reason": "The Commission is described as the sole enforcer, with 10% turnover fines (Article 30(1)) and consumer representative actions under Directive (EU) 2020/1828. The claim that business users have no direct private claim is an argument from the text's silence; Article 1(6) preserves national competition rules, so it does not rule out remedies under national law.",
+    "evidence": [
+     {
+      "location": "digital-markets-act.txt:213",
+      "quote": "The Commission is the sole authority empowered to enforce this Regulation.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "digital-markets-act.txt:765",
+      "quote": "the Commission may impose on a gatekeeper fines not exceeding 10 % of its total worldwide turnover in the preceding financial year",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "digital-markets-act.txt:942",
+      "quote": "Directive (EU) 2020/1828 shall apply to the representative actions brought against infringements by gatekeepers of provisions of this Regulation that harm or may harm the collective interests of consumers.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   }
+  ],
+  "total": 14,
+  "verified": 14,
+  "quotes_total": 28,
+  "quotes_verified": 28
+ },
+ "usage": {
+  "input_tokens": 200638,
+  "output_tokens": 12470,
+  "total_s": 164.1
+ },
+ "verdict_counts": {
+  "holds": 14
+ }
+}

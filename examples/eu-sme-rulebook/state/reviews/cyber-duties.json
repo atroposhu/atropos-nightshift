@@ -1,0 +1,277 @@
+{
+ "finished_at": "2026-12-11T19:38:45+01:00",
+ "task": {
+  "id": "cyber-duties",
+  "title": "Cybersecurity duties of a small software supplier",
+  "question": "The company in the brief sells an app and a connected kitchen scale in the EU. When is it in scope of NIS2 and\nof the Cyber Resilience Act, what do the reporting obligations require (deadlines, recipients, content), how\ndoes product liability change for software, and where do the size thresholds and exemptions differ between\nthe acts?",
+  "sources": [
+   "nis2.txt",
+   "cyber-resilience-act.txt",
+   "product-liability.txt",
+   "radio-equipment.txt",
+   "eidas2.txt",
+   "sme-definition.txt"
+  ],
+  "origin": "seed",
+  "status": "queued",
+  "why": ""
+ },
+ "sources": [
+  "cyber-resilience-act.txt",
+  "eidas2.txt",
+  "nis2.txt",
+  "product-liability.txt",
+  "radio-equipment.txt",
+  "sme-definition.txt",
+  "reports/cyber-duties.md"
+ ],
+ "citations": {
+  "total": 28,
+  "valid": 28,
+  "broken": []
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "verdict": "holds",
+    "reason": "NIS2 applies only to entities of an Annex I/II type that are medium-sized or above; the SME ceilings confirm a 14-person, EUR 2.1 m company is a small enterprise.",
+    "evidence": [
+     {
+      "location": "nis2.txt:327",
+      "quote": "This Directive applies to public or private entities of a type referred to in Annex I or II which qualify as medium-sized enterprises under Article 2 of the Annex to Recommendation 2003/361/EC, or exceed the ceilings for medium-sized enterprises provided for in paragraph 1 of that Article",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "sme-definition.txt:64",
+      "quote": "The category of micro, small and medium-sized enterprises (SMEs) is made up of enterprises which employ fewer than 250 persons and which have an annual turnover not exceeding EUR 50 million, and/or an annual balance sheet total not exceeding EUR 43 million.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F2",
+    "verdict": "holds",
+    "reason": "The size-blind categories are correctly cited. However, 'the only route' overstates it: Article 2(2)(b)-(f) also brings in small entities (sole provider, significant impact, systemic risk, specific importance, public administration), as the report's own prose notes.",
+    "evidence": [
+     {
+      "location": "nis2.txt:329",
+      "quote": "Regardless of their size, this Directive also applies to entities of a type referred to in Annex I or II, where:",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "nis2.txt:335",
+      "quote": "trust service providers;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "nis2.txt:339",
+      "quote": "the entity is the sole provider in a Member State of a service which is essential for the maintenance of critical societal or economic activities;",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F3",
+    "verdict": "holds",
+    "reason": "The CRA scope provision contains no size threshold; it applies to any product with digital elements made available on the market with a data connection.",
+    "evidence": [
+     {
+      "location": "cyber-resilience-act.txt:297",
+      "quote": "This Regulation applies to products with digital elements made available on the market, the intended purpose or reasonably foreseeable use of which includes a direct or indirect logical or physical data connection to a device or network.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F4",
+    "verdict": "holds",
+    "reason": "The manufacturer definition turns on marketing under one's own name, which Kettle & Fern does; the non-EU contract factory does not market the product under its own name.",
+    "evidence": [
+     {
+      "location": "cyber-resilience-act.txt:344",
+      "quote": "‘manufacturer’ means a natural or legal person who develops or manufactures products with digital elements or has products with digital elements designed, developed or manufactured, and markets them under its name or trademark, whether for payment, monetisation or free of charge;",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F5",
+    "verdict": "holds",
+    "reason": "Article 71(2) makes Article 14 applicable from 11 September 2026, while the rest applies from 11 December 2027.",
+    "evidence": [
+     {
+      "location": "cyber-resilience-act.txt:1141",
+      "quote": "However, Article 14 shall apply from 11 September 2026 and Chapter IV (Articles 35 to 51) shall apply from 11 June 2026.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F6",
+    "verdict": "holds",
+    "reason": "The simultaneous notification to the coordinating CSIRT and ENISA, and the 24 h / 72 h / 14-day clocks, are all stated in Article 14.",
+    "evidence": [
+     {
+      "location": "cyber-resilience-act.txt:534",
+      "quote": "A manufacturer shall notify any actively exploited vulnerability contained in the product with digital elements that it becomes aware of simultaneously to the CSIRT designated as coordinator, in accordance with paragraph 7 of this Article, and to ENISA.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "cyber-resilience-act.txt:537",
+      "quote": "an early warning notification of an actively exploited vulnerability, without undue delay and in any event within 24 hours of the manufacturer becoming aware of it",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "cyber-resilience-act.txt:541",
+      "quote": "a final report, no later than 14 days after a corrective or mitigating measure is available",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F7",
+    "verdict": "holds",
+    "reason": "Article 14(4) sets the same staged deadlines for severe incidents, with the final report one month after the incident notification.",
+    "evidence": [
+     {
+      "location": "cyber-resilience-act.txt:551",
+      "quote": "an early warning notification of a severe incident having an impact on the security of the product with digital elements, without undue delay and in any event within 24 hours of the manufacturer becoming aware of it",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "cyber-resilience-act.txt:555",
+      "quote": "a final report, within one month after the submission of the incident notification under point (b)",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F8",
+    "verdict": "holds",
+    "reason": "Article 13(8) sets the five-year floor and Article 13(19) requires the end date to be specified at purchase.",
+    "evidence": [
+     {
+      "location": "cyber-resilience-act.txt:506",
+      "quote": "Without prejudice to the second subparagraph, the support period shall be at least five years. Where the product with digital elements is expected to be in use for less than five years, the support period shall correspond to the expected use time.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "cyber-resilience-act.txt:524",
+      "quote": "the end date of the support period referred to in paragraph 8, including at least the month and the year, is clearly and understandably specified at the time of purchase",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F9",
+    "verdict": "holds",
+    "reason": "Article 33(5) offers the simplified documentation format, and Article 64(10)(a) exempts micro and small manufacturers only from fines for the 24-hour early-warning deadline.",
+    "evidence": [
+     {
+      "location": "cyber-resilience-act.txt:794",
+      "quote": "Microenterprises and small enterprises may provide all elements of the technical documentation specified in Annex VII by using a simplified format.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "cyber-resilience-act.txt:1088",
+      "quote": "manufacturers that qualify as microenterprises or small enterprises with regard to any failure to meet the deadline referred to in Article 14(2), point (a), or Article 14(4), point (a);",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F10",
+    "verdict": "holds",
+    "reason": "The PLD applies from 9 December 2026, defines software as a product, and treats a software developer as a manufacturer.",
+    "evidence": [
+     {
+      "location": "product-liability.txt:157",
+      "quote": "This Directive shall apply to products placed on the market or put into service after 9 December 2026.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "product-liability.txt:174",
+      "quote": "‘product’ means all movables, even if integrated into, or inter-connected with, another movable or an immovable; it includes electricity, digital manufacturing files, raw materials and software;",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F11",
+    "verdict": "holds",
+    "reason": "Article 7(2)(f) includes safety-relevant cybersecurity requirements in the defectiveness test, and Article 11(2) removes the 'defect came later' exemption for missing safety updates.",
+    "evidence": [
+     {
+      "location": "product-liability.txt:274",
+      "quote": "relevant product safety requirements, including safety-relevant cybersecurity requirements;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "product-liability.txt:354",
+      "quote": "a lack of software updates or upgrades necessary to maintain safety;",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F12",
+    "verdict": "holds",
+    "reason": "A Bluetooth scale intentionally emits/receives radio waves for communication, matching the RED definition of radio equipment.",
+    "evidence": [
+     {
+      "location": "radio-equipment.txt:181",
+      "quote": "‘radio equipment’ means an electrical or electronic product, which intentionally emits and/or receives radio waves for the purpose of radio communication and/or radiodetermination",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   }
+  ],
+  "total": 12,
+  "verified": 12,
+  "quotes_total": 22,
+  "quotes_verified": 22
+ },
+ "usage": {
+  "input_tokens": 219735,
+  "output_tokens": 8606,
+  "total_s": 176.87
+ },
+ "verdict_counts": {
+  "holds": 12
+ }
+}

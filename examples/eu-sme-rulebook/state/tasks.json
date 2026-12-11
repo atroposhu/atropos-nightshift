@@ -1,0 +1,352 @@
+[
+ {
+  "id": "online-shop-data",
+  "title": "Personal data and online duties of a small web shop",
+  "question": "The company in the brief sells to consumers through its own web shop with cookies, a newsletter and a US\ncloud host. Which obligations does it carry under these acts (information duties, consent, records, data\naccess and sharing, notice-and-action, consumer information), which of them have SME or microenterprise\nexemptions, and where do the acts overlap or pull in different directions?",
+  "sources": [
+   "gdpr.txt",
+   "eprivacy.txt",
+   "dsa.txt",
+   "consumer-rights.txt",
+   "ecommerce.txt",
+   "data-act.txt",
+   "omnibus.txt"
+  ],
+  "origin": "seed",
+  "status": "done",
+  "why": ""
+ },
+ {
+  "id": "vat-and-einvoicing",
+  "title": "VAT, e-invoicing and digital reporting after ViDA",
+  "question": "What changes for the company in the brief, a small cross-border supplier, with VAT in the Digital Age:\ne-invoicing, digital reporting requirements, the timeline of application, the deemed-supplier rules for platforms,\nand the existing simplifications (SME scheme, OSS, invoicing rules)? Separate what applies now from what applies\nlater, with dates.",
+  "sources": [
+   "vat-directive.txt",
+   "vat-implementing-regulation.txt",
+   "vida-directive.txt",
+   "vida-regulation.txt",
+   "einvoicing-directive.txt",
+   "ecommerce-vat-package.txt",
+   "dac7.txt",
+   "late-payment.txt"
+  ],
+  "origin": "seed",
+  "status": "done",
+  "why": ""
+ },
+ {
+  "id": "ai-in-an-sme",
+  "title": "Using and building AI in a small company",
+  "question": "The company in the brief builds an AI recipe assistant on a third-party general-purpose model. Which\nAI Act roles can it have (provider, deployer and others), which obligations follow from each and from when,\nwhat SME-specific measures exist (sandboxes, fees, simplified documentation), and how do the GDPR, the Data\nAct, copyright rules and product liability interact with those duties?",
+  "sources": [
+   "ai-act.txt",
+   "gdpr.txt",
+   "product-liability.txt",
+   "data-act.txt",
+   "copyright-dsm.txt"
+  ],
+  "origin": "seed",
+  "status": "done",
+  "why": ""
+ },
+ {
+  "id": "cyber-duties",
+  "title": "Cybersecurity duties of a small software supplier",
+  "question": "The company in the brief sells an app and a connected kitchen scale in the EU. When is it in scope of NIS2 and\nof the Cyber Resilience Act, what do the reporting obligations require (deadlines, recipients, content), how\ndoes product liability change for software, and where do the size thresholds and exemptions differ between\nthe acts?",
+  "sources": [
+   "nis2.txt",
+   "cyber-resilience-act.txt",
+   "product-liability.txt",
+   "radio-equipment.txt",
+   "eidas2.txt",
+   "sme-definition.txt"
+  ],
+  "origin": "seed",
+  "status": "done",
+  "why": ""
+ },
+ {
+  "id": "selling-products",
+  "title": "Placing physical products on the EU market",
+  "question": "The company in the brief has its battery-powered scale built by a contract factory outside the EU and sells it online.\nWhich economic operator role does it have, and\nwhat must be in place before and after sale: economic operator roles, safety and market surveillance duties,\nconsumer guarantees and repair, sustainability information, packaging and battery obligations? Give the\ndeadlines and the transition dates, and note where acts define the same role differently.",
+  "sources": [
+   "product-safety.txt",
+   "market-surveillance.txt",
+   "sale-of-goods.txt",
+   "right-to-repair.txt",
+   "green-transition-consumers.txt",
+   "packaging.txt",
+   "batteries.txt",
+   "ecodesign.txt",
+   "energy-labelling.txt",
+   "toy-safety.txt"
+  ],
+  "origin": "seed",
+  "status": "done",
+  "why": ""
+ },
+ {
+  "id": "small-employer",
+  "title": "Rules for a 14-person employer",
+  "question": "Which workplace rules bind the company in the brief, with 14 employees: working time, information on working\nconditions, leave, pay transparency, minimum wage frameworks, temporary agency staff, health and safety and\ninternal whistleblowing channels? Mark every threshold that depends on headcount and every rule the Member\nState must still transpose.",
+  "sources": [
+   "working-time.txt",
+   "transparent-working-conditions.txt",
+   "work-life-balance.txt",
+   "minimum-wages.txt",
+   "pay-transparency.txt",
+   "temporary-agency-work.txt",
+   "osh-framework.txt",
+   "whistleblowing.txt",
+   "platform-work.txt"
+  ],
+  "origin": "seed",
+  "status": "done",
+  "why": ""
+ },
+ {
+  "id": "accessibility-for-shop-and-app",
+  "title": "Accessibility duties for the web shop, app and scale",
+  "question": "Do the web shop, the companion app and the kitchen scale fall within the European Accessibility Act from 28 June 2025, and does a 14-person company qualify for the microenterprise exemption for services?",
+  "sources": [
+   "accessibility-act.txt",
+   "consumer-rights.txt",
+   "ecommerce.txt",
+   "dsa.txt",
+   "sme-definition.txt"
+  ],
+  "origin": "planner round 1",
+  "status": "done",
+  "why": "The EAA is in force and no report mentions it; the web shop and app are the types of service it targets, and the company is above the 10-person micro threshold."
+ },
+ {
+  "id": "waste-and-chemicals-epr",
+  "title": "WEEE, RoHS and producer responsibility for the scale",
+  "question": "What WEEE, RoHS and extended producer responsibility duties (producer registration, take-back, collection and recycling targets, labelling) apply to the scale, its rechargeable battery and its cardboard box, and by which dates?",
+  "sources": [
+   "weee.txt",
+   "rohs.txt",
+   "batteries.txt",
+   "packaging.txt",
+   "market-surveillance.txt",
+   "product-safety.txt"
+  ],
+  "origin": "planner round 1",
+  "status": "done",
+  "why": "Selling-products covers batteries and packaging but not WEEE or RoHS, both directly applicable to an electrical appliance sold in the EU."
+ },
+ {
+  "id": "size-class-and-exemptions",
+  "title": "Which size class applies, and which exemptions follow",
+  "question": "Under each size definition in the corpus (Recommendation 2003/361/EC, Accounting Directive Article 3, and the thresholds in pay transparency, whistleblowing, Data Act, packaging and batteries), how does a 14-person company with EUR 2.1 million turnover classify, and which SME or microenterprise exemptions and simplifications does that unlock or lose?",
+  "sources": [
+   "sme-definition.txt",
+   "accounting-directive.txt",
+   "pay-transparency.txt",
+   "whistleblowing.txt",
+   "data-act.txt",
+   "packaging.txt",
+   "batteries.txt",
+   "cyber-resilience-act.txt",
+   "dsa.txt"
+  ],
+  "origin": "planner round 1",
+  "status": "done",
+  "why": "Resolves the contradiction about whether the SME thresholds are in the corpus and answers the brief's question on exemptions directly."
+ },
+ {
+  "id": "importing-from-the-factory",
+  "title": "Customs and import VAT when the scale comes from outside the EU",
+  "question": "What customs formalities (EORI registration, release for free circulation, non-preferential origin, duty and import VAT) apply when a non-EU contract factory manufactures the scale and Kettle & Fern imports it into Hungary?",
+  "sources": [
+   "customs-code.txt",
+   "market-surveillance.txt",
+   "product-safety.txt",
+   "vat-directive.txt",
+   "batteries.txt"
+  ],
+  "origin": "planner round 1",
+  "status": "done",
+  "why": "Answers the practical side of the brief's importer/manufacturer open question and no report has used the Union Customs Code."
+ },
+ {
+  "id": "geo-blocking-cross-border-shop",
+  "title": "Geo-blocking, Services Directive and cross-border access for the web shop",
+  "question": "What do the Geo-blocking Regulation and the Services Directive require of our web shop when we sell to consumers in the other eight Member States (access to the online interface, prices, payment methods), and which exceptions or objective justifications are available?",
+  "sources": [
+   "geo-blocking.txt",
+   "services-directive.txt",
+   "ecommerce.txt",
+   "consumer-rights.txt"
+  ],
+  "origin": "planner round 2",
+  "status": "done",
+  "why": "No report covers geo-blocking or the Services Directive, and the brief asks which EU rules apply to a shop selling in nine countries; discriminatory access or payment rules are a direct enforcement risk."
+ },
+ {
+  "id": "eidas-digital-identity-wallet",
+  "title": "eIDAS, e-signatures and the EU Digital Identity Wallet for the shop and app",
+  "question": "What does eIDAS, as amended by the European Digital Identity Framework, require of us when the shop accepts electronic identification and signatures or the app offers the EU Digital Identity Wallet, and what accessibility duties attach to the wallet?",
+  "sources": [
+   "eidas.txt",
+   "eidas2.txt",
+   "accessibility-act.txt",
+   "gdpr.txt",
+   "dsa.txt"
+  ],
+  "origin": "planner round 2",
+  "status": "done",
+  "why": "No report covers eIDAS or the wallet, although the shop authenticates users and the wallet is a new, accessibility-relevant identification means for cross-border services."
+ },
+ {
+  "id": "shop-terms-pricing-subscription",
+  "title": "Web-shop terms, price display and the app subscription",
+  "question": "Which consumer-contract rules govern our web-shop terms, our price displays (including unit price and prior-price announcements) and the app's optional subscription - unfair terms, price indication, withdrawal rights and conformity for digital services?",
+  "sources": [
+   "unfair-contract-terms.txt",
+   "price-indication.txt",
+   "omnibus.txt",
+   "consumer-rights.txt",
+   "digital-content.txt"
+  ],
+  "origin": "planner round 2",
+  "status": "done",
+  "why": "No report examines the Unfair Contract Terms Directive, the Price Indication Directive or the Digital Content Directive, all of which apply to the shop's consumer contracts and to the subscription."
+ },
+ {
+  "id": "data-act-exemption-subcontracting",
+  "title": "Does the contract factory remove the Data Act small-enterprise exemption?",
+  "question": "Where our small enterprise has a non-EU contract factory manufacture the connected scale, does that mean we are 'subcontracted to manufacture or design a connected product' under Article 7(1), so that the Chapter II data-access exemption is lost?",
+  "sources": [
+   "data-act.txt",
+   "sme-definition.txt"
+  ],
+  "origin": "planner round 2",
+  "status": "done",
+  "why": "The online-shop report says the exemption likely applies and its review says the position is unclear because of the contract factory; the answer changes what data the scale and app must make available from 12 September 2026."
+ },
+ {
+  "id": "hard-deadlines-2025-2030",
+  "title": "hard-deadlines-2025-2030",
+  "question": "Which of our obligations start on which date between now and 2030, and which of those dates is the earliest one we could miss without noticing?",
+  "sources": [
+   "accessibility-act.txt",
+   "ai-act.txt",
+   "batteries.txt",
+   "cyber-resilience-act.txt",
+   "data-act.txt",
+   "packaging.txt",
+   "pay-transparency.txt",
+   "product-liability.txt",
+   "product-safety.txt",
+   "right-to-repair.txt",
+   "customs-code.txt",
+   "vida-directive.txt"
+  ],
+  "origin": "planner round 3",
+  "status": "done",
+  "why": "The brief explicitly asks which duties have a deadline that could be missed. Today each report carries its own partial date table and none has been cross-checked against the others; reading the application dates from the source acts gives one verified calendar."
+ },
+ {
+  "id": "ucpd-web-shop",
+  "title": "ucpd-web-shop",
+  "question": "Which of our web-shop practices - claims about the scale and the AI assistant, was/now prices, reviews and the subscription - are unfair or prohibited outright under the Unfair Commercial Practices Directive, and can consumers or an authority obtain an injunction or a fine against us?",
+  "sources": [
+   "unfair-commercial-practices.txt",
+   "omnibus.txt",
+   "green-transition-consumers.txt",
+   "price-indication.txt",
+   "consumer-rights.txt",
+   "representative-actions.txt"
+  ],
+  "origin": "planner round 3",
+  "status": "done",
+  "why": "The base UCPD text is in the corpus but only its Omnibus amendments have been examined; bait advertising, aggressive practices and inertia selling are unchecked, and both the shop and the AI assistant make claims that fall under it."
+ },
+ {
+  "id": "payments-in-the-shop",
+  "title": "payments-in-the-shop",
+  "question": "Which payment methods must our web shop accept and how - strong customer authentication, limits on surcharges, verification of the payee and the duties that come with instant credit transfers - and who bears the loss if a payment is fraudulent or sent to the wrong account?",
+  "sources": [
+   "payment-services.txt",
+   "instant-payments.txt",
+   "consumer-rights.txt",
+   "ecommerce.txt",
+   "geo-blocking.txt"
+  ],
+  "origin": "planner round 3",
+  "status": "done",
+  "why": "No report covers payment law, even though the shop takes payments and the corpus contains both PSD2 and the Instant Payments Regulation; the duties include security, fee limits and liability for a misdirected transfer."
+ },
+ {
+  "id": "app-store-terms",
+  "title": "app-store-terms",
+  "question": "As a small developer that distributes our app and sells the subscription through an app store, what transparency, notice, ranking and complaint rights do we have against the store operator under the Platform-to-Business Regulation, and what does the Digital Markets Act add?",
+  "sources": [
+   "platform-to-business.txt",
+   "digital-markets-act.txt",
+   "dsa.txt",
+   "digital-content.txt",
+   "consumer-rights.txt"
+  ],
+  "origin": "planner round 3",
+  "status": "done",
+  "why": "The app store is our route to iPhone users and handles subscription billing. The P2B Regulation is in the corpus and has never been examined, and the shop-terms report only covers our own contract with consumers."
+ },
+ {
+  "id": "sustainability-reporting-scope",
+  "title": "Do CSRD, CSDDD and the Taxonomy Regulation apply to a 14-person company?",
+  "question": "Which sustainability-reporting and supply-chain due-diligence obligations in the corpus apply to Kettle & Fern (EUR 2.1 million turnover, 14 staff), which do not, and what would voluntary reporting under them require?",
+  "sources": [
+   "csrd.txt",
+   "csddd.txt",
+   "taxonomy.txt",
+   "accounting-directive.txt",
+   "sme-definition.txt"
+  ],
+  "origin": "planner round 4",
+  "status": "queued",
+  "why": "The brief asks first which EU rules apply; no report has examined this cluster, and a clear non-applicability answer is as useful as a duty."
+ },
+ {
+  "id": "ai-assistant-data-protection",
+  "title": "Customer data in the AI recipe assistant",
+  "question": "When the app's AI recipe assistant processes customer data through a third-party general-purpose model, what legal basis, notices, processor terms, impact assessment and transfer safeguards do the GDPR and the AI Act require, and what may Kettle & Fern tell customers about model training?",
+  "sources": [
+   "gdpr.txt",
+   "ai-act.txt",
+   "eprivacy.txt",
+   "data-act.txt",
+   "digital-content.txt"
+  ],
+  "origin": "planner round 4",
+  "status": "queued",
+  "why": "The brief names the AI assistant and the US cloud host; existing reports only sketch the data-protection side."
+ },
+ {
+  "id": "cloud-switching-and-contract-rights",
+  "title": "Your rights as a customer of the US cloud host",
+  "question": "As a small customer of a US cloud provider, what contractual terms, switching and portability rights, and charge limits does the Data Act give Kettle & Fern from 12 September 2025 and from 12 January 2027?",
+  "sources": [
+   "data-act.txt",
+   "gdpr.txt"
+  ],
+  "origin": "planner round 4",
+  "status": "queued",
+  "why": "The brief names the US cloud host and no report has examined the customer-side Data Act rights."
+ },
+ {
+  "id": "radio-equipment-and-charger-duties",
+  "title": "Radio Equipment Directive duties for the Bluetooth scale",
+  "question": "What must Kettle & Fern do under the Radio Equipment Directive for the Bluetooth scale and its charger, including the common-charger requirement, the frequency-band and power information, and the CE-marking and user-instruction duties?",
+  "sources": [
+   "radio-equipment.txt",
+   "market-surveillance.txt",
+   "cyber-resilience-act.txt",
+   "ecodesign.txt"
+  ],
+  "origin": "planner round 4",
+  "status": "queued",
+  "why": "The scale is radio equipment, but its RED duties are unexamined; the common charger is a concrete, near-term design point."
+ }
+]

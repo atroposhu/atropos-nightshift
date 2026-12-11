@@ -19,7 +19,9 @@ calls and the work stays about the reader.
 5. **Planner.** One request holds the complete source corpus and every report and review so far, in a fixed
    order. The planner looks for contradictions and gaps in the run's own work and proposes the next tasks.
    Proposals are validated (unique id, a real question, real source paths) before they are queued.
-6. **Repeat** until `rounds`, `max_calls` or `stop_at`. After every round the knowledge base is rebuilt.
+6. **Repeat** until `rounds`, `max_calls` or `stop_at`. After every round the knowledge base is rebuilt. The last
+   round also ends with a plan: its tasks stay queued, appear in the digest as the next questions, and are the
+   first thing the next run researches.
 7. **Digest.** At the end of a run (or any time with `nightshift digest`): what is new since the last digest,
    which contradictions the planner found, which claims are flagged (quote not verified, or judged wrong or
    unclear by the review), and the next queued questions. Nightshift only writes knowledge; acting on it is

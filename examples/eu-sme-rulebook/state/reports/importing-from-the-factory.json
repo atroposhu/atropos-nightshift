@@ -1,0 +1,365 @@
+{
+ "finished_at": "2026-12-11T20:09:52+01:00",
+ "task": {
+  "id": "importing-from-the-factory",
+  "title": "Customs and import VAT when the scale comes from outside the EU",
+  "question": "What customs formalities (EORI registration, release for free circulation, non-preferential origin, duty and import VAT) apply when a non-EU contract factory manufactures the scale and Kettle & Fern imports it into Hungary?",
+  "sources": [
+   "customs-code.txt",
+   "market-surveillance.txt",
+   "product-safety.txt",
+   "vat-directive.txt",
+   "batteries.txt"
+  ],
+  "origin": "planner round 1",
+  "status": "queued",
+  "why": "Answers the practical side of the brief's importer/manufacturer open question and no report has used the Union Customs Code."
+ },
+ "sources": [
+  "batteries.txt",
+  "customs-code.txt",
+  "market-surveillance.txt",
+  "product-safety.txt",
+  "vat-directive.txt"
+ ],
+ "citations": {
+  "total": 76,
+  "valid": 75,
+  "broken": [
+   {
+    "cite": "customers-code.txt:1134",
+    "problem": "no such document"
+   }
+  ]
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "claim": "Kettle & Fern must register with the Hungarian customs authorities and can only be declarant because it is established in the Union customs territory.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "customs-code.txt:656",
+      "quote": "1. Economic operators established in the customs territory of the Union shall register with the customs authorities responsible for the place where they are established.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "customs-code.txt:2257",
+      "quote": "2. The declarant shall be established in the customs territory of the Union.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F2",
+    "claim": "Importing the scale means placing it under release for free circulation, which triggers collection of import duty and makes it Union goods.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "customs-code.txt:2499",
+      "quote": "1. Non-Union goods intended to be put on the Union market or intended for private use or consumption within the customs territory of the Union shall be placed under release for free circulation.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "customs-code.txt:2502",
+      "quote": "(a) the collection of any import duty due;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "customs-code.txt:2509",
+      "quote": "3. Release for free circulation shall confer on non-Union goods the customs status of Union goods.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F3",
+    "claim": "The declarant is the customs debtor, and with indirect representation the principal (Kettle & Fern) is also a debtor.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "customs-code.txt:1378",
+      "quote": "3. The declarant shall be the debtor. In the event of indirect representation, the person on whose behalf the customs declaration is made shall also be a debtor.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F4",
+    "claim": "Import VAT is calculated on the customs value plus duties and costs up to destination, and is payable by the person the importing Member State designates.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "vat-directive.txt:1122",
+      "quote": "In respect of the importation of goods, the taxable amount shall be the value for customs purposes, determined in accordance with the Community provisions in force.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "vat-directive.txt:1126",
+      "quote": "(a) taxes, duties, levies and other charges due outside the Member State of importation, and those due by reason of importation, excluding the VAT to be levied;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "vat-directive.txt:1865",
+      "quote": "On importation, VAT shall be payable by any person or persons designated or recognised as liable by the Member State of importation.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F5",
+    "claim": "Import VAT need not be paid at the border if the Member State allows it to be entered in the VAT return, but deduction requires an import document naming Kettle & Fern as importer.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "vat-directive.txt:1892",
+      "quote": "In particular, Member States may provide that, in the case of the importation of goods by taxable persons or certain categories thereof, or by persons liable for payment of VAT or certain categories thereof, the VAT due by reason of the importation need not be paid at the time of importation, on condition that it is entered as such in the VAT return to be submitted in accordance with Article 250.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "vat-directive.txt:1758",
+      "quote": "for the purposes of deductions pursuant to Article 168(e), in respect of the importation of goods, he must hold an import document specifying him as consignee or importer, and stating the amount of VAT due or enabling that amount to be calculated;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "vat-directive.txt:1666",
+      "quote": "In so far as the goods and services are used for the purposes of the taxed transactions of a taxable person, the taxable person shall be entitled, in the Member State in which he carries out these transactions, to deduct the following from the VAT which he is liable to pay:",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F6",
+    "claim": "Non-preferential origin follows the last substantial processing rule, and customs may require proof of the declared origin.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "customs-code.txt:1187",
+      "quote": "2. Goods the production of which involves more than one country or territory shall be deemed to originate in the country or territory where they underwent their last, substantial, economically-justified processing or working, in an undertaking equipped for that purpose, resulting in the manufacture of a new product or representing an important stage of manufacture.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "customs-code.txt:1190",
+      "quote": "1. Where an origin has been indicated in the customs declaration pursuant to the customs legislation, the customs authorities may require the declarant to prove the origin of the goods.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F7",
+    "claim": "The customs value starts from the price paid to the factory, plus freight and insurance to the Union border, royalties that are a condition of sale, and any materials or tooling Kettle & Fern supplies free of charge.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "customs-code.txt:1247",
+      "quote": "1. The primary basis for the customs value of goods shall be the transaction value, that is the price actually paid or payable for the goods when sold for export to the customs territory of the Union, adjusted, where necessary.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "customs-code.txt:1291",
+      "quote": "the following costs up to the place where goods are brought into the customs territory of the Union:",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "customs-code.txt:1293",
+      "quote": "the cost of transport and insurance of the imported goods; and",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "customs-code.txt:1286",
+      "quote": "royalties and licence fees related to the goods being valued that the buyer must pay, either directly or indirectly, as a condition of sale of the goods being valued, to the extent that such royalties and fees are not included in the price actually paid or payable;",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F8",
+    "claim": "Customs release depends on paying the duty or giving a guarantee, and deferring payment itself requires a guarantee.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "customs-code.txt:2435",
+      "quote": "1. Where the placing of goods under a customs procedure gives rise to a customs debt, the release of the goods shall be conditional upon the payment of the amount of import or export duty corresponding to the customs debt or the provision of a guarantee to cover that debt.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "customs-code.txt:1684",
+      "quote": "The customs authorities shall, upon application by the person concerned and upon provision of a guarantee, authorise deferment of payment of the duty payable in any of the following ways:",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "customs-code.txt:1693",
+      "quote": "1. The period for which payment is deferred under Article 110 shall be 30 days.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "facts": [],
+    "id": "F9",
+    "claim": "As the economic operator that first makes the battery available in a Member State, Kettle & Fern must be registered as a producer there, and distributors must check that registration.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "batteries.txt:1090",
+      "quote": "Producers shall only make available batteries, including those incorporated in appliances, light means of transport or other vehicles, on the market of a Member State, if they or, in the case of authorisation, their authorised representatives for extended producer responsibility, are registered in that Member State.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "batteries.txt:929",
+      "quote": "the producer is registered in the register of producers referred to in Article 55;",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F10",
+    "claim": "Release for free circulation can be suspended if the scale or battery is not marked or labelled as required by Union law.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "market-surveillance.txt:500",
+      "quote": "1. Authorities designated under Article 25(1) shall suspend the release of a product for free circulation if in the course of controls pursuant to Article 25(3), it is established that:",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "market-surveillance.txt:504",
+      "quote": "(b) the product is not marked or labelled in accordance with the Union law applicable to it;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "market-surveillance.txt:521",
+      "quote": "The release for free circulation shall not be deemed to be proof of conformity with Union law.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F11",
+    "claim": "Kettle & Fern must keep the customs documents for at least three years, during which customs may carry out post-release control, and the debt can only be notified within three years.",
+    "severity": "low",
+    "evidence": [
+     {
+      "location": "customs-code.txt:1092",
+      "quote": "1. The person concerned shall, for the purposes of customs controls, keep the documents and information referred to in Article 15(1) for at least three years, by any means accessible by and acceptable to the customs authorities.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "customs-code.txt:1054",
+      "quote": "For the purpose of customs controls, the customs authorities may verify the accuracy and completeness of the information given in a customs declaration, temporary storage declaration, entry summary declaration, exit summary declaration, re-export declaration or re-export notification, and the existence, authenticity, accuracy and validity of any supporting document",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "customs-code.txt:1631",
+      "quote": "1. No customs debt shall be notified to the debtor after the expiry of a period of three years from the date on which the customs debt was incurred.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F12",
+    "claim": "Goods held in temporary storage must be declared for a procedure or re-exported within 90 days of presentation.",
+    "severity": "low",
+    "evidence": [
+     {
+      "location": "customs-code.txt:2097",
+      "quote": "Non-Union goods in temporary storage shall be placed under a customs procedure or re-exported within 90 days.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F13",
+    "claim": "The battery supply-chain due diligence chapter does not apply to a company of Kettle & Fern's size if turnover stays below EUR 40 million and it is not part of a larger group.",
+    "severity": "low",
+    "evidence": [
+     {
+      "location": "batteries.txt:969",
+      "quote": "This Chapter does not apply to economic operators that had a net turnover of less than EUR 40 million in the financial year preceding the last financial year, and that are not part of a group, consisting of parent and subsidiary undertakings, which, on a consolidated basis, exceeds the limit of EUR 40 million.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F14",
+    "claim": "There is no general SME shortcut at import: simplified declarations need an authorisation, and entry in the declarant's records or centralised clearance need AEO-C status.",
+    "severity": "low",
+    "evidence": [
+     {
+      "location": "customs-code.txt:2212",
+      "quote": "2. The regular use of a simplified declaration referred to in paragraph 1 shall be subject to an authorisation from the customs authorities.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "customs-code.txt:2355",
+      "quote": "(a) the declarant is an authorised economic operator for customs simplifications;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "customs-code.txt:2320",
+      "quote": "2. The applicant for the authorisation referred to in paragraph 1 shall be an authorised economic operator for customs simplifications.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   }
+  ],
+  "total": 14,
+  "verified": 14,
+  "quotes_total": 34,
+  "quotes_verified": 34
+ },
+ "usage": {
+  "input_tokens": 347583,
+  "output_tokens": 21508,
+  "total_s": 340.08
+ }
+}

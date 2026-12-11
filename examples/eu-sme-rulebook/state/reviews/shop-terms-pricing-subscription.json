@@ -1,0 +1,243 @@
+{
+ "finished_at": "2026-12-11T21:45:43+01:00",
+ "task": {
+  "id": "shop-terms-pricing-subscription",
+  "title": "Web-shop terms, price display and the app subscription",
+  "question": "Which consumer-contract rules govern our web-shop terms, our price displays (including unit price and prior-price announcements) and the app's optional subscription - unfair terms, price indication, withdrawal rights and conformity for digital services?",
+  "sources": [
+   "unfair-contract-terms.txt",
+   "price-indication.txt",
+   "omnibus.txt",
+   "consumer-rights.txt",
+   "digital-content.txt"
+  ],
+  "origin": "planner round 2",
+  "status": "queued",
+  "why": "No report examines the Unfair Contract Terms Directive, the Price Indication Directive or the Digital Content Directive, all of which apply to the shop's consumer contracts and to the subscription."
+ },
+ "sources": [
+  "consumer-rights.txt",
+  "digital-content.txt",
+  "omnibus.txt",
+  "price-indication.txt",
+  "unfair-contract-terms.txt",
+  "reports/shop-terms-pricing-subscription.md"
+ ],
+ "citations": {
+  "total": 25,
+  "valid": 25,
+  "broken": []
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "verdict": "holds",
+    "reason": "omnibus.txt:167-168 is the inserted Article 6a(1)-(2) of Directive 98/6/EC; the quote at 168 is verbatim and defines prior price as the lowest price in at least the 30 days before the reduction.",
+    "evidence": [
+     {
+      "location": "omnibus.txt:168",
+      "quote": "The prior price means the lowest price applied by the trader during a period of time not shorter than 30 days prior to the application of the price reduction.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F2",
+    "verdict": "holds",
+    "reason": "price-indication.txt:59 (Article 3(1)) requires both prices subject to Article 5, and price-indication.txt:66 (Article 3(4)) extends this to advertisements mentioning the selling price.",
+    "evidence": [
+     {
+      "location": "price-indication.txt:66",
+      "quote": "Any advertisement which mentions the selling price of products referred to in Article 1 shall also indicate the unit price subject to Article 5.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F3",
+    "verdict": "holds",
+    "reason": "unfair-contract-terms.txt:52 is Article 3(1) and :61 is Article 5; both quotes are verbatim.",
+    "evidence": [
+     {
+      "location": "unfair-contract-terms.txt:52",
+      "quote": "A contractual term which has not been individually negotiated shall be regarded as unfair if, contrary to the requirement of good faith, it causes a significant imbalance in the parties' rights and obligations arising under the contract, to the detriment of the consumer.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F4",
+    "verdict": "holds",
+    "reason": "unfair-contract-terms.txt:63 is Article 6(1) and says exactly this.",
+    "evidence": [
+     {
+      "location": "unfair-contract-terms.txt:63",
+      "quote": "Member States shall lay down that unfair terms used in a contract concluded with a consumer by a seller or supplier shall, as provided for under their national law, not be binding on the consumer and that the contract shall continue to bind the parties upon those terms if it is capable of continuing in existence without the unfair terms.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F5",
+    "verdict": "holds",
+    "reason": "unfair-contract-terms.txt:59 is Article 4(2); the exception is expressly conditional on plain intelligible language.",
+    "evidence": [
+     {
+      "location": "unfair-contract-terms.txt:59",
+      "quote": "Assessment of the unfair nature of the terms shall relate neither to the definition of the main subject matter of the contract nor to the adequacy of the price and remuneration, on the one hand, as against the services or goods supplies in exchange, on the other, in so far as these terms are in plain intelligible language.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F6",
+    "verdict": "holds",
+    "reason": "consumer-rights.txt:349 is Article 9(1) and :352 is Article 9(2)(a).",
+    "evidence": [
+     {
+      "location": "consumer-rights.txt:349",
+      "quote": "Save where the exceptions provided for in Article 16 apply, the consumer shall have a period of 14 days to withdraw from a distance or off-premises contract, without giving any reason, and without incurring any costs other than those provided for in Article 13(2) and Article 14.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F7",
+    "verdict": "holds",
+    "reason": "consumer-rights.txt:366-367 are Article 10(1)-(2); the 12-month extension and the 14-day tail after information are stated exactly.",
+    "evidence": [
+     {
+      "location": "consumer-rights.txt:366",
+      "quote": "If the trader has not provided the consumer with the information on the right of withdrawal as required by point (h) of Article 6(1), the withdrawal period shall expire 12 months from the end of the initial withdrawal period, as determined in accordance with Article 9(2).",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F8",
+    "verdict": "holds",
+    "reason": "omnibus.txt:445 is the amended Article 16(m) opening and :451 is condition (iii); the three cumulative conditions are correctly summarised.",
+    "evidence": [
+     {
+      "location": "omnibus.txt:445",
+      "quote": "contracts for the supply of digital content which is not supplied on a tangible medium if the performance has begun and, if the contract places the consumer under an obligation to pay, where:",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F9",
+    "verdict": "holds",
+    "reason": "digital-content.txt:323 is Article 8(4) and :313 is Article 8(2); both quotes are substrings of those lines.",
+    "evidence": [
+     {
+      "location": "digital-content.txt:323",
+      "quote": "Where the contract provides for a continuous supply of digital content or digital service over a period of time, the digital content or digital service shall be in conformity throughout the duration of that period.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F10",
+    "verdict": "holds",
+    "reason": "digital-content.txt:424 is Article 19(2); the 30-day free termination window and the 'whichever is later' rule are verbatim.",
+    "evidence": [
+     {
+      "location": "digital-content.txt:424",
+      "quote": "The consumer shall be entitled to terminate the contract if the modification negatively impacts the consumer's access to or use of the digital content or digital service, unless such negative impact is only minor.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F11",
+    "verdict": "holds",
+    "reason": "digital-content.txt:347 is Article 12(2); the one-year burden shift is stated exactly (Article 12(3) covers continuous supply).",
+    "evidence": [
+     {
+      "location": "digital-content.txt:347",
+      "quote": "In cases referred to in Article 11(2), the burden of proof with regard to whether the supplied digital content or digital service was in conformity at the time of supply shall be on the trader for a lack of conformity which becomes apparent within a period of one year from the time when the digital content or digital service was supplied.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F12",
+    "verdict": "holds",
+    "reason": "omnibus.txt:474-475 are the new Article 24(3)-(4) of Directive 2011/83/EU. The 'no SME carve-out' part is an absence claim, but nothing in the corpus creates an SME exemption.",
+    "evidence": [
+     {
+      "location": "omnibus.txt:474",
+      "quote": "Member States shall ensure that when penalties are to be imposed in accordance with Article 21 of Regulation (EU) 2017/2394, they include the possibility either to impose fines through administrative procedures or to initiate legal proceedings for the imposition of fines, or both, the maximum amount of such fines being at least 4 % of the trader's annual turnover in the Member State or Member States concerned.",
+      "verified": false,
+      "problem": "quote not found within 3 lines of the location"
+     }
+    ],
+    "verified": false
+   },
+   {
+    "id": "F13",
+    "verdict": "holds",
+    "reason": "price-indication.txt:75 is Article 6 of Directive 98/6/EC. It is the only small-retail relief in the corpus; the claim is absence-based but accurate for these documents.",
+    "evidence": [
+     {
+      "location": "price-indication.txt:75",
+      "quote": "If the obligation to indicate the unit price were to constitute an excessive burden for certain small retail businesses because of the number of products on sale, the sales area, the nature of the place of sale, specific conditions of sale where the product is not directly accessible for the consumer or certain forms of business, such as certain types of itinerant trade, Member States may, for a transitional period following the date referred to in Article 11 (1), provide that the obligation to indicate the unit price of products other than those sold in bulk, which are sold in the said businesses, shall not apply, subject to Article 12.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F14",
+    "verdict": "holds",
+    "reason": "consumer-rights.txt:278 is Article 6(1)(e) and :298 is Article 6(1)(o); both quotes are verbatim substrings.",
+    "evidence": [
+     {
+      "location": "consumer-rights.txt:278",
+      "quote": "In the case of a contract of indeterminate duration or a contract containing a subscription, the total price shall include the total costs per billing period.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   }
+  ],
+  "total": 14,
+  "verified": 13,
+  "quotes_total": 14,
+  "quotes_verified": 13
+ },
+ "usage": {
+  "input_tokens": 81726,
+  "output_tokens": 8283,
+  "total_s": 50.62
+ },
+ "verdict_counts": {
+  "holds": 14
+ }
+}

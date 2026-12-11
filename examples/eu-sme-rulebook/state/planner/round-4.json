@@ -1,0 +1,273 @@
+{
+ "round": 4,
+ "finished_at": "2026-12-11T23:17:15+01:00",
+ "memory_documents": 113,
+ "full_sources_in_memory": true,
+ "usage": {
+  "input_tokens": 3033282,
+  "output_tokens": 14582,
+  "total_s": 300.73
+ },
+ "citations": {
+  "total": 30,
+  "valid": 30,
+  "broken": []
+ },
+ "checked": {
+  "contradictions": {
+   "findings": [
+    {
+     "claim": "One report says the SME Recommendation's thresholds are not in the corpus and that micro/small status cannot be confirmed, while another report applies those thresholds and concludes that Kettle & Fern is a small enterprise, not a microenterprise.",
+     "evidence": [
+      {
+       "location": "reports/ai-in-an-sme.md:72",
+       "quote": "The corpus refers to Commission Recommendation 2003/361/EC but does not reproduce its thresholds (`ai-act.txt:307`, `data-act.txt:27`). I therefore cannot confirm from the corpus whether 14 staff and EUR 2.1 million makes Kettle & Fern a microenterprise or a small enterprise; that classification should be checked against the Recommendation.",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "reports/size-class-and-exemptions.md:13",
+       "quote": "The microenterprise ceiling is **fewer than 10 persons** *and* turnover/balance sheet of EUR 2 million (sme-definition.txt:66). At 14 staff you fail the headcount limb, and at EUR 2.1 million you fail the turnover limb too.",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "sme-definition.txt:66",
+       "quote": "Within the SME category, a microenterprise is defined as an enterprise which employs fewer than 10 persons and whose annual turnover and/or annual balance sheet total does not exceed EUR 2 million.",
+       "verified": true,
+       "problem": null
+      }
+     ],
+     "verified": true
+    },
+    {
+     "claim": "One report states that the corpus contains no AI Act, VAT/ViDA, GDPR or product-safety text, while other reports quote the AI Act, ViDA and the General Product Safety Regulation from the same corpus.",
+     "evidence": [
+      {
+       "location": "reports/small-employer.md:50",
+       "quote": "The corpus contains no text on the AI Act, the Cyber Resilience Act, the new Product Liability Directive, VAT/ViDA or e-invoicing, GDPR details, or product-safety rules.",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "reports/vat-and-einvoicing.md:43",
+       "quote": "ViDA is Council Directive (EU) 2025/516 (`vida-directive.txt:9-11`), published 25 March 2025 (`vida-directive.txt:7-8`).",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "reports/ai-in-an-sme.md:12",
+       "quote": "The AI Act defines a provider as a person that develops an AI system or has it developed and places it on the market or puts it into service under its own name or trademark, whether for payment or free of charge (`ai-act.txt:441`).",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "reports/selling-products.md:7",
+       "quote": "The General Product Safety Regulation (GPSR) defines \"manufacturer\" as any natural or legal person who manufactures a product **or has a product designed or manufactured**, and markets it under that person's name or trademark (`product-safety.txt:290`).",
+       "verified": true,
+       "problem": null
+      }
+     ],
+     "verified": true
+    },
+    {
+     "claim": "The waste/EPR report treats the WEEE authorised representative as optional where national law allows it, but the WEEE Directive makes it mandatory for a producer established in one Member State who sells by distance communication into another Member State where it is not established.",
+     "evidence": [
+      {
+       "location": "reports/waste-and-chemicals-epr.md:26",
+       "quote": "With nine EU countries that means nine registrations, or an authorised representative where allowed `weee.txt:312-313`.",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "weee.txt:313",
+       "quote": "Each Member State shall ensure that a producer as defined in Article 3(1)(f)(iv) and established on its territory, which sells EEE to another Member State in which it is not established, appoints an authorised representative in that Member State as the person responsible for fulfilling the obligations of that producer, pursuant to this Directive, on the territory of that Member State.",
+       "verified": true,
+       "problem": null
+      }
+     ],
+     "verified": true
+    },
+    {
+     "claim": "The deadlines report presents four packaging duties as all landing on 1 January 2030, but the Packaging Regulation makes the recyclability grade and the empty-space ratio apply from that date only or later, depending on the entry into force of delegated or implementing acts.",
+     "evidence": [
+      {
+       "location": "reports/hard-deadlines-2025-2030.md:73",
+       "quote": "On 1 January 2030 several packaging duties land at once: recyclability criteria, 40 % re-use for transport packaging, the 50 % empty-space cap and format restrictions.",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "packaging.txt:629",
+       "quote": "Point (a) of the first subparagraph of this paragraph shall apply from 1 January 2030 or 24 months from the date of entry into force of the delegated acts adopted pursuant to the first subparagraph of paragraph 4, whichever is the latest.",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "packaging.txt:990",
+       "quote": "By 1 January 2030 or 3 years from the entry into force of the implementing acts adopted pursuant to paragraph 2, whichever is the latest, economic operators who fill grouped packaging, transport packaging or e-commerce packaging shall ensure that the maximum empty space ratio, expressed as a percentage, is 50 %.",
+       "verified": true,
+       "problem": null
+      }
+     ],
+     "verified": true
+    }
+   ],
+   "total": 4,
+   "verified": 4,
+   "quotes_total": 12,
+   "quotes_verified": 12
+  },
+  "gaps": {
+   "findings": [
+    {
+     "claim": "No report examines whether the sustainability-reporting and due-diligence cluster (CSRD, CSDDD, Taxonomy) applies to Kettle & Fern, even though the brief's first question is which EU rules apply and these are among the heaviest in the corpus.",
+     "evidence": [
+      {
+       "location": "csrd.txt:55",
+       "quote": "It is therefore appropriate to require all large undertakings and all undertakings, except micro undertakings, whose securities are admitted to trading on a regulated market in the Union to report sustainability information.",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "csddd.txt:234",
+       "quote": "the company had more than 1 000 employees on average and had a net worldwide turnover of more than EUR 450 000 000 in the last financial year for which annual financial statements have been or should have been adopted;",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "taxonomy.txt:150",
+       "quote": "undertakings which are subject to the obligation to publish a non-financial statement or a consolidated non-financial statement pursuant to Article 19a or Article 29a of Directive 2013/34/EU of the European Parliament and of the Council (68), respectively.",
+       "verified": true,
+       "problem": null
+      }
+     ],
+     "verified": true
+    },
+    {
+     "claim": "The customer side of the Data Act's cloud-switching rules (contract terms, portability, the end of switching charges) has not been examined in any report beyond a passing mention.",
+     "evidence": [
+      {
+       "location": "data-act.txt:775",
+       "quote": "clauses allowing the customer, upon request, to switch to a data processing service offered by a different provider of data processing services or to port all exportable data and digital assets to an on-premises ICT infrastructure",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "data-act.txt:833",
+       "quote": "From 12 January 2027, providers of data processing services shall not impose any switching charges on the customer for the switching process.",
+       "verified": true,
+       "problem": null
+      }
+     ],
+     "verified": true
+    },
+    {
+     "claim": "The Radio Equipment Directive is said to apply to the Bluetooth scale, but its concrete product and information duties (common charger, frequency bands, power, CE marking) are not examined in any report.",
+     "evidence": [
+      {
+       "location": "radio-equipment.txt:243",
+       "quote": "radio equipment interworks with accessories, in particular with common chargers;",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "radio-equipment.txt:305",
+       "quote": "The following information shall also be included in the case of radio equipment intentionally emitting radio waves:",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "radio-equipment.txt:307",
+       "quote": "frequency band(s) in which the radio equipment operates;",
+       "verified": true,
+       "problem": null
+      }
+     ],
+     "verified": true
+    },
+    {
+     "claim": "The AI recipe assistant's data-protection duties (legal basis, transparency, processor terms with the model provider, DPIA, third-country transfers) are only sketched, mainly in general GDPR sections of other reports.",
+     "evidence": [
+      {
+       "location": "gdpr.txt:949",
+       "quote": "Where a type of processing in particular using new technologies, and taking into account the nature, scope, context and purposes of the processing, is likely to result in a high risk to the rights and freedoms of natural persons, the controller shall, prior to the processing, carry out an assessment of the impact of the envisaged processing operations on the protection of personal data.",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "gdpr.txt:842",
+       "quote": "Processing by a processor shall be governed by a contract or other legal act under Union or Member State law, that is binding on the processor with regard to the controller and that sets out the subject-matter and duration of the processing, the nature and purpose of the processing, the type of personal data and categories of data subjects and the obligations and rights of the controller.",
+       "verified": true,
+       "problem": null
+      }
+     ],
+     "verified": true
+    }
+   ],
+   "total": 4,
+   "verified": 4,
+   "quotes_total": 10,
+   "quotes_verified": 10
+  }
+ },
+ "accepted": [
+  {
+   "id": "sustainability-reporting-scope",
+   "title": "Do CSRD, CSDDD and the Taxonomy Regulation apply to a 14-person company?",
+   "question": "Which sustainability-reporting and supply-chain due-diligence obligations in the corpus apply to Kettle & Fern (EUR 2.1 million turnover, 14 staff), which do not, and what would voluntary reporting under them require?",
+   "sources": [
+    "csrd.txt",
+    "csddd.txt",
+    "taxonomy.txt",
+    "accounting-directive.txt",
+    "sme-definition.txt"
+   ],
+   "origin": "planner round 4",
+   "status": "queued",
+   "why": "The brief asks first which EU rules apply; no report has examined this cluster, and a clear non-applicability answer is as useful as a duty."
+  },
+  {
+   "id": "ai-assistant-data-protection",
+   "title": "Customer data in the AI recipe assistant",
+   "question": "When the app's AI recipe assistant processes customer data through a third-party general-purpose model, what legal basis, notices, processor terms, impact assessment and transfer safeguards do the GDPR and the AI Act require, and what may Kettle & Fern tell customers about model training?",
+   "sources": [
+    "gdpr.txt",
+    "ai-act.txt",
+    "eprivacy.txt",
+    "data-act.txt",
+    "digital-content.txt"
+   ],
+   "origin": "planner round 4",
+   "status": "queued",
+   "why": "The brief names the AI assistant and the US cloud host; existing reports only sketch the data-protection side."
+  },
+  {
+   "id": "cloud-switching-and-contract-rights",
+   "title": "Your rights as a customer of the US cloud host",
+   "question": "As a small customer of a US cloud provider, what contractual terms, switching and portability rights, and charge limits does the Data Act give Kettle & Fern from 12 September 2025 and from 12 January 2027?",
+   "sources": [
+    "data-act.txt",
+    "gdpr.txt"
+   ],
+   "origin": "planner round 4",
+   "status": "queued",
+   "why": "The brief names the US cloud host and no report has examined the customer-side Data Act rights."
+  },
+  {
+   "id": "radio-equipment-and-charger-duties",
+   "title": "Radio Equipment Directive duties for the Bluetooth scale",
+   "question": "What must Kettle & Fern do under the Radio Equipment Directive for the Bluetooth scale and its charger, including the common-charger requirement, the frequency-band and power information, and the CE-marking and user-instruction duties?",
+   "sources": [
+    "radio-equipment.txt",
+    "market-surveillance.txt",
+    "cyber-resilience-act.txt",
+    "ecodesign.txt"
+   ],
+   "origin": "planner round 4",
+   "status": "queued",
+   "why": "The scale is radio equipment, but its RED duties are unexamined; the common charger is a concrete, near-term design point."
+  }
+ ],
+ "rejected": []
+}

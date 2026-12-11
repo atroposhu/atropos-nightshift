@@ -1,0 +1,165 @@
+{
+ "finished_at": "2026-12-11T19:37:55+01:00",
+ "task": {
+  "id": "vat-and-einvoicing",
+  "title": "VAT, e-invoicing and digital reporting after ViDA",
+  "question": "What changes for the company in the brief, a small cross-border supplier, with VAT in the Digital Age:\ne-invoicing, digital reporting requirements, the timeline of application, the deemed-supplier rules for platforms,\nand the existing simplifications (SME scheme, OSS, invoicing rules)? Separate what applies now from what applies\nlater, with dates.",
+  "sources": [
+   "vat-directive.txt",
+   "vat-implementing-regulation.txt",
+   "vida-directive.txt",
+   "vida-regulation.txt",
+   "einvoicing-directive.txt",
+   "ecommerce-vat-package.txt",
+   "dac7.txt",
+   "late-payment.txt"
+  ],
+  "origin": "seed",
+  "status": "queued",
+  "why": ""
+ },
+ "sources": [
+  "dac7.txt",
+  "ecommerce-vat-package.txt",
+  "einvoicing-directive.txt",
+  "late-payment.txt",
+  "vat-directive.txt",
+  "vat-implementing-regulation.txt",
+  "vida-directive.txt",
+  "vida-regulation.txt",
+  "reports/vat-and-einvoicing.md"
+ ],
+ "citations": {
+  "total": 11,
+  "valid": 11,
+  "broken": []
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "verdict": "holds",
+    "reason": "Article 218(2) as amended makes e-invoicing the default, with paper only for transactions outside the Chapter 6 reporting obligations; the 1 July 2030 date comes from Article 6(5) of the directive.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F2",
+    "verdict": "holds",
+    "reason": "Article 218(3) requires compliance with the European standard and its syntax list; the source also allows Member States to accept other standards for domestic supplies, which the finding implies by saying only 'must comply'.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F3",
+    "verdict": "holds",
+    "reason": "Recital (14) says recapitulative statements are removed because the transactions will be covered by digital reporting, and Article 5 of the directive deletes Articles 265 to 271 (applicable from 1 July 2030).",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F4",
+    "verdict": "holds",
+    "reason": "The 2035 date is a latest date for domestic e-invoicing and reporting alignment for Member States with a real-time reporting obligation in place on 1 January 2024; the corpus does not identify Hungary as one of them, so the company-specific conclusion is conditional, as the finding says ('may differ').",
+    "evidence": [
+     {
+      "location": "vida-directive.txt:712",
+      "quote": "shall apply the measures regarding Article 5, point (5), related to Article 218, and the measures regarding Article 5, point (19), related to Articles 271a and 271b, by 1 January 2035, in so far as domestic electronic invoicing and reporting are concerned.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F5",
+    "verdict": "holds",
+    "reason": "Article 28a(1) is accurately summarised, including the exception for underlying suppliers who identify themselves and declare they will charge VAT; the date is the earliest application date, not a fixed one.",
+    "evidence": [
+     {
+      "location": "vida-directive.txt:707",
+      "quote": "Member States shall apply the measures necessary to comply with Article 3, point (1), at the earliest from 1 July 2028 and at the latest from 1 January 2030.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F6",
+    "verdict": "holds",
+    "reason": "The replaced Article 194(1) makes the identified customer liable where the supplier is neither established nor identified in the Member State where VAT is due; Article 3 amendments apply from 1 July 2028.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F7",
+    "verdict": "holds",
+    "reason": "Article 369b permits use of the Union OSS for intra-Community distance sales, and the ViDA directive replaces it from 1 July 2028 with a broader list of eligible supplies.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F8",
+    "verdict": "holds",
+    "reason": "Article 59c(1)(a) and (c) condition the threshold on a supplier established in a single Member State and on annual value not exceeding EUR 10 000; the figure is far exceeded. The threshold wording is amended from 2027 but the conclusion stands.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F9",
+    "verdict": "holds",
+    "reason": "Article 287(12) lists EUR 35 000 for Hungary; the report correctly flags that later SME amendments are not in the corpus.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F10",
+    "verdict": "holds",
+    "reason": "The replaced Article 222(1) sets 10 days from the chargeable event for intra-Community supplies and customer-paid VAT; applicable from 1 July 2030.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F11",
+    "verdict": "holds",
+    "reason": "A 30-day contractual term is within the 60-day general maximum of Article 3(5), and Article 6(1) gives a minimum fixed sum of EUR 40 where late-payment interest becomes payable.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F12",
+    "verdict": "holds",
+    "reason": "The definition requires contracting with Sellers to make a Platform available to them; selling one's own goods on one's own shop does not meet it.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F13",
+    "verdict": "holds",
+    "reason": "Article 1 limits Directive 2014/55/EU to invoices issued under the specified public-procurement directives, and ViDA's Article 218(3) refers to that directive's standard.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F14",
+    "verdict": "holds",
+    "reason": "Article 369l restricts the import scheme to consignments of an intrinsic value not exceeding EUR 150, excluding excise goods.",
+    "evidence": [],
+    "verified": false
+   }
+  ],
+  "total": 14,
+  "verified": 2,
+  "quotes_total": 2,
+  "quotes_verified": 2
+ },
+ "usage": {
+  "input_tokens": 200894,
+  "output_tokens": 10303,
+  "total_s": 173.72
+ },
+ "verdict_counts": {
+  "holds": 14
+ }
+}

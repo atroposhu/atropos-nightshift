@@ -1,0 +1,317 @@
+{
+ "finished_at": "2026-12-11T20:02:46+01:00",
+ "task": {
+  "id": "waste-and-chemicals-epr",
+  "title": "WEEE, RoHS and producer responsibility for the scale",
+  "question": "What WEEE, RoHS and extended producer responsibility duties (producer registration, take-back, collection and recycling targets, labelling) apply to the scale, its rechargeable battery and its cardboard box, and by which dates?",
+  "sources": [
+   "weee.txt",
+   "rohs.txt",
+   "batteries.txt",
+   "packaging.txt",
+   "market-surveillance.txt",
+   "product-safety.txt"
+  ],
+  "origin": "planner round 1",
+  "status": "queued",
+  "why": "Selling-products covers batteries and packaging but not WEEE or RoHS, both directly applicable to an electrical appliance sold in the EU."
+ },
+ "sources": [
+  "batteries.txt",
+  "market-surveillance.txt",
+  "packaging.txt",
+  "product-safety.txt",
+  "rohs.txt",
+  "weee.txt"
+ ],
+ "citations": {
+  "total": 72,
+  "valid": 72,
+  "broken": []
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "claim": "You are the manufacturer/producer of the scale, not a mere distributor, because you have it made and sell it under your own brand; the contract factory's non-EU location additionally makes you the importer.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "rohs.txt:123",
+      "quote": "‘manufacturer’ means any natural or legal person who manufactures an EEE or who has an EEE designed or manufactured and markets it under his name or trademark;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "rohs.txt:129",
+      "quote": "‘importer’ means any natural or legal person established within the Union, who places an EEE from a third country on the Union market;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "weee.txt:148",
+      "quote": "is established in a Member State and manufactures EEE under his own name or trademark, or has EEE designed or manufactured and markets it under his name or trademark within the territory of that Member State;",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F2",
+    "claim": "Selling through your own web shop into nine Member States means WEEE producer registration in each of them, not just in Hungary.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "weee.txt:295",
+      "quote": "Producers supplying EEE by means of distance communication as defined in Article 3(1)(f)(iv) shall be registered in the Member State that they sell to.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "weee.txt:298",
+      "quote": "each producer, or each authorised representative where appointed under Article 17, is registered as required and has the possibility of entering online in their national register all relevant information reflecting that producer’s activities in that Member State;",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F3",
+    "claim": "The same cross-border logic applies to batteries and packaging: distance sellers must appoint an authorised representative for EPR in each Member State where they sell.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "batteries.txt:1138",
+      "quote": "A producer as defined in Article 3, point (47)(d) shall appoint an authorised representative for extended producer responsibility in each Member State in which it sells batteries.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "packaging.txt:1332",
+      "quote": "A producer referred to in Article 3(1), point (15)(c) and (d), shall appoint, by written mandate, an authorised representative for the extended producer responsibility in each Member State where the producer makes packaging or packaged products available for the first time, other than the Member State where the producer is established.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F4",
+    "claim": "RoHS substance limits apply to the scale, and you must keep the technical documentation and EU declaration of conformity for 10 years.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "rohs.txt:170",
+      "quote": "Member States shall ensure that EEE placed on the market, including cables and spare parts for its repair, its reuse, updating of its functionalities or upgrading of its capacity, does not contain the substances listed in Annex II.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "rohs.txt:260",
+      "quote": "manufacturers keep the technical documentation and the EU declaration of conformity for 10 years after the EEE has been placed on the market;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "rohs.txt:467-472",
+      "quote": "Lead (0,1 %)",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F5",
+    "claim": "WEEE requires you to finance collection, treatment, recovery and disposal of your household WEEE, and Member States must hit a 65 % collection rate.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "weee.txt:258",
+      "quote": "Member States shall ensure that producers provide at least for the financing of the collection, treatment, recovery and environmentally sound disposal of WEEE from private households that has been deposited at collection facilities set up under Article 5(2).",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "weee.txt:204",
+      "quote": "From 2019, the minimum collection rate to be achieved annually shall be 65 % of the average weight of EEE placed on the market in the three preceding years in the Member State concerned, or alternatively 85 % of WEEE generated on the territory of that Member State.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F6",
+    "claim": "Small-equipment WEEE must reach 75 % recovery and 55 % preparation for re-use and recycling, and batteries must be removed from collected WEEE.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "weee.txt:664-668",
+      "quote": "55 % shall be prepared for re-use and recycled;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "weee.txt:726",
+      "quote": "As a minimum the following substances, mixtures and components have to be removed from any separately collected WEEE:",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F7",
+    "claim": "Your battery is a portable battery, so the battery passport, carbon footprint and recycled content rules do not apply to it.",
+    "severity": "low",
+    "evidence": [
+     {
+      "location": "batteries.txt:344",
+      "quote": "‘portable battery’ means a battery that is sealed, weighs 5 kg or less, is not designed specifically for industrial use and is neither an electric vehicle battery, an LMT battery, nor an SLI battery;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "batteries.txt:1485",
+      "quote": "From 18 February 2027 each LMT battery, each industrial battery with a capacity greater than 2 kWh and each electric vehicle battery placed on the market or put into service shall have an electronic record (‘battery passport’).",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F8",
+    "claim": "Battery labelling duties arrive in three steps: separate-collection symbol 18 August 2025, capacity label 18 August 2026, QR code 18 February 2027.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "batteries.txt:648",
+      "quote": "From 18 August 2025, all batteries shall be marked with the symbol for separate collection of batteries (‘separate collection symbol’) as shown in Part B of Annex VI.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "batteries.txt:646",
+      "quote": "From 18 August 2026 or 18 months after the date of entry into force of the implementing act referred to in paragraph 10, whichever is the latest, rechargeable portable batteries, LMT batteries and SLI batteries shall bear a label containing information on their capacity.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "batteries.txt:654",
+      "quote": "From 18 February 2027, all batteries shall be marked with a QR code as described in Part C of Annex VI.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F9",
+    "claim": "From 18 February 2027 the battery in the scale must be readily removable and replaceable by the end-user.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "batteries.txt:1723",
+      "quote": "Article 11 shall apply from 18 February 2027;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "batteries.txt:610",
+      "quote": "Any natural or legal person that places on the market products incorporating portable batteries shall ensure that those batteries are readily removable and replaceable by the end-user at any time during the lifetime of the product.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F10",
+    "claim": "You are exempt from the battery due-diligence obligations because your turnover is below EUR 40 million.",
+    "severity": "low",
+    "evidence": [
+     {
+      "location": "batteries.txt:969",
+      "quote": "This Chapter does not apply to economic operators that had a net turnover of less than EUR 40 million in the financial year preceding the last financial year, and that are not part of a group, consisting of parent and subsidiary undertakings, which, on a consolidated basis, exceeds the limit of EUR 40 million.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F11",
+    "claim": "The packaging re-use targets that start in 2030 do not apply to your cardboard boxes, but recyclability, minimisation and empty-space rules do from 1 January 2030.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "packaging.txt:1047-1055",
+      "quote": "The obligations set out in paragraphs 1, 2 and 3 do not apply to transport packaging or sales packaging:",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "packaging.txt:632",
+      "quote": "Without prejudice to paragraph 10, from 1 January 2030 or 24 months from the entry into force of the delegated acts adopted pursuant to paragraph 4 of this Article, whichever is the latest, packaging shall not be placed on the market unless it is recyclable within grades A, B or C as described in Table 3 of Annex II.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F12",
+    "claim": "The Packaging Regulation only starts to apply on 12 August 2026, while the Batteries Regulation already applies since 18 February 2024.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "packaging.txt:1830",
+      "quote": "It shall apply from 12 August 2026.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "batteries.txt:1720",
+      "quote": "It shall apply from 18 February 2024, save as set out in the second subparagraph and in other provisions of this Regulation.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F13",
+    "claim": "Penalties and the operational details of the national registers are left to Member States, so the corpus cannot tell you the Hungarian fees or fines.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "weee.txt:337",
+      "quote": "The Member States shall lay down the rules on penalties applicable to infringements of the national provisions adopted pursuant to this Directive and shall take all measures necessary to ensure that they are implemented.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "rohs.txt:375",
+      "quote": "The Member States shall lay down the rules on penalties applicable to infringements of the national provisions adopted pursuant to this Directive and shall take all measures necessary to ensure that they are implemented.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   }
+  ],
+  "total": 13,
+  "verified": 13,
+  "quotes_total": 28,
+  "quotes_verified": 28
+ },
+ "usage": {
+  "input_tokens": 306378,
+  "output_tokens": 15688,
+  "total_s": 285.64
+ }
+}

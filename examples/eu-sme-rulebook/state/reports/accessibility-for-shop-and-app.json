@@ -1,0 +1,303 @@
+{
+ "finished_at": "2026-12-11T20:01:46+01:00",
+ "task": {
+  "id": "accessibility-for-shop-and-app",
+  "title": "Accessibility duties for the web shop, app and scale",
+  "question": "Do the web shop, the companion app and the kitchen scale fall within the European Accessibility Act from 28 June 2025, and does a 14-person company qualify for the microenterprise exemption for services?",
+  "sources": [
+   "accessibility-act.txt",
+   "consumer-rights.txt",
+   "ecommerce.txt",
+   "dsa.txt",
+   "sme-definition.txt"
+  ],
+  "origin": "planner round 1",
+  "status": "queued",
+  "why": "The EAA is in force and no report mentions it; the web shop and app are the types of service it targets, and the company is above the 10-person micro threshold."
+ },
+ "sources": [
+  "accessibility-act.txt",
+  "consumer-rights.txt",
+  "dsa.txt",
+  "ecommerce.txt",
+  "sme-definition.txt"
+ ],
+ "citations": {
+  "total": 67,
+  "valid": 67,
+  "broken": []
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "claim": "The web shop is an e-commerce service within the European Accessibility Act and must meet its accessibility requirements for consumers from 28 June 2025.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "accessibility-act.txt:258",
+      "quote": "2. Without prejudice to Article 32, this Directive applies to the following services provided to consumers after 28 June 2025:",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "accessibility-act.txt:366",
+      "quote": "'e-commerce services' means services provided at a distance, through websites and mobile device-based services by electronic means and at the individual request of a consumer with a view to concluding a consumer contract;",
+      "verified": false,
+      "problem": "quote not found within 3 lines of the location"
+     }
+    ],
+    "verified": false
+   },
+   {
+    "id": "F2",
+    "claim": "The 14-person company with EUR 2.1 million turnover is not a microenterprise, so the exemption for microenterprises providing services does not apply; both the staff threshold and the financial threshold are exceeded.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "accessibility-act.txt:342",
+      "quote": "'microenterprise' means an enterprise which employs fewer than 10 persons and which has an annual turnover not exceeding EUR 2 million or an annual balance sheet total not exceeding EUR 2 million;",
+      "verified": false,
+      "problem": "quote not found within 3 lines of the location"
+     },
+     {
+      "location": "sme-definition.txt:66",
+      "quote": "3. Within the SME category, a microenterprise is defined as an enterprise which employs fewer than 10 persons and whose annual turnover and/or annual balance sheet total does not exceed EUR 2 million.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "accessibility-act.txt:405",
+      "quote": "5. Microenterprises providing services shall be exempt from complying with the accessibility requirements referred to in paragraph 3 of this Article and any obligations relating to the compliance with those requirements.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": false
+   },
+   {
+    "id": "F3",
+    "claim": "The company is a small enterprise (and thus an SME) under the SME Recommendation, which brings no exemption from the EAA.",
+    "severity": "low",
+    "evidence": [
+     {
+      "location": "sme-definition.txt:65",
+      "quote": "2. Within the SME category, a small enterprise is defined as an enterprise which employs fewer than 50 persons and whose annual turnover and/or annual balance sheet total does not exceed EUR 10 million.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "sme-definition.txt:64",
+      "quote": "1. The category of micro, small and medium-sized enterprises (SMEs) is made up of enterprises which employ fewer than 250 persons and which have an annual turnover not exceeding EUR 50 million, and/or an annual balance sheet total not exceeding EUR 43 million.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F4",
+    "claim": "The kitchen scale most likely falls outside the EAA product scope: the product list covers computer hardware, self-service terminals, terminal equipment for communications or audiovisual services, and e-readers, none of which matches a Bluetooth kitchen scale. This is an assessment; no corpus line addresses kitchen scales.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "accessibility-act.txt:235",
+      "quote": "1. This Directive applies to the following products placed on the market after 28 June 2025:",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "accessibility-act.txt:53",
+      "quote": "The determination of the products and services falling within the scope of this Directive is based on a screening exercise which was carried out during the preparation of the Impact Assessment that identified relevant products and services for persons with disabilities, and for which Member States have adopted or are likely to adopt diverging national accessibility requirements disruptive to the functioning of the internal market.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F5",
+    "claim": "The web shop and any related mobile app must be perceivable, operable, understandable and robust under Annex I, Section III.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "accessibility-act.txt:872",
+      "quote": "making websites, including the related online applications, and mobile device-based services, including mobile applications, accessible in a consistent and adequate way by making them perceivable, operable, understandable and robust;",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F6",
+    "claim": "The companion app is not a covered service in its own right; the only standalone software service listed is e-books and dedicated software, defined as software dedicated to e-book files. It is covered only insofar as it forms part of a covered service such as e-commerce.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "accessibility-act.txt:278",
+      "quote": "e-books and dedicated software; and",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "accessibility-act.txt:388",
+      "quote": "'e-book and dedicated software' means a service, consisting of the provision of digital files that convey an electronic version of a book, that can be accessed, navigated, read and used and the software including mobile device-based services including mobile applications dedicated to the accessing, navigation, reading and use of those digital files, and it excludes software covered under the definition in point (42);",
+      "verified": false,
+      "problem": "quote not found within 3 lines of the location"
+     }
+    ],
+    "verified": false
+   },
+   {
+    "id": "F7",
+    "claim": "The e-commerce accessibility obligations apply to the online sale of any product or service, so the shop is covered even if the scale itself is outside the product scope.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "accessibility-act.txt:104",
+      "quote": "The e-commerce services accessibility obligations of this Directive should apply to the online sale of any product or service and should therefore also apply to the sale of a product or service covered in its own right under this Directive.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F8",
+    "claim": "A disproportionate-burden exception exists, but lack of priority, time or knowledge is not a legitimate reason, and operators who received accessibility funding cannot use it.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "accessibility-act.txt:489",
+      "quote": "does not result in the imposition of a disproportionate burden on the economic operators concerned.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "accessibility-act.txt:150",
+      "quote": "Lack of priority, time or knowledge should not be considered to be legitimate reasons.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "accessibility-act.txt:500",
+      "quote": "6. Where economic operators receive funding from other sources than the economic operator’s own resources, whether public or private, that is provided for the purpose of improving accessibility, they shall not be entitled to rely on point (b) of paragraph 1.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F9",
+    "claim": "Any disproportionate-burden assessment must be documented and kept for five years, and service providers must renew it at least every five years.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "accessibility-act.txt:491",
+      "quote": "3. Economic operators shall document the assessment referred to in paragraph 2. Economic operators shall keep all relevant results for a period of five years to be calculated from the last making available of a product on the market or after a service was last provided, as applicable. Upon a request from the market surveillance authorities or from the authorities responsible for checking compliance of services, as applicable, the economic operators shall provide the authorities with a copy of the assessment referred to in paragraph 2.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "accessibility-act.txt:499",
+      "quote": "(c) in any event, at least every five years.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F10",
+    "claim": "As a service provider you must publish, in the general terms and conditions or an equivalent document and in an accessible written and oral format, how the service meets the accessibility requirements, and keep that information while the service operates.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "accessibility-act.txt:477",
+      "quote": "2. Service providers shall prepare the necessary information in accordance with Annex V and shall explain how the services meet the applicable accessibility requirements. The information shall be made available to the public in written and oral format, including in a manner which is accessible to persons with disabilities. Service providers shall keep that information for as long as the service is in operation.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "accessibility-act.txt:1200",
+      "quote": "The service provider shall include the information assessing how the service meets the accessibility requirements referred to in Article 4 in the general terms and conditions, or equivalent document. The information shall describe the applicable requirements and cover, as far as relevant for the assessment the design and the operation of the service. In addition to the consumer information requirements of Directive 2011/83/EU, the information shall, where applicable, contain the following elements:",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F11",
+    "claim": "Key dates: Member States apply the EAA measures from 28 June 2025; the 112 emergency obligations may be deferred to 28 June 2027; a transitional period for services using existing products ends 28 June 2030.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "accessibility-act.txt:660",
+      "quote": "2. They shall apply those measures from 28 June 2025.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "accessibility-act.txt:661",
+      "quote": "3. By way of derogation from paragraph 2 of this Article, Member States may decide to apply the measures regarding the obligations set out in Article 4(8) at the latest from 28 June 2027.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "accessibility-act.txt:667",
+      "quote": "1. Without prejudice to paragraph 2 of this Article, Member States shall provide for a transitional period ending on 28 June 2030 during which service providers may continue to provide their services using products which were lawfully used by them to provide similar services before that date.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F12",
+    "claim": "Under the DSA, some online-platform obligations do not apply to micro or small enterprises, but the notice-and-action mechanism for hosting services applies regardless of size.",
+    "severity": "low",
+    "evidence": [
+     {
+      "location": "dsa.txt:634",
+      "quote": "1. This Section, with the exception of Article 24(3) thereof, shall not apply to providers of online platforms that qualify as micro or small enterprises as defined in Recommendation 2003/361/EC.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "dsa.txt:583",
+      "quote": "1. Providers of hosting services shall put mechanisms in place to allow any individual or entity to notify them of the presence on their service of specific items of information that the individual or entity considers to be illegal content. Those mechanisms shall be easy to access and user-friendly, and shall allow for the submission of notices exclusively by electronic means.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F13",
+    "claim": "Penalties for breaching the EAA are laid down by each Member State and must be effective, proportionate and dissuasive; the corpus does not give amounts.",
+    "severity": "low",
+    "evidence": [
+     {
+      "location": "accessibility-act.txt:653",
+      "quote": "2. The penalties provided for shall be effective, proportionate and dissuasive. Those penalties shall also be accompanied by effective remedial action in case of non-compliance of the economic operator.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   }
+  ],
+  "total": 13,
+  "verified": 10,
+  "quotes_total": 26,
+  "quotes_verified": 23
+ },
+ "usage": {
+  "input_tokens": 156166,
+  "output_tokens": 13935,
+  "total_s": 225.09
+ }
+}

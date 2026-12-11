@@ -1,0 +1,139 @@
+{
+ "finished_at": "2026-12-11T20:08:49+01:00",
+ "task": {
+  "id": "size-class-and-exemptions",
+  "title": "Which size class applies, and which exemptions follow",
+  "question": "Under each size definition in the corpus (Recommendation 2003/361/EC, Accounting Directive Article 3, and the thresholds in pay transparency, whistleblowing, Data Act, packaging and batteries), how does a 14-person company with EUR 2.1 million turnover classify, and which SME or microenterprise exemptions and simplifications does that unlock or lose?",
+  "sources": [
+   "sme-definition.txt",
+   "accounting-directive.txt",
+   "pay-transparency.txt",
+   "whistleblowing.txt",
+   "data-act.txt",
+   "packaging.txt",
+   "batteries.txt",
+   "cyber-resilience-act.txt",
+   "dsa.txt"
+  ],
+  "origin": "planner round 1",
+  "status": "queued",
+  "why": "Resolves the contradiction about whether the SME thresholds are in the corpus and answers the brief's question on exemptions directly."
+ },
+ "sources": [
+  "accounting-directive.txt",
+  "batteries.txt",
+  "cyber-resilience-act.txt",
+  "data-act.txt",
+  "dsa.txt",
+  "packaging.txt",
+  "pay-transparency.txt",
+  "sme-definition.txt",
+  "whistleblowing.txt",
+  "reports/size-class-and-exemptions.md"
+ ],
+ "citations": {
+  "total": 30,
+  "valid": 30,
+  "broken": []
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "verdict": "holds",
+    "reason": "sme-definition.txt:65 (small: under 50 persons, EUR 10 m) and :66 (micro: under 10 persons, EUR 2 m) - 14 persons and EUR 2.1 m are inside the small ceilings and over the micro ones, subject to the AWU/balance-sheet caveat the report itself records in F9.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F2",
+    "verdict": "holds",
+    "reason": "Article 3(1)-(2) uses a two-of-three test; turnover (EUR 2.1 m) and employees (14) are already within the small limits (accounting-directive.txt:206-212), so a high balance-sheet total cannot push the company out of 'small'. The Article 36 regime applies only to micro-undertakings (accounting-directive.txt:953).",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F3",
+    "verdict": "holds",
+    "reason": "data-act.txt:507 exempts Chapter II data from connected products of a micro or small enterprise, unless there is a non-SME partner/linked enterprise or subcontracting. Assumes Kettle & Fern counts as the manufacturer of the scale.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F4",
+    "verdict": "holds",
+    "reason": "whistleblowing.txt:366 sets the 50-worker threshold and :370 lets Member States go lower after a risk assessment; 14 workers is below both.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F5",
+    "verdict": "holds",
+    "reason": "The lowest mandatory reporting band is 100-149 workers (pay-transparency.txt:258) and :259 leaves extension below 100 to national law; Article 10 assessments only bind employers subject to reporting (pay-transparency.txt:267). Holds as the Directive baseline, not against a national extension.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F6",
+    "verdict": "holds",
+    "reason": "The re-use target exemption requires both the 1 000 kg condition and micro-enterprise status (packaging.txt:1094-1098); the take-away re-use offer exemption (:1166) and the micro-enterprise derogation for restricted formats (:1013) also key on micro status, which does not apply.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F7",
+    "verdict": "holds",
+    "reason": "batteries.txt:969 exempts Chapter VII due diligence below EUR 40 m net turnover unless the group exceeds that on a consolidated basis; :610 keeps the removability/replaceability duty for portable batteries.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F8",
+    "verdict": "holds",
+    "reason": "cyber-resilience-act.txt:794 allows micro and small enterprises to use the simplified technical documentation format, and :1088 shields them from fines for missing the 24-hour early-warning deadline.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F9",
+    "verdict": "holds",
+    "reason": "sme-definition.txt:66 uses 'annual turnover and/or annual balance sheet total' and :94 measures headcount in AWU, so micro status depends on facts the brief does not provide - it is not mathematically excluded.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F10",
+    "verdict": "holds",
+    "reason": "sme-definition.txt:103-108 requires partner and linked enterprise data to be aggregated, so the class (and the Data Act exemption) can change with group structure.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F11",
+    "verdict": "holds",
+    "reason": "sme-definition.txt:90 and accounting-directive.txt:253 both require a change to persist for two consecutive periods before status changes.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F12",
+    "verdict": "holds",
+    "reason": "dsa.txt:634 excludes micro and small online platforms from Section 3 except Article 24(3), and :635 extends the exclusion for 12 months after loss of status.",
+    "evidence": [],
+    "verified": false
+   }
+  ],
+  "total": 12,
+  "verified": 0,
+  "quotes_total": 0,
+  "quotes_verified": 0
+ },
+ "usage": {
+  "input_tokens": 510265,
+  "output_tokens": 18028,
+  "total_s": 330.08
+ },
+ "verdict_counts": {
+  "holds": 12
+ }
+}

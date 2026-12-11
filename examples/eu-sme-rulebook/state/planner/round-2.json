@@ -1,0 +1,261 @@
+{
+ "round": 2,
+ "finished_at": "2026-12-11T21:42:01+01:00",
+ "memory_documents": 97,
+ "full_sources_in_memory": true,
+ "usage": {
+  "input_tokens": 2966974,
+  "output_tokens": 18217,
+  "total_s": 363.87
+ },
+ "citations": {
+  "total": 19,
+  "valid": 19,
+  "broken": []
+ },
+ "checked": {
+  "contradictions": {
+   "findings": [
+    {
+     "claim": "The AI report says the corpus does not contain the SME thresholds and that Kettle & Fern's size class cannot be confirmed, while the size-class report computes the class from the SME Recommendation text that is in the corpus.",
+     "evidence": [
+      {
+       "location": "reports/ai-in-an-sme.md:72",
+       "quote": "I therefore cannot confirm from the corpus whether 14 staff and EUR 2.1 million makes Kettle & Fern a microenterprise or a small enterprise; that classification should be checked against the Recommendation.",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "reports/size-class-and-exemptions.md:13",
+       "quote": "At 14 staff you fail the headcount limb, and at EUR 2.1 million you fail the turnover limb too.",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "sme-definition.txt:66",
+       "quote": "Within the SME category, a microenterprise is defined as an enterprise which employs fewer than 10 persons and whose annual turnover and/or annual balance sheet total does not exceed EUR 2 million.",
+       "verified": true,
+       "problem": null
+      }
+     ],
+     "verified": true
+    },
+    {
+     "claim": "The online-shop report treats the Data Act small-enterprise exemption as available, while its review finds that unclear because Article 7(1) also withdraws the exemption where the small enterprise is subcontracted to manufacture or design the connected product - and the scale comes from a contract factory.",
+     "evidence": [
+      {
+       "location": "reports/online-shop-data.md:112",
+       "quote": "The Data Act's product-data access obligations likely do not apply to your scale because a small enterprise designed it, unless you have a non-small partner or linked enterprise.",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "reviews/online-shop-data.md:22",
+       "quote": "The brief says a contract factory manufactures the scale, so the exemption may be lost; the finding only mentions partner/linked enterprises and the corpus cannot resolve the subcontracting question.",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "data-act.txt:507",
+       "quote": "provided that that enterprise does not have a partner enterprise or a linked enterprise within the meaning of Article 3 of the Annex to Recommendation 2003/361/EC that does not qualify as a microenterprise or a small enterprise and where the microenterprise and small enterprise is not subcontracted to manufacture or design a connected product or to provide a related service.",
+       "verified": true,
+       "problem": null
+      }
+     ],
+     "verified": true
+    },
+    {
+     "claim": "The waste report presents a WEEE authorised representative as optional ('where allowed'), while the source makes it mandatory for a distance seller that sells into a Member State where it is not established.",
+     "evidence": [
+      {
+       "location": "reports/waste-and-chemicals-epr.md:26",
+       "quote": "With nine EU countries that means nine registrations, or an authorised representative where allowed",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "weee.txt:313",
+       "quote": "Each Member State shall ensure that a producer as defined in Article 3(1)(f)(iv) and established on its territory, which sells EEE to another Member State in which it is not established, appoints an authorised representative in that Member State as the person responsible for fulfilling the obligations of that producer, pursuant to this Directive, on the territory of that Member State.",
+       "verified": true,
+       "problem": null
+      }
+     ],
+     "verified": true
+    },
+    {
+     "claim": "The accessibility report says both microenterprise tests fail, but the financial test is turnover OR balance-sheet total and the balance sheet is unknown, so only the staff test is decisive on the facts given.",
+     "evidence": [
+      {
+       "location": "reports/accessibility-for-shop-and-app.md:56",
+       "quote": "You have 14 people and EUR 2.1 million turnover, so both tests fail.",
+       "verified": false,
+       "problem": "quote not found within 3 lines of the location"
+      },
+      {
+       "location": "reviews/accessibility-for-shop-and-app.md:8",
+       "quote": "only the turnover figure (EUR 2.1m) is known, and a balance sheet under EUR 2m could satisfy the alternative financial limb; the staff test alone decides it.",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "accessibility-act.txt:342",
+       "quote": "'microenterprise' means an enterprise which employs fewer than 10 persons and which has an annual turnover not exceeding EUR 2 million or an annual balance sheet total not exceeding EUR 2 million;",
+       "verified": false,
+       "problem": "quote not found within 3 lines of the location"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "total": 4,
+   "verified": 3,
+   "quotes_total": 11,
+   "quotes_verified": 9
+  },
+  "gaps": {
+   "findings": [
+    {
+     "claim": "No report examines the Geo-blocking Regulation or the Services Directive, although both directly govern a web shop selling to consumers in nine Member States: access to the online interface may not be blocked by nationality or residence, and general conditions of access may not discriminate.",
+     "evidence": [
+      {
+       "location": "geo-blocking.txt:155",
+       "quote": "A trader shall not, through the use of technological measures or otherwise, block or limit a customer's access to the trader's online interface for reasons related to the customer's nationality, place of residence or place of establishment.",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "services-directive.txt:616",
+       "quote": "Member States shall ensure that the general conditions of access to a service, which are made available to the public at large by the provider, do not contain discriminatory provisions relating to the nationality or place of residence of the recipient, but without precluding the possibility of providing for differences in the conditions of access where those differences are directly justified by objective criteria.",
+       "verified": true,
+       "problem": null
+      }
+     ],
+     "verified": true
+    },
+    {
+     "claim": "No report covers eIDAS or the European Digital Identity Framework, although the shop authenticates users and the app may use the EU Digital Identity Wallet: qualified electronic signatures have the legal effect of a handwritten signature, and Member States must provide wallets.",
+     "evidence": [
+      {
+       "location": "eidas.txt:605",
+       "quote": "2. A qualified electronic signature shall have the equivalent legal effect of a handwritten signature.",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "eidas2.txt:322",
+       "quote": "1. For the purpose of ensuring that all natural and legal persons in the Union have secure, trusted and seamless cross-border access to public and private services, while having full control over their data, each Member State shall provide at least one European Digital Identity Wallet within 24 months of the date of entry into force of the implementing acts referred to in paragraph 23 of this Article and in Article 5c(6).",
+       "verified": true,
+       "problem": null
+      }
+     ],
+     "verified": true
+    },
+    {
+     "claim": "No report examines the Unfair Contract Terms Directive or the Price Indication Directive, although the web shop's terms and price displays are consumer contracts: non-negotiated terms causing a significant imbalance do not bind the consumer, and selling and unit prices must be shown.",
+     "evidence": [
+      {
+       "location": "unfair-contract-terms.txt:52",
+       "quote": "1. A contractual term which has not been individually negotiated shall be regarded as unfair if, contrary to the requirement of good faith, it causes a significant imbalance in the parties' rights and obligations arising under the contract, to the detriment of the consumer.",
+       "verified": true,
+       "problem": null
+      },
+      {
+       "location": "price-indication.txt:59",
+       "quote": "1. The selling price and the unit price shall be indicated for all products referred to in Article 1, the indication of the unit price being subject to the provisions of Article 5. The unit price need not be indicated if it is identical to the sales price.",
+       "verified": true,
+       "problem": null
+      }
+     ],
+     "verified": true
+    },
+    {
+     "claim": "No report covers Directive (EU) 2019/770 for the app's optional subscription, although it applies to digital services supplied for a price and requires, among other things, updates that keep the service in conformity.",
+     "evidence": [
+      {
+       "location": "digital-content.txt:313",
+       "quote": "The trader shall ensure that the consumer is informed of and supplied with updates, including security updates, that are necessary to keep the digital content or digital service in conformity, for the period of time:",
+       "verified": true,
+       "problem": null
+      }
+     ],
+     "verified": true
+    },
+    {
+     "claim": "The selling-products report left open who is the 'producer' for batteries and packaging when Kettle & Fern sells to Austrian and German retailers; the Packaging Regulation defines the producer by establishment in the Member State where the packaged product is first made available on that territory.",
+     "evidence": [
+      {
+       "location": "packaging.txt:460",
+       "quote": "the manufacturer, importer or distributor is established in a Member State and makes available for the first time from within the territory of that Member State and on that same territory transport packaging, service packaging, or primary production packaging, whether as single-use packaging or as reusable packaging; or",
+       "verified": true,
+       "problem": null
+      }
+     ],
+     "verified": true
+    }
+   ],
+   "total": 5,
+   "verified": 5,
+   "quotes_total": 8,
+   "quotes_verified": 8
+  }
+ },
+ "accepted": [
+  {
+   "id": "geo-blocking-cross-border-shop",
+   "title": "Geo-blocking, Services Directive and cross-border access for the web shop",
+   "question": "What do the Geo-blocking Regulation and the Services Directive require of our web shop when we sell to consumers in the other eight Member States (access to the online interface, prices, payment methods), and which exceptions or objective justifications are available?",
+   "sources": [
+    "geo-blocking.txt",
+    "services-directive.txt",
+    "ecommerce.txt",
+    "consumer-rights.txt"
+   ],
+   "origin": "planner round 2",
+   "status": "queued",
+   "why": "No report covers geo-blocking or the Services Directive, and the brief asks which EU rules apply to a shop selling in nine countries; discriminatory access or payment rules are a direct enforcement risk."
+  },
+  {
+   "id": "eidas-digital-identity-wallet",
+   "title": "eIDAS, e-signatures and the EU Digital Identity Wallet for the shop and app",
+   "question": "What does eIDAS, as amended by the European Digital Identity Framework, require of us when the shop accepts electronic identification and signatures or the app offers the EU Digital Identity Wallet, and what accessibility duties attach to the wallet?",
+   "sources": [
+    "eidas.txt",
+    "eidas2.txt",
+    "accessibility-act.txt",
+    "gdpr.txt",
+    "dsa.txt"
+   ],
+   "origin": "planner round 2",
+   "status": "queued",
+   "why": "No report covers eIDAS or the wallet, although the shop authenticates users and the wallet is a new, accessibility-relevant identification means for cross-border services."
+  },
+  {
+   "id": "shop-terms-pricing-subscription",
+   "title": "Web-shop terms, price display and the app subscription",
+   "question": "Which consumer-contract rules govern our web-shop terms, our price displays (including unit price and prior-price announcements) and the app's optional subscription - unfair terms, price indication, withdrawal rights and conformity for digital services?",
+   "sources": [
+    "unfair-contract-terms.txt",
+    "price-indication.txt",
+    "omnibus.txt",
+    "consumer-rights.txt",
+    "digital-content.txt"
+   ],
+   "origin": "planner round 2",
+   "status": "queued",
+   "why": "No report examines the Unfair Contract Terms Directive, the Price Indication Directive or the Digital Content Directive, all of which apply to the shop's consumer contracts and to the subscription."
+  },
+  {
+   "id": "data-act-exemption-subcontracting",
+   "title": "Does the contract factory remove the Data Act small-enterprise exemption?",
+   "question": "Where our small enterprise has a non-EU contract factory manufacture the connected scale, does that mean we are 'subcontracted to manufacture or design a connected product' under Article 7(1), so that the Chapter II data-access exemption is lost?",
+   "sources": [
+    "data-act.txt",
+    "sme-definition.txt"
+   ],
+   "origin": "planner round 2",
+   "status": "queued",
+   "why": "The online-shop report says the exemption likely applies and its review says the position is unclear because of the contract factory; the answer changes what data the scale and app must make available from 12 September 2026."
+  }
+ ],
+ "rejected": []
+}

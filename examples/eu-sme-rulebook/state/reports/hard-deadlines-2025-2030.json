@@ -1,0 +1,366 @@
+{
+ "finished_at": "2026-12-11T22:55:05+01:00",
+ "task": {
+  "id": "hard-deadlines-2025-2030",
+  "title": "hard-deadlines-2025-2030",
+  "question": "Which of our obligations start on which date between now and 2030, and which of those dates is the earliest one we could miss without noticing?",
+  "sources": [
+   "accessibility-act.txt",
+   "ai-act.txt",
+   "batteries.txt",
+   "cyber-resilience-act.txt",
+   "data-act.txt",
+   "packaging.txt",
+   "pay-transparency.txt",
+   "product-liability.txt",
+   "product-safety.txt",
+   "right-to-repair.txt",
+   "customs-code.txt",
+   "vida-directive.txt"
+  ],
+  "origin": "planner round 3",
+  "status": "queued",
+  "why": "The brief explicitly asks which duties have a deadline that could be missed. Today each report carries its own partial date table and none has been cross-checked against the others; reading the application dates from the source acts gives one verified calendar."
+ },
+ "sources": [
+  "accessibility-act.txt",
+  "ai-act.txt",
+  "batteries.txt",
+  "customs-code.txt",
+  "cyber-resilience-act.txt",
+  "data-act.txt",
+  "packaging.txt",
+  "pay-transparency.txt",
+  "product-liability.txt",
+  "product-safety.txt",
+  "right-to-repair.txt",
+  "vida-directive.txt"
+ ],
+ "citations": {
+  "total": 51,
+  "valid": 50,
+  "broken": [
+   {
+    "cite": "cyber-resilience-act.txt:2028",
+    "problem": "no such line (the document has 1570)"
+   }
+  ]
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "claim": "The Accessibility Act applies to your web shop as an e-commerce service from 28 June 2025 - the earliest date in the window that binds you, and easy to overlook.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "accessibility-act.txt:660",
+      "quote": "2. They shall apply those measures from 28 June 2025.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "accessibility-act.txt:280",
+      "quote": "(f) e-commerce services.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "accessibility-act.txt:258",
+      "quote": "Without prejudice to Article 32, this Directive applies to the following services provided to consumers after 28 June 2025:",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F2",
+    "claim": "From 18 August 2025 every battery you put on the market must carry the separate-collection symbol - a marking obligation with no form to file and nothing to trigger a reminder.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "batteries.txt:648",
+      "quote": "From 18 August 2025, all batteries shall be marked with the symbol for separate collection of batteries",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F3",
+    "claim": "From 18 February 2027 the battery in the scale must be readily removable and replaceable by the end user, and the battery must carry a QR code - a hardware design decision you must take now.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "batteries.txt:1723",
+      "quote": "(a) Article 11 shall apply from 18 February 2027;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "batteries.txt:610",
+      "quote": "shall ensure that those batteries are readily removable and replaceable by the end-user at any time during the lifetime of the product",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "batteries.txt:654",
+      "quote": "From 18 February 2027, all batteries shall be marked with a QR code as described in Part C of Annex VI.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F4",
+    "claim": "The Cyber Resilience Act applies from 11 December 2027, but its vulnerability reporting duties start much earlier, on 11 September 2026.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "cyber-resilience-act.txt:1140",
+      "quote": "2. This Regulation shall apply from 11 December 2027.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "cyber-resilience-act.txt:1141",
+      "quote": "However, Article 14 shall apply from 11 September 2026 and Chapter IV (Articles 35 to 51) shall apply from 11 June 2026.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F5",
+    "claim": "The AI Act generally applies from 2 August 2026, but its literacy duty for your staff has applied since 2 February 2025.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "ai-act.txt:2199",
+      "quote": "It shall apply from 2 August 2026.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "ai-act.txt:2202",
+      "quote": "(a) Chapters I and II shall apply from 2 February 2025;",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "ai-act.txt:596",
+      "quote": "Providers and deployers of AI systems shall take measures to ensure, to their best extent, a sufficient level of AI literacy of their staff",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F6",
+    "claim": "The new Product Liability Directive applies to products placed on the market after 9 December 2026; Member States must transpose it by the same date.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "product-liability.txt:157",
+      "quote": "1. This Directive shall apply to products placed on the market or put into service after 9 December 2026.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "product-liability.txt:424",
+      "quote": "Member States shall bring into force the laws, regulations and administrative provisions necessary to comply with this Directive by 9 December 2026.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F7",
+    "claim": "The Packaging and Packaging Waste Regulation applies from 12 August 2026, which brings your cardboard box and printed manual under producer registration and extended producer responsibility in each Member State where you sell.",
+    "severity": "high",
+    "evidence": [
+     {
+      "location": "packaging.txt:1830",
+      "quote": "It shall apply from 12 August 2026.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "packaging.txt:1332",
+      "quote": "A producer referred to in Article 3(1), point (15)(c) and (d), shall appoint, by written mandate, an authorised representative for the extended producer responsibility in each Member State where the producer makes packaging or packaged products available for the first time",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F8",
+    "claim": "The Data Act applies from 12 September 2025 and its connected-product design duty from 12 September 2026, but Chapter II likely does not bind you because you are a small enterprise.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "data-act.txt:1148",
+      "quote": "It shall apply from 12 September 2025.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "data-act.txt:1149",
+      "quote": "The obligation resulting from Article 3(1) shall apply to connected products and the services related to them placed on the market after 12 September 2026.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "data-act.txt:507",
+      "quote": "The obligations of this Chapter shall not apply to data generated through the use of connected products manufactured or designed or related services provided by a microenterprise or a small enterprise",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F9",
+    "claim": "ViDA arrives in three waves: 1 January 2027, 1 July 2028, and 1 July 2030, when e-invoicing becomes the default and cross-border B2B digital reporting starts.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "vida-directive.txt:704",
+      "quote": "They shall apply those measures from 1 January 2027.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "vida-directive.txt:706",
+      "quote": "They shall apply those measures from 1 July 2028.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "vida-directive.txt:711",
+      "quote": "They shall apply those measures from 1 July 2030.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F10",
+    "claim": "You are outside the Batteries Regulation due diligence chapter because your turnover is below EUR 40 million.",
+    "severity": "low",
+    "evidence": [
+     {
+      "location": "batteries.txt:969",
+      "quote": "This Chapter does not apply to economic operators that had a net turnover of less than EUR 40 million in the financial year preceding the last financial year",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F11",
+    "claim": "You do not get the Accessibility Act microenterprise exemption: it requires fewer than 10 employees, and you have 14.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "accessibility-act.txt:342",
+      "quote": "‘microenterprise’ means an enterprise which employs fewer than 10 persons and which has an annual turnover not exceeding EUR 2 million",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "accessibility-act.txt:405",
+      "quote": "Microenterprises providing services shall be exempt from complying with the accessibility requirements referred to in paragraph 3 of this Article",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F12",
+    "claim": "Pay transparency must be transposed by 7 June 2026; you have employer duties but no pay-gap reporting, since that starts at 100 workers.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "pay-transparency.txt:415",
+      "quote": "1. Member States shall bring into force the laws, regulations and administrative provisions necessary to comply with this Directive by 7 June 2026.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "pay-transparency.txt:258",
+      "quote": "Employers with 100 to 149 workers shall, by 7 June 2031 and every three years thereafter, provide the information set out in paragraph 1 relating to the previous calendar year.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F13",
+    "claim": "CRA fines reach 2.5 % of worldwide turnover or EUR 15 million, but as a small enterprise you are shielded from fines for missing the 24-hour early-warning deadline.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "cyber-resilience-act.txt:1072",
+      "quote": "shall be subject to administrative fines of up to EUR 15 000 000 or, if the offender is an undertaking, up to 2,5 % of the its total worldwide annual turnover for the preceding financial year, whichever is higher.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "cyber-resilience-act.txt:1088",
+      "quote": "manufacturers that qualify as microenterprises or small enterprises with regard to any failure to meet the deadline referred to in Article 14(2), point (a), or Article 14(4), point (a)",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   },
+   {
+    "id": "F14",
+    "claim": "On 1 January 2030 several packaging duties land at once: recyclability criteria, 40 % re-use for transport packaging, the 50 % empty-space cap and format restrictions.",
+    "severity": "medium",
+    "evidence": [
+     {
+      "location": "packaging.txt:1043",
+      "quote": "shall ensure that at least 40 % of such packaging in total is reusable packaging within a re-use system.",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "packaging.txt:990",
+      "quote": "economic operators who fill grouped packaging, transport packaging or e-commerce packaging shall ensure that the maximum empty space ratio, expressed as a percentage, is 50 %",
+      "verified": true,
+      "problem": null
+     },
+     {
+      "location": "packaging.txt:1011",
+      "quote": "1. From 1 January 2030, economic operators shall not place on the market packaging in the formats and for the uses listed in Annex V.",
+      "verified": true,
+      "problem": null
+     }
+    ],
+    "verified": true
+   }
+  ],
+  "total": 14,
+  "verified": 14,
+  "quotes_total": 32,
+  "quotes_verified": 32
+ },
+ "usage": {
+  "input_tokens": 669001,
+  "output_tokens": 16585,
+  "total_s": 230.5
+ }
+}

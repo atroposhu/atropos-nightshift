@@ -1,0 +1,136 @@
+{
+ "finished_at": "2026-12-11T21:45:45+01:00",
+ "task": {
+  "id": "geo-blocking-cross-border-shop",
+  "title": "Geo-blocking, Services Directive and cross-border access for the web shop",
+  "question": "What do the Geo-blocking Regulation and the Services Directive require of our web shop when we sell to consumers in the other eight Member States (access to the online interface, prices, payment methods), and which exceptions or objective justifications are available?",
+  "sources": [
+   "geo-blocking.txt",
+   "services-directive.txt",
+   "ecommerce.txt",
+   "consumer-rights.txt"
+  ],
+  "origin": "planner round 2",
+  "status": "queued",
+  "why": "No report covers geo-blocking or the Services Directive, and the brief asks which EU rules apply to a shop selling in nine countries; discriminatory access or payment rules are a direct enforcement risk."
+ },
+ "sources": [
+  "consumer-rights.txt",
+  "ecommerce.txt",
+  "geo-blocking.txt",
+  "services-directive.txt",
+  "reports/geo-blocking-cross-border-shop.md"
+ ],
+ "citations": {
+  "total": 29,
+  "valid": 29,
+  "broken": []
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "verdict": "holds",
+    "reason": "geo-blocking.txt:155 (Article 3(1)) says exactly that a trader may not block or limit a customer's access to its online interface for reasons of nationality, residence or establishment; the quoted sentence is verbatim.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F2",
+    "verdict": "holds",
+    "reason": "geo-blocking.txt:156 requires explicit consent for redirection, and geo-blocking.txt:157 keeps the originally sought version easily accessible; both quoted fragments are verbatim.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F3",
+    "verdict": "holds",
+    "reason": "geo-blocking.txt:162 is the prohibition in Article 4(1) and geo-blocking.txt:164 is point (a) on goods delivered to a Member State where the trader offers delivery. The claim is a correct reading; the collection-at-agreed-location alternative in the same point is not mentioned but is not contradicted.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F4",
+    "verdict": "holds",
+    "reason": "geo-blocking.txt:169 (Article 4(2)) permits differing general conditions, including net sale prices, if offered to a specific territory or group on a non-discriminatory basis; the quote is verbatim.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F5",
+    "verdict": "holds",
+    "reason": "geo-blocking.txt:176 (Article 5(1)) matches the claim, including the location of the payment account, the PSP's establishment and the place of issue of the instrument; the conditions in (a)-(c) are noted in the report's prose.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F6",
+    "verdict": "holds",
+    "reason": "geo-blocking.txt:183 (Article 5(2)) allows withholding delivery until payment is properly initiated where justified by objective reasons; quote verbatim.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F7",
+    "verdict": "holds",
+    "reason": "geo-blocking.txt:158 (Article 3(3)) is the legal-requirement exception, and geo-blocking.txt:159 requires a clear and specific explanation in the language of the interface originally sought; both quotes are verbatim.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F8",
+    "verdict": "holds",
+    "reason": "Recital 18 (geo-blocking.txt:53) says access non-discrimination creates no obligation to engage in transactions, and recital 28 (geo-blocking.txt:73) says there is no obligation to deliver cross-border where the trader does not otherwise offer it; both quotes verbatim.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F9",
+    "verdict": "holds",
+    "reason": "services-directive.txt:616 (Article 20(2)) is accurately paraphrased and quoted; differences directly justified by objective criteria remain possible.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F10",
+    "verdict": "holds",
+    "reason": "services-directive.txt:206 (recital 95) lists distance costs, technical characteristics, market conditions and extra risks from differing rules as objective justifications; the quoted passage is verbatim from that line.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F11",
+    "verdict": "holds",
+    "reason": "consumer-rights.txt:335 (Article 8(3)) requires the delivery-restriction and payment-method indication at the latest at the beginning of the ordering process; quote verbatim.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F12",
+    "verdict": "holds",
+    "reason": "ecommerce.txt:159 (Article 5(2)) requires prices to be clear and unambiguous and to state whether tax and delivery costs are included; the quoted substring is verbatim.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F13",
+    "verdict": "holds",
+    "reason": "services-directive.txt:730 (Article 27(1)) requires complaint contact details usable by recipients resident in another Member State; the quote is verbatim, including the source's 'addressand' typo.",
+    "evidence": [],
+    "verified": false
+   }
+  ],
+  "total": 13,
+  "verified": 0,
+  "quotes_total": 0,
+  "quotes_verified": 0
+ },
+ "usage": {
+  "input_tokens": 85805,
+  "output_tokens": 12555,
+  "total_s": 155.8
+ },
+ "verdict_counts": {
+  "holds": 13
+ }
+}

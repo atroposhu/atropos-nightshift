@@ -1,0 +1,117 @@
+{
+ "finished_at": "2026-12-11T19:33:22+01:00",
+ "task": {
+  "id": "ai-in-an-sme",
+  "title": "Using and building AI in a small company",
+  "question": "The company in the brief builds an AI recipe assistant on a third-party general-purpose model. Which\nAI Act roles can it have (provider, deployer and others), which obligations follow from each and from when,\nwhat SME-specific measures exist (sandboxes, fees, simplified documentation), and how do the GDPR, the Data\nAct, copyright rules and product liability interact with those duties?",
+  "sources": [
+   "ai-act.txt",
+   "gdpr.txt",
+   "product-liability.txt",
+   "data-act.txt",
+   "copyright-dsm.txt"
+  ],
+  "origin": "seed",
+  "status": "queued",
+  "why": ""
+ },
+ "sources": [
+  "ai-act.txt",
+  "copyright-dsm.txt",
+  "data-act.txt",
+  "gdpr.txt",
+  "product-liability.txt",
+  "reports/ai-in-an-sme.md"
+ ],
+ "citations": {
+  "total": 50,
+  "valid": 50,
+  "broken": []
+ },
+ "checked": {
+  "findings": [
+   {
+    "id": "F1",
+    "verdict": "holds",
+    "reason": "The provider definition at ai-act.txt:441 expressly covers placing an AI system on the market under one's own name, for payment or free of charge, and ai-act.txt:593 defines a downstream provider as one integrating an AI model. ai-act.txt:583 defines general-purpose AI models as models that can be integrated into downstream systems, and ai-act.txt:215 states that AI models do not constitute AI systems on their own. The conclusion that the company is not automatically the model provider follows.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F2",
+    "verdict": "holds",
+    "reason": "ai-act.txt:1290 and 1291 set the interaction notice and machine-readable marking duties; Article 50 sits in Chapter IV, and ai-act.txt:2199 sets the default application date of 2 August 2026 because Article 113 does not single out Chapter IV for an earlier date.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F3",
+    "verdict": "holds",
+    "reason": "ai-act.txt:653 makes Annex III systems high-risk alongside Article 6(1) product cases; Annex III point 4 covers employment and workers' management at ai-act.txt:2382-2386. A recipe assistant is not among the Annex III entries, which are limited to the listed areas.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F4",
+    "verdict": "holds",
+    "reason": "Each measure is in the cited line: sandbox priority (ai-act.txt:1549), free access for SMEs (ai-act.txt:1448), fee reduction (ai-act.txt:1556) and the lower fine cap (ai-act.txt:2028). The qualification is right: simplified technical documentation is tied to high-risk systems (ai-act.txt:782) and quality-management simplification to microenterprises (ai-act.txt:1568).",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F5",
+    "verdict": "holds",
+    "reason": "The controller definition (gdpr.txt:416), the narrow record-keeping derogation (gdpr.txt:898) and the application date (gdpr.txt:1794) are quoted correctly. The derogation's exceptions (risk, non-occasional processing, special categories) are stated in the finding.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F6",
+    "verdict": "holds",
+    "reason": "Scope for manufacturers of connected products (data-act.txt:293), the data-holder definition (data-act.txt:342) and the dates (data-act.txt:1148-1149) support the finding. The Chapter II micro/small-enterprise carve-out at data-act.txt:507 is conditional on partner/linked enterprises and subcontracting, and the size thresholds are not in the corpus, so 'fact-dependent' is correct.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F7",
+    "verdict": "holds",
+    "reason": "Software is included in the product definition (product-liability.txt:174), own-brand/designed-for manufacture is a manufacturer (product-liability.txt:204), the application date is 9 December 2026 (product-liability.txt:157), and contractual exclusion is barred (product-liability.txt:376).",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F8",
+    "verdict": "holds",
+    "reason": "Article 4 TDM applies only where rights are not reserved (copyright-dsm.txt:249-251), and the AI Act copyright-policy duty is at ai-act.txt:1334 (with the training-content summary at ai-act.txt:1336). The report correctly does not treat the provider's duties as clearing the company's own uses.",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F9",
+    "verdict": "holds",
+    "reason": "All five dates are supported: ai-act.txt:2202 (Chapters I and II), ai-act.txt:2204 (Chapter V among others), ai-act.txt:2199 (default date), data-act.txt:1148 and product-liability.txt:157. Nuance: the finding omits the Article 6(1) exception applying from 2 August 2027 (ai-act.txt:2206).",
+    "evidence": [],
+    "verified": false
+   },
+   {
+    "id": "F10",
+    "verdict": "holds",
+    "reason": "ai-act.txt:1027 requires an employer deployer of a high-risk AI system to inform workers' representatives and affected workers before use; employment-specific GDPR rules are enabled at gdpr.txt:1734; the record-keeping derogation is at gdpr.txt:898.",
+    "evidence": [],
+    "verified": false
+   }
+  ],
+  "total": 10,
+  "verified": 0,
+  "quotes_total": 0,
+  "quotes_verified": 0
+ },
+ "usage": {
+  "input_tokens": 301431,
+  "output_tokens": 10224,
+  "total_s": 151.98
+ },
+ "verdict_counts": {
+  "holds": 10
+ }
+}
