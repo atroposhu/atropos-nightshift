@@ -94,6 +94,11 @@ def run(engine: Engine, out: Path, contexts: dict[str, list[list[arms.Fragment]]
 
 
 def evaluate(out: Path) -> dict:
+    # The quotes are checked against the prepared corpus. Without it every quote would count as unverified, and
+    # the committed results would be overwritten with zeros, so stop with the fix instead.
+    if not (out / "placement.json").is_file() or not any((out / "corpus").glob("*.txt")):
+        raise NightshiftError(f"no prepared corpus in {out / 'corpus'}: run `nightshift bench prepare` first "
+                              "(it rebuilds the corpus deterministically from the spec, no model call)")
     meta = json.loads((out / "placement.json").read_text(encoding="utf-8"))
     corpus = load(out / "corpus", ["*.txt"])
     lines = corpus.lines()

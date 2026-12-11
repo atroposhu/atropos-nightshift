@@ -94,7 +94,8 @@ nightshift digest -c my-kb/nightshift.toml                           # in the mo
 documents in the sources folder it names. The knowledge base appears in `my-kb/knowledge/`.
 
 **The demo** (from a clone of this repository): `nightshift run -c examples/eu-sme-rulebook/nightshift.toml`,
-or just browse its result in [`examples/eu-sme-rulebook/vault/`](examples/eu-sme-rulebook/vault/index.md).
+or just browse its result in [`examples/eu-sme-rulebook/vault/`](examples/eu-sme-rulebook/vault/index.md),
+or print its morning digest without a call: `nightshift digest -c examples/eu-sme-rulebook/nightshift.toml --all`.
 
 ### Let your coding agent set it up
 

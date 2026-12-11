@@ -74,6 +74,10 @@ nightshift bench run --out examples/eu-sme-rulebook/bench/run -c examples/eu-sme
 nightshift bench score --out examples/eu-sme-rulebook/bench/run
 ```
 
+To re-score the committed answers without calling the model, run `prepare` and then `score`: `prepare`
+rebuilds the planted corpus deterministically, and `score` checks every quote against it (without it, `score`
+stops and says so).
+
 ---
 
 ## Results

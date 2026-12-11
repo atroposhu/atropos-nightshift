@@ -28,3 +28,8 @@ def test_yes_writes_a_template_and_never_overwrites(tmp_path, capsys):
     assert load(tmp_path / "nightshift.toml").topics
     assert run(tmp_path, yes=True) == 1
     assert "not overwriting" in capsys.readouterr().out
+
+
+def test_init_creates_the_sources_folder(tmp_path):
+    assert run(tmp_path, yes=True) == 0
+    assert (tmp_path / "sources").is_dir()

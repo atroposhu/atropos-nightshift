@@ -72,3 +72,17 @@ def test_arms_and_scoring(tmp_path):
     assert r["arms"]["B"]["unmatched_reports"] == 1
     assert r["arms"]["C"]["reported"] == 0
     assert r["gate"]["passed"] is True
+
+
+def test_score_refuses_without_the_prepared_corpus(tmp_path):
+    import pytest
+    from nightshift.client import NightshiftError
+    out = tmp_path / "run"
+    prepare(spec(tmp_path), corpus(tmp_path), out, 4.0)
+    (out / "answers").mkdir(exist_ok=True)
+    (out / "results.json").write_text('{"kept": true}', encoding="utf-8")
+    for f in (out / "corpus").glob("*.txt"):
+        f.unlink()
+    with pytest.raises(NightshiftError, match="bench prepare"):
+        evaluate(out)
+    assert json.loads((out / "results.json").read_text(encoding="utf-8")) == {"kept": True}

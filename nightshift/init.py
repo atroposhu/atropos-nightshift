@@ -116,8 +116,10 @@ def run(folder: Path, yes: bool = False, force: bool = False, ask: Callable[[str
     targets[1].write_text(toml, encoding="utf-8")
     cfg = targets[1]
     print(f"\nwrote {targets[0]} and {cfg}")
-    if not (folder / answers["sources"]).exists():
-        print(f"note: the sources folder {folder / answers['sources']} does not exist yet; put your documents there")
+    sources = folder / answers["sources"]
+    if not sources.exists():
+        sources.mkdir(parents=True)
+        print(f"created the sources folder {sources}: put your documents there")
     print("\nNext:")
     print(f"  nightshift estimate -c {cfg}      # token sizes, no call")
     print(f"  export SUBQ_API_KEY=...")
