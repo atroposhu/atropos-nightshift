@@ -1,6 +1,6 @@
 {
- "about": "Our team's SubQ Savant calls: the team's internal call log plus the ledgers of our contest projects (Atropos Nightshift, Docs Drift), without double counting. Both SubQ accounts together. Numbers only: no prompts, answers or paths. A few calls are missing from the ledgers, so counts are lower bounds.",
- "exported_at": "2026-12-11T23:28:20+01:00",
+ "about": "Our team's SubQ Savant calls: the team's internal call log plus the ledgers of our contest projects (Atropos Nightshift and our second contest entry), without double counting. Both SubQ accounts together. Numbers only: no prompts, answers or paths. A few calls are missing from the ledgers, so counts are lower bounds.",
+ "exported_at": "2026-12-11T23:42:32+01:00",
  "model": "subq-savant-1.4",
  "list_price_per_million_usd": {
   "input": 0.1,
@@ -8,45 +8,45 @@
   "output": 0.5
  },
  "sources": {
-  "team_log_calls": 1685,
-  "contest_ledger_calls": 180,
+  "team_log_calls": 1692,
+  "contest_ledger_calls": 202,
   "contest_ledger_files": 7
  },
  "window": {
   "from": "2026-12-07T00:00:00+01:00",
-  "to": "2026-12-11T23:28:20+01:00"
+  "to": "2026-12-11T23:42:32+01:00"
  },
  "window_totals": {
-  "calls": 1830,
-  "succeeded": 1806,
+  "calls": 1859,
+  "succeeded": 1835,
   "failed": 6,
-  "input_tokens": 997465411,
-  "cached_tokens": 11004288,
-  "output_tokens": 55050722,
-  "model_hours": 259.9,
+  "input_tokens": 1000981236,
+  "cached_tokens": 11580800,
+  "output_tokens": 55894182,
+  "model_hours": 262.3,
   "max_input_tokens": 3321792,
-  "median_input_tokens": 150159,
+  "median_input_tokens": 147469,
   "calls_over_1m": 325,
   "calls_over_3m": 13,
-  "citations_total": 99634,
-  "citations_valid": 90543,
-  "list_price_usd": 126.28
+  "citations_total": 100271,
+  "citations_valid": 91045,
+  "list_price_usd": 127.0
  },
  "totals": {
-  "calls": 1865,
-  "succeeded": 1834,
+  "calls": 1894,
+  "succeeded": 1863,
   "failed": 6,
-  "input_tokens": 1007694658,
-  "cached_tokens": 15631360,
-  "output_tokens": 55303407,
-  "model_hours": 262.0,
+  "input_tokens": 1011210483,
+  "cached_tokens": 16207872,
+  "output_tokens": 56146867,
+  "model_hours": 264.4,
   "max_input_tokens": 3321792,
-  "median_input_tokens": 150159,
+  "median_input_tokens": 147469,
   "calls_over_1m": 327,
   "calls_over_3m": 13,
-  "citations_total": 99743,
-  "citations_valid": 90652,
-  "list_price_usd": 127.01
+  "citations_total": 100380,
+  "citations_valid": 91154,
+  "list_price_usd": 127.74
  },
  "days": [
   {
@@ -163,19 +163,19 @@
   },
   {
    "day": "2026-12-11",
-   "calls": 587,
-   "succeeded": 584,
+   "calls": 616,
+   "succeeded": 613,
    "failed": 2,
-   "input_tokens": 290347191,
-   "cached_tokens": 2197504,
-   "output_tokens": 18109560,
-   "model_hours": 69.7,
+   "input_tokens": 293863016,
+   "cached_tokens": 2774016,
+   "output_tokens": 18953020,
+   "model_hours": 72.1,
    "max_input_tokens": 3033282,
-   "median_input_tokens": 124784,
+   "median_input_tokens": 121519,
    "calls_over_1m": 95,
    "calls_over_3m": 2,
-   "citations_total": 26260,
-   "citations_valid": 23936
+   "citations_total": 26897,
+   "citations_valid": 24438
   }
  ]
 }

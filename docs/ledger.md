@@ -6,7 +6,7 @@ the machine in the ledger. `nightshift ledger <ledger.jsonl>` prints the daily t
 
 ## Our team, since 2 December 2026
 
-Before Nightshift was a public tool, its parts ran inside our team for ten days, among other things for
+Before Nightshift was a public tool, its parts ran inside our team since 2 December 2026, among other things for
 code sweeps of our own repositories, reviews of our documents, research on public sources, and an unattended
 research queue that planned its own next tasks. These are the numbers of all our Savant calls since then, from
 [`data/ledger-summary.json`](../data/ledger-summary.json).
@@ -16,18 +16,19 @@ company account, used by the same team; the numbers are both together, and every
 benchmark and the demo in this repository) ran on the company account only.
 
 <!-- numbers:ledger -->
-Export time: 2026-12-11T23:28:20+01:00. The totals are both accounts together and include the contest runs
+Export time: 2026-12-11T23:42:32+01:00. The totals are both accounts together and include the contest runs
 (this benchmark and demo, and our second entry); a few calls are missing from the ledgers, so the counts are lower bounds.
 
 | | Calls | Input tokens | Output tokens | Calls over 1M | Calls over 3M | Median input | Model hours | Citations valid / total | List price |
 | :- | -: | -: | -: | -: | -: | -: | -: | -: | -: |
-| Since 2 December | 1,865 | 1,007,694,658 | 55,303,407 | 327 | 13 | 150,159 | 262.0 | 90,652 / 99,743 | USD 127.01 |
-| Since 7 December 2026 | 1,830 | 997,465,411 | 55,050,722 | 325 | 13 | 150,159 | 259.9 | 90,543 / 99,634 | USD 126.28 |
+| Since 2 December | 1,894 | 1,011,210,483 | 56,146,867 | 327 | 13 | 147,469 | 264.4 | 91,154 / 100,380 | USD 127.74 |
+| Since 7 December 2026 | 1,859 | 1,000,981,236 | 55,894,182 | 325 | 13 | 147,469 | 262.3 | 91,045 / 100,271 | USD 127.00 |
 
 "Model hours" is the summed wall-clock time of the calls; calls ran in parallel. A citation is "valid" when
 the cited document and line exist; whether the cited line supports the claim is checked separately (quotes)
 and by the sceptical review. List price: SubQ's published Savant rates, USD 0.10 per million input tokens,
-0.01 per million cached input tokens, 0.50 per million output tokens.
+0.01 per million cached input tokens, 0.50 per million output tokens. The input-token count already contains the
+cached tokens, so the price is (input minus cached) at 0.10, plus cached at 0.01, plus output at 0.50.
 
 ## Day by day
 
@@ -40,7 +41,7 @@ and by the sceptical review. List price: SubQ's published Savant rates, USD 0.10
 | 2026-12-08 | 254 | 155,415,950 | 6,927,252 | 3,321,559 | 53 | 37.2 | 16,457 / 17,584 |
 | 2026-12-09 | 410 | 188,014,868 | 12,117,977 | 2,913,594 | 49 | 64.4 | 23,824 / 26,403 |
 | 2026-12-10 | 410 | 246,487,859 | 13,121,700 | 3,210,164 | 86 | 63.3 | 21,047 / 23,494 |
-| 2026-12-11 | 587 | 290,347,191 | 18,109,560 | 3,033,282 | 95 | 69.7 | 23,936 / 26,260 |
+| 2026-12-11 | 616 | 293,863,016 | 18,953,020 | 3,033,282 | 95 | 72.1 | 24,438 / 26,897 |
 <!-- /numbers:ledger -->
 
 ## The contest runs
