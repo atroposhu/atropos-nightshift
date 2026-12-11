@@ -54,21 +54,38 @@ employment directives), about 2.7M tokens.
 
 ## Quickstart
 
+**For your own company or project:**
+
 ```bash
 pip install git+https://github.com/atroposhu/atropos-nightshift      # Python 3.12, no dependencies
+nightshift init my-kb          # five questions: who you are, what you want to know, open questions, sources, budget
+nightshift estimate -c my-kb/nightshift.toml                         # token sizes, no call
 export SUBQ_API_KEY=...                                               # from console.subq.ai
-nightshift run -c examples/eu-sme-rulebook/nightshift.toml            # run from a clone of this repo
+nightshift run -c my-kb/nightshift.toml                              # the loop; this spends API quota
+nightshift digest -c my-kb/nightshift.toml                           # in the morning: what changed
 ```
 
-In the morning: `nightshift digest -c <config>`. Before spending a call, `nightshift estimate -c <config>`
-prints the token size of every topic and of the planner memory.
+`init` writes `brief.md` and `nightshift.toml` (your goals become the first research topics); put your
+documents in the sources folder it names. The knowledge base appears in `my-kb/knowledge/`.
 
-For your own company or project: copy [`examples/eu-sme-rulebook/nightshift.toml`](examples/eu-sme-rulebook/nightshift.toml)
-and [`brief.md`](examples/eu-sme-rulebook/brief.md), point `[sources] root` at your folder, describe yourself
-in the brief, and write a few starting `[[topic]]` questions. The planner takes it from there.
+**The demo** (from a clone of this repository): `nightshift run -c examples/eu-sme-rulebook/nightshift.toml`,
+or just browse its result in [`examples/eu-sme-rulebook/vault/`](examples/eu-sme-rulebook/vault/index.md).
+
+### Let your coding agent set it up
+
+Paste this into Claude Code, Codex or any coding agent:
+
+> Read AGENTS.md in github.com/atroposhu/atropos-nightshift and set up Nightshift for my company.
+
+The agent follows the recipe in [AGENTS.md](AGENTS.md#set-up-nightshift-for-a-user): it asks you the brief
+questions, gathers your sources into one folder, runs `nightshift init` and `nightshift estimate`, shows you the
+size, and starts `nightshift run` only after you say yes, because the run spends API quota.
+
+### Commands
 
 | Command | What it does | Calls the model |
 | :- | :- | :- |
+| `nightshift init [folder]` | five questions; writes `brief.md` and `nightshift.toml` (`--yes`: template only) | no |
 | `nightshift run -c <config>` | the loop: plan, research, check, remember; then a digest | yes |
 | `nightshift digest -c <config>` | what is new, contradicted, flagged, and the next questions | no |
 | `nightshift estimate -c <config>` | token sizes of sources, topics and planner memory | no |
@@ -138,7 +155,23 @@ EU institutions are not responsible for this project. Details:
 
 ## Honest limits
 
-<!-- RESULTS:LIMITS -->
+- **A checked quote is not a checked reading.** The machine proves that a cited line exists and that the quote
+  is verbatim. Whether the line means what the report says is judged by the sceptical review, which is another
+  Savant call, not an independent model or a person. Treat every page as a well-sourced draft.
+- **The memory has a ceiling.** The planner's request is limited by Savant's 4M-token window. When the sources
+  plus the knowledge base no longer fit, the planner gets an inventory of the sources instead of their full
+  text, and its page says so. On the demo it never had to.
+- **The benchmark is synthetic.** The 30 contradictions are planted and their subjects are invented; real
+  contradictions are subtler. Each arm ran once, so the numbers carry no error bars. The design, the list and
+  its hash were committed before the first call ([docs/benchmark.md](docs/benchmark.md)).
+- **Your documents leave your machine.** Every request goes to SubQ's API; read their terms on retention
+  before you send anything confidential. The masker catches keys, tokens and structured personal data
+  (e-mail, IBAN, card and phone numbers) by pattern; it does not catch names or free-text details.
+- **Large requests take time and quota.** A 2.8M-token request takes minutes, and SubQ limits each account to
+  5M input tokens and 10 requests in flight. Nightshift queues around both limits, but a run is measured in
+  hours.
+- **Token sizes are estimates** from a bytes-per-token ratio (5.16 on the demo corpus, measured). Measure yours
+  with one small call before a long run.
 
 ## Repository map
 

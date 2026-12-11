@@ -35,6 +35,11 @@ class _NoTransport:
         raise NightshiftError("dry run: no model call is made")
 
 
+def cmd_init(a) -> int:
+    from .init import run
+    return run(Path(a.folder), yes=a.yes, force=a.force)
+
+
 def cmd_estimate(a) -> int:
     cfg = config_mod.load(a.config)
     eng = _engine(cfg, dry=True)
@@ -169,6 +174,12 @@ def cmd_bench(a) -> int:
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="nightshift", description="Atropos Nightshift: a self-feeding research loop on SubQ Savant that grows a knowledge base about your company or project.")
     sub = p.add_subparsers(dest="cmd", required=True)
+
+    s = sub.add_parser("init", help="set up brief.md and nightshift.toml from five questions (no call)")
+    s.add_argument("folder", nargs="?", default=".")
+    s.add_argument("--yes", action="store_true", help="do not ask; write a template to edit")
+    s.add_argument("--force", action="store_true", help="overwrite existing files")
+    s.set_defaults(fn=cmd_init)
 
     s = sub.add_parser("estimate", help="token sizes of the sources, the topics and the planner memory (no call)")
     s.add_argument("-c", "--config", default="nightshift.toml")

@@ -10,6 +10,30 @@ source folder and a `brief.md`. Loop: plan (the whole knowledge base and the sou
 check (a sceptical review plus machine checks of every citation and quote), remember (a Markdown knowledge base
 and a JSONL ledger). `nightshift digest` writes the morning summary. The tool only writes knowledge.
 
+## Set up Nightshift for a user
+
+Use this when a user asks you to set up Nightshift for their company or project.
+
+1. **Install.** `pip install git+https://github.com/atroposhu/atropos-nightshift` (Python 3.12+), or clone and
+   `pip install -e .`.
+2. **Interview the user for the brief**, one question at a time: who they are (company or project, one
+   sentence); what they want to know (two to six goals; each becomes a first research topic); which questions
+   are open; where their sources are; how long the run may take and how many calls it may make.
+3. **Gather the sources** into one folder: text, Markdown, code, HTML or JSON files (convert PDFs to text
+   first). Leave out anything the user does not want sent to SubQ's API; say that every request leaves the
+   machine. Never include `.env` files, keys or credential files (Nightshift skips them anyway).
+4. **Write the config.** Run `nightshift init <folder>` and type the answers, or run `nightshift init <folder>
+   --yes` and then edit `brief.md` and `nightshift.toml` with the answers. Check that `[sources] root` points
+   at the source folder.
+5. **Estimate.** Run `nightshift estimate -c <folder>/nightshift.toml` and show the user the token sizes. Each
+   research call reads its topic's sources; each planner call reads everything. If the total is above about
+   3.5M tokens, give topics `sources = [...]` lists, or split the corpus.
+6. **Ask before you run.** `nightshift run` spends the user's API quota. Show the limits (`max_calls`,
+   `stop_at`) and start it only after an explicit yes. The user sets `SUBQ_API_KEY` themselves; never ask
+   them to paste the key into the chat and never write it to a file.
+7. **Hand over.** Tell the user where the knowledge base is (`<folder>/knowledge/index.md`) and that
+   `nightshift digest -c <folder>/nightshift.toml` gives the morning summary.
+
 ## Layout
 
 | Path | What it holds |
@@ -25,7 +49,8 @@ and a JSONL ledger). `nightshift digest` writes the morning summary. The tool on
 | `nightshift/digest.py` | The morning digest: new, contradicted, flagged, next questions. |
 | `nightshift/ledger.py` | Ledger lines and the daily summary. |
 | `nightshift/bench/` | The benchmark: planting, the three arms, BM25, scoring. |
-| `nightshift/cli.py` | `nightshift run | digest | estimate | publish | verify | ledger | mask | bench`. |
+| `nightshift/init.py` | `nightshift init`: brief.md and nightshift.toml from five questions. |
+| `nightshift/cli.py` | `nightshift init | run | digest | estimate | publish | verify | ledger | mask | bench`. |
 | `examples/eu-sme-rulebook/` | The demo: corpus, config, benchmark, run state, vault. |
 | `docs/` | Architecture, benchmark (pre-registered design + results), ledger. |
 | `tests/` | Fast tests with a fake transport; no network. |
