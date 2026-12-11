@@ -279,7 +279,8 @@ EU institutions are not responsible for this project. Details:
 
 Atropos builds an AI back office for small and medium-sized companies in Europe: it reads what comes in, does
 the work, and waits for a person to approve what goes out. Nightshift is the self-feeding research loop we
-built to grow a knowledge base that knows our own company, and then made general. MIT licensed, see [LICENSE](LICENSE).
+built to grow a knowledge base that knows our own company, and then made general. MIT licensed, see [LICENSE](LICENSE); the EU legal texts in the example corpus are not covered by it, see
+[NOTICE](NOTICE).
 
 SubQ and SubQ Savant are names of Subquadratic Inc., used here only to describe what the project runs on. This
 project is not affiliated with or endorsed by Subquadratic.
