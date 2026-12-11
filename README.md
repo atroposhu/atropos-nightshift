@@ -50,7 +50,29 @@ employment directives), about 2.7M tokens.
 
 ## Why this needs long context
 
-<!-- RESULTS:BENCH -->
+**We hid 30 contradictions in 2.7M tokens of EU law and asked the same model, with the same prompt, to find them
+three ways.** Only how much it reads at once changes.
+
+![Planted contradictions found by distance between the two halves](docs/img/recall.svg)
+
+| How it reads | Calls | Found (of 30) | Other reports |
+| :- | -: | -: | -: |
+| **Everything in one request** (2.89M tokens) | 1 | **27** | 0 |
+| In 128k-token windows | 22 | 2 | 7 |
+| Search first, then read 128k (BM25 over similar passages) | 10 | 0 | 15 |
+| *Reference: search told the 30 subjects* | 1 | 24 | 0 |
+
+The two halves of each contradiction sit in different acts, about 0.1M, 1M or 2.4M tokens apart. Where they
+are 2.4M tokens apart, a model with a 1M-token window cannot see both halves in one request at all: that part
+of the test can only be solved by a context of about 3M tokens, whatever the model or the price. The list of
+planted contradictions and its hash were committed before the first call. Search works when you already know
+what to look for (the reference row); the planner's job is to find what nobody knew to look for. Design, every
+answer and the scoring: [docs/benchmark.md](docs/benchmark.md).
+
+**Why it is affordable.** Re-reading the whole knowledge base every night only makes sense at Savant's price.
+Our team's 949M input tokens from 7 to 11 December would have cost **USD 118.77 at SubQ's published list
+prices** (USD 0.10 per million input tokens, 0.01 cached, 0.50 output; the free week meant we paid nothing).
+SubQ describes Savant as working "at 20x lower cost than Sonnet" (subq.ai, 11 December 2026).
 
 ## Quickstart
 

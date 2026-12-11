@@ -78,4 +78,46 @@ nightshift bench score --out examples/eu-sme-rulebook/bench/run
 
 ## Results
 
-Not run yet.
+Run on 2026-12-11, 19:12 to 20:10 CET, company account, 34 calls, 7,474,768 input tokens
+([ledger](../examples/eu-sme-rulebook/bench/run/ledger.jsonl), answers in
+[`bench/run/answers/`](../examples/eu-sme-rulebook/bench/run/answers/), scores in
+[`results.json`](../examples/eu-sme-rulebook/bench/run/results.json)). The list's SHA-256 matches the commit made
+before the run.
+
+![Planted contradictions found by distance](img/recall.svg)
+
+| Arm | Calls | Input tokens per call | Found (of 30) | 0.1M | 1M | 2.4M | Other reports | Quotes verified |
+| :- | -: | :- | -: | -: | -: | -: | -: | -: |
+| **A** whole corpus, one request | 1 | 2,888,856 | **27** | 10 | 10 | 7 | 0 | 55 / 56 |
+| B 128k windows | 22 | 115k to 150k | 2 | 2 | 0 | 0 | 7 | 21 / 22 |
+| C retrieval, 128k | 10 | 152k to 162k | 0 | 0 | 0 | 0 | 15 | 31 / 31 |
+| O retrieval told the subjects (reference) | 1 | 114,032 | 24 | 7 | 10 | 7 | 0 | 48 / 48 |
+
+**Gate: passed.** A found 27, B found 2 and C found 0, so A is more than twice both.
+
+What the numbers say:
+
+- **One request found 27 of 30, with nothing else reported.** Its only call took 7.4 minutes (6.7 minutes to the
+  first token). All 28 of its reports were planted pairs (27 complete, 1 with one half right), and 55 of its
+  56 quotes were verbatim.
+- **Recall drops at the far end, but only there.** A found every pair 0.1M and 1M tokens apart, and 7 of 10 at
+  2.4M. The three it missed (P25, P27, P29) are all in the far bucket.
+- **Windows cannot see what is not in the window.** B found exactly the two pairs whose halves happened to
+  share a window. At 1M and 2.4M tokens apart, no window holds both halves, and no reading strategy inside a
+  window can change that. A model with a 1M-token window is in the same position for the 2.4M bucket: it
+  cannot hold both halves in one request at all.
+- **Retrieval without the answer retrieves the wrong things.** C packed the most similar cross-document
+  passages, and in EU law those are the clauses every act repeats. It reported 15 "contradictions", none of
+  them planted: mostly different periods in different acts (60 days here, three months there), which the task
+  says are not contradictions.
+- **Retrieval with the answer works, and still came second.** O, which was told the 30 subjects, found 24. That
+  is the honest limit of the claim: if you already know what to look for, search works. The planner's job is
+  to find what nobody knew to look for.
+- **The windows were a little larger than 128k.** Window sizes were estimated at 5.0 bytes per token; the
+  measured input was 115k to 150k tokens for B and 152k to 162k for C. That gave B and C slightly more context
+  than registered, not less.
+- **"Other reports" are not judged as false.** Some of B's and C's other reports point at real textual
+  inconsistencies in EU law (for example a recital that says "at least" where the article says "more than"),
+  which is a nice side result, but none was part of the test.
+
+Single run per arm, n = 30, synthetic subjects: see the limits in the README.

@@ -1,0 +1,9 @@
+arm A: 1 calls, context tokens ~2,791,719 to ~2,791,719
+call  bench-A  A-01 (~2,792,039 tokens)
+A-01 ok (2,888,856 in, 445 s)
+{
+ "jobs": 1,
+ "results": [
+  "A-01 ok (2,888,856 in, 445 s)"
+ ]
+}

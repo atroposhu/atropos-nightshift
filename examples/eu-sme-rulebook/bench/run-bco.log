@@ -1,0 +1,107 @@
+arm B: 22 calls, context tokens ~105,006 to ~127,999
+arm C: 10 calls, context tokens ~126,826 to ~127,477
+arm O: 1 calls, context tokens ~112,796 to ~112,796
+call  bench-B  B-01 (~128,318 tokens)
+call  bench-B  B-03 (~128,285 tokens)
+call  bench-B  B-02 (~128,280 tokens)
+call  bench-B  B-05 (~128,108 tokens)
+call  bench-B  B-04 (~128,201 tokens)
+call  bench-B  B-06 (~128,194 tokens)
+call  bench-B  B-07 (~128,258 tokens)
+call  bench-B  B-08 (~128,304 tokens)
+call  bench-B  B-09 (~128,243 tokens)
+B-01 ok (129,331 in, 248 s)
+B-02 ok (128,049 in, 14 s)
+call  bench-B  B-10 (~128,313 tokens)
+call  bench-B  B-11 (~128,312 tokens)
+call  bench-B  B-12 (~128,294 tokens)
+B-03 ok (135,314 in, 483 s)
+B-04 ok (132,634 in, 65 s)
+call  bench-B  B-13 (~128,266 tokens)
+B-05 ok (133,212 in, 546 s)
+B-06 ok (126,957 in, 201 s)
+B-07 ok (133,880 in, 377 s)
+B-08 ok (124,397 in, 305 s)
+call  bench-B  B-14 (~128,186 tokens)
+call  bench-B  B-15 (~128,313 tokens)
+call  bench-B  B-16 (~128,262 tokens)
+call  bench-B  B-17 (~128,214 tokens)
+call  bench-B  B-18 (~128,310 tokens)
+call  bench-B  B-19 (~128,269 tokens)
+call  bench-B  B-20 (~128,299 tokens)
+B-09 ok (122,449 in, 890 s)
+B-10 ok (126,825 in, 339 s)
+call  bench-B  B-21 (~128,301 tokens)
+call  bench-B  B-22 (~105,325 tokens)
+call  bench-C  C-01 (~127,460 tokens)
+call  bench-C  C-02 (~127,358 tokens)
+call  bench-C  C-03 (~127,415 tokens)
+B-11 ok (127,353 in, 1129 s)
+B-12 ok (131,296 in, 277 s)
+B-13 ok (130,173 in, 227 s)
+B-14 ok (128,170 in, 511 s)
+B-15 ok (128,767 in, 215 s)
+B-16 ok (137,977 in, 677 s)
+B-17 ok (129,660 in, 205 s)
+B-18 ok (149,934 in, 290 s)
+B-19 ok (143,988 in, 415 s)
+call  bench-C  C-04 (~127,225 tokens)
+B-20 ok (133,676 in, 475 s)
+call  bench-C  C-05 (~127,677 tokens)
+B-21 ok (148,544 in, 516 s)
+B-22 ok (114,895 in, 393 s)
+call  bench-C  C-06 (~127,796 tokens)
+call  bench-C  C-07 (~127,207 tokens)
+C-01 ok (152,341 in, 558 s)
+call  bench-C  C-08 (~127,146 tokens)
+call  bench-C  C-09 (~127,332 tokens)
+C-02 ok (157,489 in, 864 s)
+C-03 ok (158,439 in, 324 s)
+C-04 ok (158,850 in, 547 s)
+call  bench-C  C-10 (~127,573 tokens)
+call  bench-O  O-01 (~113,115 tokens)
+C-05 ok (162,235 in, 1099 s)
+C-06 ok (160,080 in, 1159 s)
+C-07 ok (158,874 in, 544 s)
+C-08 ok (154,499 in, 999 s)
+C-09 ok (152,763 in, 789 s)
+C-10 ok (158,829 in, 1221 s)
+O-01 ok (114,032 in, 62 s)
+{
+ "jobs": 33,
+ "results": [
+  "B-01 ok (129,331 in, 248 s)",
+  "B-02 ok (128,049 in, 14 s)",
+  "B-03 ok (135,314 in, 483 s)",
+  "B-04 ok (132,634 in, 65 s)",
+  "B-05 ok (133,212 in, 546 s)",
+  "B-06 ok (126,957 in, 201 s)",
+  "B-07 ok (133,880 in, 377 s)",
+  "B-08 ok (124,397 in, 305 s)",
+  "B-09 ok (122,449 in, 890 s)",
+  "B-10 ok (126,825 in, 339 s)",
+  "B-11 ok (127,353 in, 1129 s)",
+  "B-12 ok (131,296 in, 277 s)",
+  "B-13 ok (130,173 in, 227 s)",
+  "B-14 ok (128,170 in, 511 s)",
+  "B-15 ok (128,767 in, 215 s)",
+  "B-16 ok (137,977 in, 677 s)",
+  "B-17 ok (129,660 in, 205 s)",
+  "B-18 ok (149,934 in, 290 s)",
+  "B-19 ok (143,988 in, 415 s)",
+  "B-20 ok (133,676 in, 475 s)",
+  "B-21 ok (148,544 in, 516 s)",
+  "B-22 ok (114,895 in, 393 s)",
+  "C-01 ok (152,341 in, 558 s)",
+  "C-02 ok (157,489 in, 864 s)",
+  "C-03 ok (158,439 in, 324 s)",
+  "C-04 ok (158,850 in, 547 s)",
+  "C-05 ok (162,235 in, 1099 s)",
+  "C-06 ok (160,080 in, 1159 s)",
+  "C-07 ok (158,874 in, 544 s)",
+  "C-08 ok (154,499 in, 999 s)",
+  "C-09 ok (152,763 in, 789 s)",
+  "C-10 ok (158,829 in, 1221 s)",
+  "O-01 ok (114,032 in, 62 s)"
+ ]
+}
