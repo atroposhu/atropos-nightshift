@@ -12,7 +12,7 @@ from pathlib import Path
 
 from . import ledger
 from .config import Config
-from .publish import _cell, _link, page_link
+from .publish import _cell, _link, display_title, page_link
 from .vault import VaultWriter, front_matter
 
 
@@ -40,16 +40,16 @@ def collect(cfg: Config, since: dt.datetime | None) -> dict:
         checked = meta.get("checked") or {"findings": []}
         verdicts = {str(v.get("id")): v for v in (_load(state / "reviews" / f"{tid}.json").get("checked") or {}).get("findings", [])}
         top = [f for f in checked["findings"] if f.get("verified")][:3]
-        new.append({"id": tid, "title": t["title"], "verified": checked.get("verified", 0),
+        new.append({"id": tid, "title": display_title(t), "verified": checked.get("verified", 0),
                     "total": checked.get("total", 0), "top": [f.get("claim", "") for f in top]})
         for f in checked["findings"]:
             v = verdicts.get(str(f.get("id")))
             problems = sorted({e["problem"] for e in f.get("evidence", []) if e.get("problem")})
             if not f.get("verified"):
-                flagged.append({"page": tid, "title": t["title"], "id": f.get("id"), "claim": f.get("claim", ""),
+                flagged.append({"page": tid, "title": display_title(t), "id": f.get("id"), "claim": f.get("claim", ""),
                                 "why": "quote not verified: " + ("; ".join(problems) or "no evidence")})
             if v and v.get("verdict") in ("wrong", "unclear"):
-                flagged.append({"page": tid, "title": t["title"], "id": f.get("id"), "claim": f.get("claim", ""),
+                flagged.append({"page": tid, "title": display_title(t), "id": f.get("id"), "claim": f.get("claim", ""),
                                 "why": f"review: {v['verdict']}, {v.get('reason', '')}"})
     contradictions, rounds = [], []
     for pj in sorted((state / "planner").glob("round-*.json"), key=lambda p: int(p.stem.split("-")[1])):
@@ -94,7 +94,7 @@ def render(cfg: Config, d: dict, since: dt.datetime | None, now: dt.datetime) ->
         lines.append("- nothing flagged")
     lines += ["", "## Next questions", ""]
     for t in d["next"]:
-        lines.append(f"- **{_cell(t['title'])}**: {_cell(t['question'])}" + (f" *Why: {_cell(t['why'])}*" if t.get("why") else ""))
+        lines.append(f"- **{_cell(display_title(t))}**: {_cell(t['question'])}" + (f" *Why: {_cell(t['why'])}*" if t.get("why") else ""))
     if not d["next"]:
         lines.append("- none queued; the next planner round will propose them")
     return "\n".join(lines) + "\n"

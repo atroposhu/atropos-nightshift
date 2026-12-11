@@ -11,7 +11,7 @@ sources:
   - unfair-commercial-practices.txt
 ---
 
-# ucpd-web-shop
+# Which of our web-shop practices are unfair or prohibited outright under the Unfair...
 
 > [!NOTE]
 > **Machine-written.**

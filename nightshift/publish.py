@@ -15,6 +15,33 @@ NOTICE = ("> [!NOTE]\n> **Machine-written.**\n> Written by SubQ Savant inside an
           "was checked by a machine against the sources; the reading of the law was not. {disclaimer}\n")
 
 
+def title_from_question(question: str, limit: int = 90) -> str:
+    """A short title from a research question: its first sentence without asides, shortened if long."""
+    q = " ".join(str(question).split())
+    m = re.search(r"[?.!]", q)
+    sentence, end = (q[:m.start()], q[m.start()]) if m else (q, "")
+    sentence = re.sub(r" - [^-]*? - ", " ", sentence)          # drop a dash aside
+    sentence = sentence.split(" - ")[0]                        # and an unclosed one
+    lead = re.match(r"(?:As|When|If|For|Given|Since)\b[^,]{0,120}, (.+)", sentence)
+    if lead:
+        sentence = lead.group(1)[0].upper() + lead.group(1)[1:]
+    if len(sentence) > limit and ", and " in sentence:
+        sentence = sentence[:sentence.index(", and ")]
+    if len(sentence) > limit and "," in sentence and sentence.index(",") >= 25:
+        sentence = sentence[:sentence.index(",")]
+    if len(sentence) > limit:
+        return sentence[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "..."
+    return sentence + ("?" if end == "?" else "")
+
+
+def display_title(task: dict) -> str:
+    """The task's title, unless it is missing or just repeats the id; then one made from the question."""
+    title = str(task.get("title") or "").strip()
+    if title and title != task.get("id") and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", title):
+        return title
+    return title_from_question(task.get("question", "")) or str(task.get("id", ""))
+
+
 def _json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
@@ -55,7 +82,8 @@ def _findings_table(checked: dict | None, corpus_rel: str, verdicts: dict[str, s
         return ["The answer had no machine-readable findings block, so its findings could not be checked.", ""]
     head = "| # | Finding | Evidence | Quote check |" + (" Review |" if verdicts is not None else "")
     rows = [head, "| :- | :- | :- | :- |" + (" :- |" if verdicts is not None else "")]
-    for f in checked["findings"]:
+    for n, f in enumerate(checked["findings"], 1):
+        f = {**f, "id": f.get("id") or n}
         ev = "<br>".join(_link(e.get("location", ""), corpus_rel, from_dir) for e in f["evidence"]) or "none"
         ok = "verified" if f["verified"] else "; ".join(sorted({e["problem"] for e in f["evidence"] if e["problem"]})) or "no evidence"
         row = f"| {_cell(f.get('id'))} | {_cell(f.get('claim'))} | {ev} | {ok} |"
@@ -85,7 +113,7 @@ def build(cfg: Config, title_prefix: str = "") -> VaultWriter:
             verdicts[str(v.get("id"))] = str(v.get("verdict", "?"))
         page = [front_matter({"type": "research", "origin": t["origin"], "model": cfg.model,
                               "sources": meta.get("sources", [])[:20]}),
-                f"# {t['title']}", "", notice, f"**Question.** {t['question']}", ""]
+                f"# {display_title(t)}", "", notice, f"**Question.** {t['question']}", ""]
         if t.get("why"):
             page += [f"**Why the planner asked.** {t['why']}", ""]
         m = re.fullmatch(r"planner round (\d+)", t.get("origin", ""))
@@ -109,7 +137,7 @@ def build(cfg: Config, title_prefix: str = "") -> VaultWriter:
         writer.write(f"research/{t['id']}.md", "\n".join(page))
         checked = meta.get("checked") or {}
         counts = review_meta.get("verdict_counts") or {}
-        index_rows.append(f"| {page_link(_cell(t['title']), f'research/{t['id']}.md')} | {_cell(t['origin'])} | "
+        index_rows.append(f"| {page_link(_cell(display_title(t)), f'research/{t['id']}.md')} | {_cell(t['origin'])} | "
                           f"{checked.get('verified', 0)} / {checked.get('total', 0)} | "
                           f"{counts.get('holds', 0)} / {counts.get('wrong', 0)} / {counts.get('unclear', 0)} |")
     plan_rows = []
@@ -127,8 +155,13 @@ def build(cfg: Config, title_prefix: str = "") -> VaultWriter:
             page += [f"## {label}", ""] + _findings_table((meta.get("checked") or {}).get(key), corpus_rel_from_page,
                                                           from_dir="planner")
         page += ["## Tasks it queued", ""]
-        page += [f"- {page_link(_cell(t['title']), f'research/{t['id']}.md', 'planner')}: {_cell(t['why'])}"
-                 for t in meta.get("accepted", [])] or ["- none"]
+        queued_lines = []
+        for t in meta.get("accepted", []):
+            if (state / "reports" / f"{t['id']}.md").exists():
+                queued_lines.append(f"- {page_link(_cell(display_title(t)), f'research/{t['id']}.md', 'planner')}: {_cell(t['why'])}")
+            else:
+                queued_lines.append(f"- {_cell(display_title(t))} (queued for the next run): {_cell(t['why'])}")
+        page += queued_lines or ["- none"]
         writer.write(f"planner/round-{n}.md", "\n".join(page))
         plan_rows.append(f"- {page_link(f'Round {n}', f'planner/round-{n}.md')}: {len(meta.get('accepted', []))} new tasks, "
                          f"{meta.get('usage', {}).get('input_tokens', 0):,} input tokens")

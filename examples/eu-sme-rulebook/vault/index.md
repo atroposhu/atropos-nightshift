@@ -33,10 +33,10 @@ Run size: 40 model calls, 20,879,207 input tokens, 645,589 output tokens, larges
 | [eIDAS, e-signatures and the EU Digital Identity Wallet for the shop and app](research/eidas-digital-identity-wallet.md) | planner round 2 | 13 / 13 | 13 / 0 / 0 |
 | [Web-shop terms, price display and the app subscription](research/shop-terms-pricing-subscription.md) | planner round 2 | 13 / 14 | 14 / 0 / 0 |
 | [Does the contract factory remove the Data Act small-enterprise exemption?](research/data-act-exemption-subcontracting.md) | planner round 2 | 13 / 13 | 13 / 0 / 0 |
-| [hard-deadlines-2025-2030](research/hard-deadlines-2025-2030.md) | planner round 3 | 14 / 14 | 13 / 1 / 0 |
-| [ucpd-web-shop](research/ucpd-web-shop.md) | planner round 3 | 12 / 13 | 13 / 0 / 0 |
-| [payments-in-the-shop](research/payments-in-the-shop.md) | planner round 3 | 13 / 15 | 15 / 0 / 0 |
-| [app-store-terms](research/app-store-terms.md) | planner round 3 | 14 / 14 | 14 / 0 / 0 |
+| [Which of our obligations start on which date between now and 2030?](research/hard-deadlines-2025-2030.md) | planner round 3 | 14 / 14 | 13 / 1 / 0 |
+| [Which of our web-shop practices are unfair or prohibited outright under the Unfair...](research/ucpd-web-shop.md) | planner round 3 | 12 / 13 | 13 / 0 / 0 |
+| [Which payment methods must our web shop accept and how and who bears the loss if a...](research/payments-in-the-shop.md) | planner round 3 | 13 / 15 | 15 / 0 / 0 |
+| [What transparency, notice, ranking and complaint rights do we have against the store...](research/app-store-terms.md) | planner round 3 | 14 / 14 | 14 / 0 / 0 |
 
 ## Planner rounds
 

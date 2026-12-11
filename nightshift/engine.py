@@ -26,6 +26,7 @@ from .config import Config
 from .corpus import Corpus, Document, estimate_tokens, load
 from .masking import Masker
 from .vault import clean
+from .publish import title_from_question
 
 MAX_SOURCES_PER_TASK = 12
 
@@ -323,7 +324,8 @@ class Engine:
                 if len(accepted) >= self.cfg.tasks_per_round:
                     rejected.append({"id": tid, "reason": "over tasks_per_round"})
                     continue
-                t = Task(tid, str(p.get("title") or tid)[:120], question, sources, origin=f"planner round {round_no}",
+                title = str(p.get("title") or "").strip()
+                t = Task(tid, (title if title and title != tid else title_from_question(question))[:120], question, sources, origin=f"planner round {round_no}",
                          why=str(p.get("why") or "")[:400])
                 tasks.append(t)
                 known.add(tid)

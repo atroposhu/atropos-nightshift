@@ -10,7 +10,7 @@ sources:
   - platform-to-business.txt
 ---
 
-# app-store-terms
+# What transparency, notice, ranking and complaint rights do we have against the store...
 
 > [!NOTE]
 > **Machine-written.**

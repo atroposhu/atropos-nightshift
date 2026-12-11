@@ -17,7 +17,7 @@ sources:
   - vida-directive.txt
 ---
 
-# hard-deadlines-2025-2030
+# Which of our obligations start on which date between now and 2030?
 
 > [!NOTE]
 > **Machine-written.**

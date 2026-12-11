@@ -10,7 +10,7 @@ sources:
   - payment-services.txt
 ---
 
-# payments-in-the-shop
+# Which payment methods must our web shop accept and how and who bears the loss if a...
 
 > [!NOTE]
 > **Machine-written.**
