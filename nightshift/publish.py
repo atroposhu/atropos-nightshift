@@ -1,4 +1,4 @@
-"""Build the browsable knowledge base (an Obsidian vault) from the run state."""
+"""Build the browsable knowledge base (plain Markdown, Obsidian-compatible) from the run state."""
 
 from __future__ import annotations
 
@@ -60,7 +60,7 @@ def _cell(s) -> str:
 
 
 def page_link(text: str, target: str, from_dir: str = "") -> str:
-    """A standard Markdown link between vault pages (works on GitHub, in Obsidian and in any reader)."""
+    """A standard Markdown link between knowledge-base pages (works on GitHub, in Obsidian and in any reader)."""
     rel = os.path.relpath(target, from_dir or ".")
     return f"[{text}]({rel.replace(' ', '%20')})"
 

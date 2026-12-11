@@ -94,7 +94,7 @@ def cmd_publish(a) -> int:
     from .publish import build
     cfg = config_mod.load(a.config)
     w = build(cfg)
-    print(f"vault: {len(w.written)} pages written, {len(w.unchanged)} unchanged ({cfg.vault_dir})")
+    print(f"knowledge base: {len(w.written)} pages written, {len(w.unchanged)} unchanged ({cfg.vault_dir})")
     return 0
 
 
@@ -196,7 +196,7 @@ def main(argv=None) -> int:
     s.add_argument("--all", action="store_true", help="everything since the start of the run")
     s.set_defaults(fn=cmd_digest)
 
-    s = sub.add_parser("publish", help="rebuild the Obsidian vault from the run state (no call)")
+    s = sub.add_parser("publish", help="rebuild the knowledge base (Markdown) from the run state (no call)")
     s.add_argument("-c", "--config", default="nightshift.toml")
     s.set_defaults(fn=cmd_publish)
 

@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/img/atropos-logo-feher.svg">
-    <img src="docs/img/atropos-logo-fekete.svg" alt="Atropos" width="220">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/atropos-logo-white.svg">
+    <img src="docs/img/atropos-logo-black.svg" alt="Atropos" width="220">
   </picture>
 </p>
 
@@ -16,7 +16,7 @@ citations, and decides by itself what to research next.</b></p>
   <a href="#why-this-needs-long-context">Why long context</a> ·
   <a href="#how-it-uses-subq-savant">How it uses SubQ Savant</a> ·
   <a href="#the-numbers">Numbers</a> ·
-  <a href="examples/eu-sme-rulebook/vault/index.md">The demo knowledge base</a> ·
+  <a href="examples/eu-sme-rulebook/knowledge/index.md">The demo knowledge base</a> ·
   <a href="AGENTS.md">AGENTS.md</a>
 </p>
 
@@ -94,7 +94,7 @@ nightshift digest -c my-kb/nightshift.toml                           # in the mo
 documents in the sources folder it names. The knowledge base appears in `my-kb/knowledge/`.
 
 **The demo** (from a clone of this repository): `nightshift run -c examples/eu-sme-rulebook/nightshift.toml`,
-or just browse its result in [`examples/eu-sme-rulebook/vault/`](examples/eu-sme-rulebook/vault/index.md),
+or just browse its result in [`examples/eu-sme-rulebook/knowledge/`](examples/eu-sme-rulebook/knowledge/index.md),
 or print its morning digest without a call: `nightshift digest -c examples/eu-sme-rulebook/nightshift.toml --all`.
 
 ### Let your coding agent set it up
@@ -191,8 +191,8 @@ company account, used by the same team; the numbers above are both together. Eve
 > the texts published in the Official Journal of the EU are authentic. Read the cited provision before you rely
 > on anything, and ask a lawyer where it matters.
 
-Start here: [the knowledge base](examples/eu-sme-rulebook/vault/index.md), the
-[brief](examples/eu-sme-rulebook/brief.md) it was written for, and [the morning digest](examples/eu-sme-rulebook/vault/digest/).
+Start here: [the knowledge base](examples/eu-sme-rulebook/knowledge/index.md), the
+[brief](examples/eu-sme-rulebook/brief.md) it was written for, and [the morning digest](examples/eu-sme-rulebook/knowledge/digest/2026-12-11-2317.md).
 
 The run, on 11 December 2026 from 19:18 to 23:17 CET ([ledger](examples/eu-sme-rulebook/state/ledger.jsonl)):
 
@@ -215,7 +215,7 @@ sales per Member State (Article 34(1)(b)), while Directive (EU) 2017/2455 delete
 point (4)) and puts one EU-wide EUR 10,000 threshold in its place (new Article 59c(1)(c)); VAT in the Digital
 Age, Directive (EU) 2025/516, amends Article 59c again from 1 January 2027 (Article 2, point (4), and
 Article 6(2)). Neither text alone gives the current rule. We checked both quotes and every article number
-against the texts by hand ([round 1](examples/eu-sme-rulebook/vault/planner/round-1.md)).
+against the texts by hand ([round 1](examples/eu-sme-rulebook/knowledge/planner/round-1.md)).
 
 **And one thing it corrected by itself.** A first-round report said the Data Act's small-enterprise exemption
 probably covers the company's connected scale; its sceptical review marked that unclear, because Article 7(1)
@@ -223,7 +223,7 @@ withdraws the exemption from an enterprise that is "subcontracted to manufacture
 company uses a contract factory. The next planner round turned the doubt into a research task of its own. That
 task read the article together with Recital 41 and concluded that the proviso is about a small company that
 *is* a subcontractor, not one that *hires* one, so the exemption stands
-([the resulting page](examples/eu-sme-rulebook/vault/research/data-act-exemption-subcontracting.md)). Nobody
+([the resulting page](examples/eu-sme-rulebook/knowledge/research/data-act-exemption-subcontracting.md)). Nobody
 asked for that task: the loop found its own open question and closed it.
 
 **Sources and reuse.** The acts are fetched in English from the Publications Office of the European Union
@@ -274,8 +274,8 @@ EU institutions are not responsible for this project. Details:
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/img/atropos-logo-feher.svg">
-    <img src="docs/img/atropos-logo-fekete.svg" alt="Atropos" width="140">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/atropos-logo-white.svg">
+    <img src="docs/img/atropos-logo-black.svg" alt="Atropos" width="140">
   </picture>
 </p>
 

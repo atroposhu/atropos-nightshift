@@ -40,7 +40,7 @@ class Config:
     sources_root: Path = Path("corpus")
     include: list[str] = field(default_factory=list)
     state_dir: Path = Path("state")
-    vault_dir: Path = Path("vault")
+    vault_dir: Path = Path("knowledge")
     topics: list[Topic] = field(default_factory=list)
 
     @property
@@ -96,6 +96,6 @@ def load(path: Path) -> Config:
         sources_root=(base / sources.get("root", "corpus")).resolve(),
         include=list(sources.get("include", [])),
         state_dir=(base / output.get("state", "state")).resolve(),
-        vault_dir=(base / output.get("vault", "vault")).resolve(),
+        vault_dir=(base / output.get("vault", "knowledge")).resolve(),
         topics=topics,
     )

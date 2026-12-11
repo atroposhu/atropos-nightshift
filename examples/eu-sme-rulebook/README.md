@@ -1,7 +1,7 @@
 # Demo: the EU SME rulebook
 
 > **Not legal advice.** This folder is a research aid built by a language model from the official texts. Only
-> the texts published in the Official Journal of the European Union are authentic. Do not rely on the vault
+> the texts published in the Official Journal of the European Union are authentic. Do not rely on the knowledge base
 > without reading the cited provisions yourself and, where it matters, a lawyer.
 
 ## The corpus
@@ -38,5 +38,5 @@ nightshift estimate -c examples/eu-sme-rulebook/nightshift.toml   # sizes, no ca
 nightshift run      -c examples/eu-sme-rulebook/nightshift.toml   # needs SUBQ_API_KEY
 ```
 
-The result is in [`vault/`](vault/) (open it as an Obsidian vault, or browse the Markdown on GitHub) and the raw
+The result is in [`knowledge/`](knowledge/index.md) (browse the Markdown on GitHub, or open the folder in Obsidian) and the raw
 run in [`state/`](state/). The benchmark lives in [`bench/`](bench/); see [docs/benchmark.md](../../docs/benchmark.md).

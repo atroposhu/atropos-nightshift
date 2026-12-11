@@ -30,7 +30,7 @@ include = ["*.txt"]
 
 [output]
 state = "state"
-vault = "vault"
+vault = "knowledge"
 
 [[topic]]
 id = "online-shop-data"

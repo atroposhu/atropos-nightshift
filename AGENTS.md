@@ -51,7 +51,7 @@ Use this when a user asks you to set up Nightshift for their company or project.
 | `nightshift/bench/` | The benchmark: planting, the three arms, BM25, scoring. |
 | `nightshift/init.py` | `nightshift init`: brief.md and nightshift.toml from five questions. |
 | `nightshift/cli.py` | `nightshift init | run | digest | estimate | publish | verify | ledger | mask | bench`. |
-| `examples/eu-sme-rulebook/` | The demo: corpus, config, benchmark, run state, vault. |
+| `examples/eu-sme-rulebook/` | The demo: corpus, config, benchmark, run state, knowledge base. |
 | `docs/` | Architecture, benchmark (pre-registered design + results), ledger. |
 | `tests/` | Fast tests with a fake transport; no network. |
 
@@ -61,7 +61,7 @@ Use this when a user asks you to set up Nightshift for their company or project.
 python -m venv .venv && .venv/bin/pip install -e '.[test]'
 .venv/bin/python -m pytest -q                         # whole suite, under a second, no network
 .venv/bin/nightshift estimate -c examples/eu-sme-rulebook/nightshift.toml   # sizes, no call
-.venv/bin/nightshift publish  -c examples/eu-sme-rulebook/nightshift.toml   # rebuild the vault, no call
+.venv/bin/nightshift publish  -c examples/eu-sme-rulebook/nightshift.toml   # rebuild the knowledge base, no call
 SUBQ_API_KEY=... .venv/bin/nightshift run -c examples/eu-sme-rulebook/nightshift.toml   # real calls
 ```
 
@@ -72,7 +72,7 @@ SUBQ_API_KEY=... .venv/bin/nightshift run -c examples/eu-sme-rulebook/nightshift
   build something new). Never bypass the masker for content that leaves the machine.
 - The key comes only from the `SUBQ_API_KEY` environment variable. Never log, print, store or commit it.
 - Ledger lines hold numbers and labels only: no prompt, answer or absolute path.
-- The vault writer must not delete folders or rewrite unchanged pages. Use standard Markdown links, not wiki links.
+- The knowledge-base writer must not delete folders or rewrite unchanged pages. Use standard Markdown links, not wiki links.
 - Nightshift writes knowledge only: no command may send, file or act on anything outside its own folders.
 - Do not edit `examples/eu-sme-rulebook/bench/planted.json` or `FINGERPRINT`: they are the pre-registered
   benchmark. Results go below the line in `docs/benchmark.md`.

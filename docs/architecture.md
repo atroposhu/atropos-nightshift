@@ -15,7 +15,7 @@ calls and the work stays about the reader.
 3. **Sceptical review.** A second call gets the same sources plus the report as a document and judges every
    finding: `holds`, `wrong` or `unclear`, quoting the deciding line.
 4. **Machine checks.** For every answer: does each `path:line` exist, and is each quote verbatim within three
-   lines of where it is cited. Results go into the state, the ledger and the vault page.
+   lines of where it is cited. Results go into the state, the ledger and the knowledge-base page.
 5. **Planner.** One request holds the complete source corpus and every report and review so far, in a fixed
    order. The planner looks for contradictions and gaps in the run's own work and proposes the next tasks.
    Proposals are validated (unique id, a real question, real source paths) before they are queued.
@@ -50,7 +50,7 @@ state/
   planner/round-N.md|.json
   ledger.jsonl            one line per call
   digest.json             when the last digest was written
-vault/                    the knowledge base built from state/
+knowledge/                the knowledge base built from state/
   index.md, brief.md
   research/<id>.md        report, findings with checked quotes, flags, the sceptical review
   planner/round-N.md      contradictions, gaps, queued tasks
@@ -60,7 +60,7 @@ vault/                    the knowledge base built from state/
 The knowledge base uses standard Markdown links only, so it reads the same on GitHub, in Obsidian or in any
 editor. Evidence links point into the source files with GitHub line anchors (`corpus/gdpr.txt#L120`).
 
-Every step is a file, so a run can be stopped and resumed, and every claim in the vault can be traced to
+Every step is a file, so a run can be stopped and resumed, and every claim in the knowledge base can be traced to
 the call that made it.
 
 ## Reusing the parts
