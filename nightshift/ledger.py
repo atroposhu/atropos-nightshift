@@ -43,6 +43,7 @@ def _num(e: dict, key: str) -> float:
 
 
 def totals(entries: list[dict]) -> dict:
+    entries = [e for e in entries if e.get("sent") is not False]  # never sent: not a call
     ok = [e for e in entries if not e.get("error") and _num(e, "output_tokens") > 0]
     inputs = sorted(int(_num(e, "input_tokens")) for e in ok)
     cites = [e.get("citations") or {} for e in entries]
@@ -66,6 +67,8 @@ def totals(entries: list[dict]) -> dict:
 def daily(entries: list[dict]) -> list[dict]:
     days: dict[str, list[dict]] = defaultdict(list)
     for e in entries:
+        if e.get("sent") is False:
+            continue
         days[str(e.get("time", ""))[:10]].append(e)
     return [{"day": d, **totals(days[d])} for d in sorted(days)]
 

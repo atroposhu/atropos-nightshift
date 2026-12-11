@@ -6,6 +6,7 @@ the ``SUBQ_API_KEY`` environment variable and only ever placed in the Authorizat
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import time
@@ -110,14 +111,20 @@ class HttpTransport:
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             raise TransientError(f"network error: {self.key.redact(str(e))}") from None
         with resp:
-            for raw in resp:
-                line = raw.decode("utf-8", errors="replace").strip()
-                if not line.startswith("data:"):
-                    continue
-                data = line[5:].strip()
-                if data == "[DONE]":
-                    break
-                yield json.loads(data)
+            try:
+                for raw in resp:
+                    line = raw.decode("utf-8", errors="replace").strip()
+                    if not line.startswith("data:"):
+                        continue
+                    data = line[5:].strip()
+                    if data == "[DONE]":
+                        break
+                    yield json.loads(data)
+            except (OSError, http.client.HTTPException) as e:
+                # A reset, a timeout or a truncated chunk while reading: the answer is lost, try again.
+                raise TransientError(f"stream broke off: {self.key.redact(str(e))[:300]}") from None
+            except ValueError as e:
+                raise NightshiftError(f"unreadable stream data: {self.key.redact(str(e))[:300]}") from None
 
 
 class SubQClient:
@@ -178,14 +185,20 @@ class SubQClient:
 
 def with_retries(call: Callable[[], Completion], pauses: tuple[float, ...] = RETRY_PAUSES,
                  log: Callable[[str], None] | None = None,
-                 sleep: Callable[[float], None] = time.sleep) -> Completion:
-    """Run `call`; on a TransientError wait and retry the whole call, with growing pauses."""
+                 sleep: Callable[[float], None] = time.sleep,
+                 before_sleep: Callable[[float], None] | None = None) -> Completion:
+    """Run `call`; on a TransientError wait and retry the whole call, with growing pauses.
+
+    `before_sleep(pause)` runs before each pause and may raise to stop at once, for example when the next
+    attempt could not start anyway (a call cap or a deadline), so the process does not sleep for nothing."""
     for attempt, pause in enumerate((*pauses, None), start=1):
         try:
             return call()
         except TransientError as e:
             if pause is None:
                 raise TransientError(f"gave up after {attempt} attempts: {e}") from None
+            if before_sleep:
+                before_sleep(pause)
             if log:
                 log(f"transient error ({e}); retry {attempt + 1} in {pause:.0f} s")
             sleep(pause)

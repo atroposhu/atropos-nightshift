@@ -139,6 +139,13 @@ class Engine:
         attempts = 0
         entry: dict = {}
 
+        def not_sent(reason: str) -> None:
+            # A request that never left the machine is not a call: it is given back to the cap and its ledger
+            # line says sent: false (the ledger summary does not count it).
+            with self._lock:
+                self.calls_made -= 1
+            ledger.append(self.cfg.ledger_path, {**entry, "sent": False, "error": reason[:300]})
+
         def attempt() -> Completion:
             # Every HTTP attempt is a call: it spends the cap, reserves the budget and gets a ledger line,
             # because the provider may have processed (and counted) a request whose answer never arrived.
@@ -151,22 +158,30 @@ class Engine:
             try:
                 # The budget is held only while the request runs, never during a back-off.
                 with self.budget.reserve(tokens):
-                    # The wait for the shared budget can outlast stop_at: check the deadline again right before
-                    # sending. A request that was never sent does not count as a call.
+                    # The wait for the shared budget can outlast stop_at: check the deadline again right before sending.
                     if self.cfg.stop_at and self.now() >= self.cfg.stop_at:
-                        with self._lock:
-                            self.calls_made -= 1
+                        not_sent(f"stop_at {self.cfg.stop_at.isoformat()} reached while waiting for the budget")
                         raise StopRun(f"stop_at {self.cfg.stop_at.isoformat()} reached")
                     return self.client.complete(prompts.SYSTEM, user, effort, self.cfg.max_output_tokens)
             except BudgetTimeout as e:
-                ledger.append(self.cfg.ledger_path, {**entry, "error": str(e)[:300]})
+                not_sent(str(e))
                 raise NightshiftError(str(e)) from None
-            except NightshiftError as e:
+            except StopRun:
+                raise
+            except Exception as e:
                 ledger.append(self.cfg.ledger_path, {**entry, "error": str(e)[:300]})
                 raise
 
+        def before_sleep(pause: float) -> None:
+            # Do not sleep through a back-off when the next attempt could not start anyway.
+            with self._lock:
+                if self.calls_made >= self.cfg.max_calls:
+                    raise StopRun(f"max_calls {self.cfg.max_calls} reached")
+            if self.cfg.stop_at and self.now() + dt.timedelta(seconds=pause) >= self.cfg.stop_at:
+                raise StopRun(f"stop_at {self.cfg.stop_at.isoformat()} falls inside the back-off")
+
         kwargs = {} if self.retry_pauses is None else {"pauses": self.retry_pauses}
-        done = with_retries(attempt, log=self.log, sleep=self.sleep, **kwargs)
+        done = with_retries(attempt, log=self.log, sleep=self.sleep, before_sleep=before_sleep, **kwargs)
         entry.update({
             "input_tokens": done.input_tokens, "output_tokens": done.output_tokens,
             "cached_tokens": done.cached_tokens, "first_token_s": done.first_token_s,

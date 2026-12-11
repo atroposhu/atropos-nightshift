@@ -35,8 +35,8 @@ the full sources, and the planner page says so. On the demo corpus it never had 
 | Mechanism | Where | What it does |
 | :- | :- | :- |
 | In-flight budget | `budget.py` | Reserves the estimated input tokens and a request slot for each attempt of a call (nothing is held during a back-off); waits when either account limit (5M tokens, 10 requests in flight) would be exceeded. File-locked, so several processes can share one budget (`NIGHTSHIFT_BUDGET_DIR`). |
-| Retries | `client.with_retries`, `Engine.call` | 429, 5xx, network errors and empty answers retry the whole call after 60, 180, 300, 600 s. Every attempt is a call of its own: it spends `max_calls`, reserves the budget and gets a ledger line (a failed one with its error), because the provider may have processed a request whose answer never arrived. |
-| Hard stops | `Engine._guard` | No attempt starts after `stop_at` or beyond `max_calls`; a retry that would cross either stops instead. |
+| Retries | `client.with_retries`, `Engine.call` | 429, 5xx, network errors, a stream that breaks off while reading, and empty answers retry the whole call after 60, 180, 300, 600 s. Every attempt that is sent is a call of its own: it spends `max_calls`, reserves the budget and gets a ledger line (a failed one with its error), because the provider may have processed a request whose answer never arrived. An attempt that was never sent (the budget wait timed out, or `stop_at` passed during it) is given back to the cap and logged with `sent: false`; the ledger summary does not count it. |
+| Hard stops | `Engine._guard` | No attempt starts after `stop_at` or beyond `max_calls`. A back-off that would end past either limit stops at once instead of sleeping first. |
 | Masking | `masking.py` | API keys, tokens, private keys, connection strings, password assignments, e-mail addresses, IBANs (checksum), card numbers (Luhn), phone numbers. The key itself is always masked. |
 | Secret files | `corpus.skip_reason` | `.env*`, key and certificate files, credential files are never loaded. |
 

@@ -69,7 +69,8 @@ output; the free week meant we paid nothing). SubQ describes Savant as working "
 "Model hours" is the summed wall-clock time of the calls; calls ran in parallel. A citation is "valid" when
 the cited document and line exist; whether the cited line supports the claim is checked separately (quotes)
 and by the sceptical review. List price: SubQ's published Savant rates, USD 0.10 per million input tokens,
-0.01 per million cached input tokens, 0.50 per million output tokens.
+0.01 per million cached input tokens, 0.50 per million output tokens. The input-token count already contains the
+cached tokens, so the price is (input minus cached) at 0.10, plus cached at 0.01, plus output at 0.50.
 
 ## Day by day
 
