@@ -14,8 +14,6 @@ citations, and decides by itself what to research next.</b></p>
 <p align="center"><b>27 of 30</b> planted contradictions found when Savant reads all 2.89M tokens in one request ·
 <b>2 of 30</b> in 128k windows · <b>0 of 30</b> with retrieval</p>
 
-<!-- badges -->
-
 <p align="center">
   <a href="#why-this-needs-long-context">Why long context</a> ·
   <a href="#how-it-uses-subq-savant">How it uses SubQ Savant</a> ·
