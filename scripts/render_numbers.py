@@ -49,7 +49,7 @@ def blocks(d: dict) -> dict[str, str]:
 | ... of which pointed to a real document and line | {w['citations_valid']:,} ({vpct:.1f}%) |
 
 From {since} to {to}, both accounts together, including our contest runs (the benchmark and demo in this
-repository, and our second entry). "Answered" counts requests that returned an answer; a few calls are
+repository, and a second experiment we built but did not enter). "Answered" counts requests that returned an answer; a few calls are
 missing from the ledgers (runs we moved between processes), so these are lower bounds. The longer view from
 2 December, day by day: [docs/ledger.md](docs/ledger.md).
 
@@ -58,10 +58,10 @@ and flags what fails, instead of trusting the model."""
     price = f"""**Why it is affordable.** Re-reading the whole knowledge base every night only makes sense at Savant's price.
 Our team's {_m(w['input_tokens'])} input tokens from {since} to {to} would have cost **about
 USD {w['list_price_usd']:,.0f} at SubQ's published list prices** (USD 0.10 per million input tokens, 0.01 cached, 0.50
-output; the free week meant we paid nothing). SubQ describes Savant as working "at 20x lower cost than Sonnet"
+output; the free period meant we paid nothing). SubQ describes Savant as working "at 20x lower cost than Sonnet"
 (subq.ai, 11 December 2026)."""
     ledger = f"""Export time: {d['exported_at']}. The totals are both accounts together and include the contest runs
-(this benchmark and demo, and our second entry); a few calls are missing from the ledgers, so the counts are lower bounds.
+(this benchmark and demo, and a second experiment we built but did not enter); a few calls are missing from the ledgers, so the counts are lower bounds.
 
 | Window | Requests answered | Failed | Input tokens | Output tokens | Over 1M | Over 3M | Median input | Model hours | Citations valid / total | List price |
 | :- | -: | -: | -: | -: | -: | -: | -: | -: | -: | -: |

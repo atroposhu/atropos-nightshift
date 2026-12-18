@@ -25,6 +25,7 @@ citations, and decides by itself what to research next.</b></p>
   <a href="#how-it-uses-subq-savant">How it uses SubQ Savant</a> ·
   <a href="#quickstart">Quickstart</a> ·
   <a href="#the-numbers">Numbers</a> ·
+  <a href="#update-18-december-2026">Update, 18 December</a> ·
   <a href="examples/eu-sme-rulebook/knowledge/index.md">The demo knowledge base</a> ·
   <a href="AGENTS.md">AGENTS.md</a>
 </p>
@@ -60,9 +61,9 @@ answer and the scoring: [docs/benchmark.md](docs/benchmark.md).
 
 <!-- numbers:price -->
 **Why it is affordable.** Re-reading the whole knowledge base every night only makes sense at Savant's price.
-Our team's 1.00 billion input tokens from 7 December 2026 to 11 December 2026, 23:45 CET would have cost **about
-USD 127 at SubQ's published list prices** (USD 0.10 per million input tokens, 0.01 cached, 0.50
-output; the free week meant we paid nothing). SubQ describes Savant as working "at 20x lower cost than Sonnet"
+Our team's 2.22 billion input tokens from 7 December 2026 to 18 December 2026, 16:00 CET would have cost **about
+USD 283 at SubQ's published list prices** (USD 0.10 per million input tokens, 0.01 cached, 0.50
+output; the free period meant we paid nothing). SubQ describes Savant as working "at 20x lower cost than Sonnet"
 (subq.ai, 11 December 2026).
 <!-- /numbers:price -->
 
@@ -183,25 +184,60 @@ ledger ([docs/ledger.md](docs/ledger.md), [`data/ledger-summary.json`](data/ledg
 <!-- numbers:team -->
 | Since 7 December 2026 | Our team |
 | :- | -: |
-| SubQ Savant requests answered | 1,837+ |
-| Input tokens read | about 1.00 billion |
-| Requests over 1M input tokens | 325+ |
+| SubQ Savant requests answered | 4,399+ |
+| Input tokens read | about 2.22 billion |
+| Requests over 1M input tokens | 691+ |
 | Largest single request | 3,321,792 tokens |
-| `path:line` citations checked by machine | 100,271 |
-| ... of which pointed to a real document and line | 91,045 (90.8%) |
+| `path:line` citations checked by machine | 255,660 |
+| ... of which pointed to a real document and line | 230,092 (90.0%) |
 
-From 7 December 2026 to 11 December 2026, 23:45 CET, both accounts together, including our contest runs (the benchmark and demo in this
-repository, and our second entry). "Answered" counts requests that returned an answer; a few calls are
+From 7 December 2026 to 18 December 2026, 16:00 CET, both accounts together, including our contest runs (the benchmark and demo in this
+repository, and a second experiment we built but did not enter). "Answered" counts requests that returned an answer; a few calls are
 missing from the ledgers (runs we moved between processes), so these are lower bounds. The longer view from
 2 December, day by day: [docs/ledger.md](docs/ledger.md).
 
-The 9.2% of citations that pointed nowhere is exactly why Nightshift checks every citation by machine
+The 10.0% of citations that pointed nowhere is exactly why Nightshift checks every citation by machine
 and flags what fails, instead of trusting the model.
 <!-- /numbers:team -->
 
 One honest line about accounts: our team has two SubQ accounts, the founder's early waitlist account and the
 company account, used by the same team; the numbers above are both together. Every call for this contest
 (the benchmark and the demo in this repository) ran on the company account only.
+
+## Update, 18 December 2026
+
+We posted this entry on 12 December 2026, 00:26 CET (11 December, Pacific Time), with the numbers of the 23:45 CET
+export. Nightshift's parts kept running on our own work after that, so the usage numbers grew. The numbers in
+the post stay here, next to the latest export:
+
+| Since 7 December 2026, both accounts | As posted (11 December 2026, 23:45 CET) | 18 December 2026, 16:00 CET |
+| :- | -: | -: |
+| SubQ Savant requests answered | 1,837+ | 4,399+ |
+| Input tokens read | about 1.00 billion | about 2.22 billion |
+| Requests over 1M input tokens | 325+ | 691+ |
+| Largest single request | 3,321,792 tokens | 3,321,792 tokens |
+| Citations that pointed to a real document and line | 91,045 of 100,271 (90.8%) | 230,092 of 255,660 (90.0%) |
+| Value at SubQ's list prices | about USD 127 | about USD 283 |
+| What we paid | USD 0 (free period, no card on file) | USD 0 (free period and free sign-up credits, no card on file) |
+
+The as-posted export is [`data/ledger-summary.json` at commit `1cc56ce`](https://github.com/atroposhu/atropos-nightshift/blob/1cc56ce/data/ledger-summary.json)
+(`window_totals`). The
+benchmark and the demo above have not changed.
+
+**How many findings held up.** Finding things is half the job; the other half is whether they are true. These
+checks ran on our own private code and documents, not on the public demo:
+
+- A sceptical second Savant pass judged 113 findings from 27 runs: 59 real, 25 wrong, 29 unclear. This is a
+  machine verdict; nobody has checked it by hand yet.
+- In a review of recent changes on 15 December, 7 of Savant's 15 flags held up when a different model checked
+  them against the code (4 of them reproduced with a small test run); 7 stayed unclear and 1 was refuted.
+- In a targeted round on 16 and 17 December, we checked the 6 high-severity findings against the code: 3 were
+  real problems, 2 described choices we had made on purpose and written down, and 1 no longer applied to the
+  current code. Of the other findings, 4 new ones were confirmed, 1 was wrong, and 11 were already known, fixed or
+  decided; 24 are still unchecked.
+
+So about half of what Savant flags holds up on inspection. That is why Nightshift runs a sceptical review
+call, checks every citation by machine, and leaves every decision to act to a person.
 
 ## The demo: the EU SME rulebook
 

@@ -16,13 +16,13 @@ company account, used by the same team; the numbers are both together, and every
 benchmark and the demo in this repository) ran on the company account only.
 
 <!-- numbers:ledger -->
-Export time: 2026-12-11T23:45:24+01:00. The totals are both accounts together and include the contest runs
-(this benchmark and demo, and our second entry); a few calls are missing from the ledgers, so the counts are lower bounds.
+Export time: 2026-12-18T16:00:58+01:00. The totals are both accounts together and include the contest runs
+(this benchmark and demo, and a second experiment we built but did not enter); a few calls are missing from the ledgers, so the counts are lower bounds.
 
 | Window | Requests answered | Failed | Input tokens | Output tokens | Over 1M | Over 3M | Median input | Model hours | Citations valid / total | List price |
 | :- | -: | -: | -: | -: | -: | -: | -: | -: | -: | -: |
-| Since 2 December 2026 | 1,865 | 7 | 1,011,404,064 | 56,193,430 | 327 | 13 | 147,368 | 264.6 | 91,154 / 100,380 | USD 127.78 |
-| Since 7 December 2026 | 1,837 | 7 | 1,001,174,817 | 55,940,745 | 325 | 13 | 147,368 | 262.5 | 91,045 / 100,271 | USD 127.05 |
+| Since 2 December 2026 | 4,427 | 29 | 2,232,506,733 | 134,749,483 | 693 | 34 | 135,844 | 577.5 | 230,201 / 255,769 | USD 284.17 |
+| Since 7 December 2026 | 4,399 | 29 | 2,222,277,486 | 134,496,798 | 691 | 34 | 135,844 | 575.4 | 230,092 / 255,660 | USD 283.44 |
 
 "Requests answered" counts requests that returned an answer ("Failed" ended with an error; a few more were cut
 off without one and are in neither column). "Over 1M" counts answered requests with more than a million input
@@ -44,7 +44,13 @@ cached tokens, so the price is (input minus cached) at 0.10, plus cached at 0.01
 | 2026-12-08 | 252 | 155,415,950 | 6,927,252 | 3,321,559 | 53 | 37.2 | 16,457 / 17,584 |
 | 2026-12-09 | 408 | 188,014,868 | 12,117,977 | 2,913,594 | 49 | 64.4 | 23,824 / 26,403 |
 | 2026-12-10 | 408 | 246,487,859 | 13,121,700 | 3,210,164 | 86 | 63.3 | 21,047 / 23,494 |
-| 2026-12-11 | 615 | 294,056,597 | 18,999,583 | 3,033,282 | 95 | 72.3 | 24,438 / 26,897 |
+| 2026-12-11 | 642 | 302,242,655 | 19,875,148 | 3,033,282 | 97 | 75.2 | 25,289 / 27,842 |
+| 2026-12-12 | 942 | 355,959,757 | 28,521,093 | 3,112,395 | 99 | 107.6 | 47,315 / 53,202 |
+| 2026-12-13 | 836 | 360,104,004 | 27,368,559 | 2,946,950 | 98 | 105.5 | 51,210 / 56,761 |
+| 2026-12-14 | 410 | 199,586,672 | 9,756,771 | 2,940,689 | 72 | 37.3 | 17,025 / 18,422 |
+| 2026-12-15 | 18 | 8,076,364 | 620,851 | 1,154,870 | 4 | 2.7 | 747 / 755 |
+| 2026-12-16 | 18 | 18,078,368 | 671,361 | 3,310,405 | 6 | 3.7 | 921 / 1,232 |
+| 2026-12-17 | 311 | 271,111,446 | 10,741,853 | 3,198,888 | 85 | 53.3 | 20,978 / 24,072 |
 <!-- /numbers:ledger -->
 
 ## The contest runs
